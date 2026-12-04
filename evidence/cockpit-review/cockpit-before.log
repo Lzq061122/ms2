@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 60 FPS...
+CONTACT 111 { "phase": "grip", "grip_error_m": 0.12474187463522, "pedal_error_m": 0.00000005960464, "press_error_m": -1.0, "confirm_count": 0, "reach_complete": 0, "right_wrist_m": (0.46787, 1.083521, -0.153624), "right_grip_target_m": (0.515829, 1.040227, -0.26033), "body_offset_m": 0.0785311460495, "propulsion_page": false }
+CONTACT 158 { "phase": "press", "grip_error_m": 0.0, "pedal_error_m": 0.00000005960464, "press_error_m": 0.00949043314904, "confirm_count": 1, "reach_complete": 0, "right_wrist_m": (0.416625, 0.967676, -0.467579), "right_grip_target_m": (0.476488, 1.042782, -0.259232), "body_offset_m": 0.08807500451803, "propulsion_page": true }
+CONTACT 192 { "phase": "return", "grip_error_m": 0.08079828321934, "pedal_error_m": 0.00000005960464, "press_error_m": 0.00884182844311, "confirm_count": 1, "reach_complete": 0, "right_wrist_m": (0.428, 1.114892, -0.219601), "right_grip_target_m": (0.472421, 1.042738, -0.259536), "body_offset_m": 0.09205104410648, "propulsion_page": true }
+RETURN { "phase": "grip", "grip_error_m": 0.12261931598186, "pedal_error_m": 0.0, "press_error_m": 0.00884182844311, "confirm_count": 1, "reach_complete": 1, "right_wrist_m": (0.452745, 1.085894, -0.154091), "right_grip_target_m": (0.496783, 1.041951, -0.257822), "body_offset_m": 0.07829643785954, "propulsion_page": true }

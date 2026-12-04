@@ -1,0 +1,9 @@
+== A ==
+[Parsed_volumedetect_0 @ 0000023d16843800] mean_volume: -23.5 dB
+[Parsed_volumedetect_0 @ 0000023d16843800] max_volume: -7.4 dB
+== B ==
+[Parsed_volumedetect_0 @ 00000188eed04c00] mean_volume: -19.9 dB
+[Parsed_volumedetect_0 @ 00000188eed04c00] max_volume: -2.8 dB
+== C ==
+[Parsed_volumedetect_0 @ 00000187f25194c0] mean_volume: -22.1 dB
+[Parsed_volumedetect_0 @ 00000187f25194c0] max_volume: -4.3 dB

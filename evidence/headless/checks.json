@@ -1,0 +1,41 @@
+{
+  "A": {
+    "grip_max_mm": 3.33200098623365e-05,
+    "pedal_max_mm": 5.96046447753906e-05,
+    "press_max_mm": 6.143906006172979e-05,
+    "body_max_displacement_mm": 69.0837055444717,
+    "automatic_reaches": 2,
+    "manual_screen_actions": 1
+  },
+  "B": {
+    "shots": 2,
+    "hits": 2,
+    "target_axis_max_m": 0.00451921112835407,
+    "max_full_support_gap_mm": 0.000715255737304688,
+    "max_primary_gap_mm": 0.000774860382080078,
+    "coast_top_mps": 95.3332595825195,
+    "coast_speed_span_mps": 0.0,
+    "brake_speed_mps": 37.9999961853027,
+    "lateral_peak_mps": 21.0739517211914,
+    "yaw_peak_degrees": 43.04662520622338
+  },
+  "C": {
+    "shots": 2,
+    "hits": 2,
+    "target_axis_max_m": 0.00643764110282063,
+    "max_full_support_gap_mm": 0.000774860382080078,
+    "max_primary_gap_mm": 0.000830196654533211,
+    "sounds": {
+      "aim": 1,
+      "brake": 3,
+      "confirm": 0,
+      "fire": 2,
+      "ignition": 3,
+      "impact": 2,
+      "mode": 0,
+      "tap": 1
+    },
+    "cabin_filter_hz": 1350,
+    "exterior_filter_hz": 18000
+  }
+}

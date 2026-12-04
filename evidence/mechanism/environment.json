@@ -1,0 +1,28 @@
+{
+  "paths": {
+    "Godot": "E:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe",
+    "Blender": "E:\\SteamLibrary\\steamapps\\common\\Blender\\blender.exe",
+    "FFprobe": "E:\\Agent\\dify\\resource video\\Video data analysis\\tools\\ffmpeg\\bin\\ffprobe.exe",
+    "FFmpeg": "E:\\Agent\\dify\\resource video\\Video data analysis\\tools\\ffmpeg\\bin\\ffmpeg.exe",
+    "Git": "D:\\Program Files\\Git\\cmd\\git.exe",
+    "Python": "C:\\Python314\\python.exe"
+  },
+  "godot": "4.7.2.stable.steam.ed1daf0bf",
+  "blender": "Blender 5.3.0",
+  "python": "Python 3.14.7",
+  "python_audio": "2.5.2 1.18.1",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+  "git": "git version 2.55.0.windows.3",
+  "lfs": "git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)",
+  "os": {
+    "Caption": "Microsoft Windows 11 专业版",
+    "Version": "10.0.26300"
+  },
+  "gpu": [
+    "GameViewer Virtual Display Adapter",
+    "NVIDIA GeForce RTX 5070 Ti",
+    "Intel(R) Graphics"
+  ],
+  "writable": true
+}

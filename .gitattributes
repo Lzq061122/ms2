@@ -8,3 +8,8 @@ assets/source/audio/kenney/License.txt -text -whitespace
 *.glb binary
 *.wav binary
 *.ogg binary
+
+evidence/**/*.avi filter=lfs diff=lfs merge=lfs -text
+evidence/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+evidence/**/*.wav filter=lfs diff=lfs merge=lfs -text
+evidence/**/*.log -text -whitespace

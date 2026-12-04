@@ -15,4 +15,6 @@
 | 鼠标移动 / 右键 / 左键 | 机外偏转瞄准 / 举枪 / 发射，长按左键可连续发射 |
 | H / Esc | 控制说明 / 退出 |
 
-可复现运行、环境与素材加工见 [制作规范](docs/PIPELINE.md)。对照 [需求索引](REQUIREMENTS.md) 和 [开发报告](REPORT.md) 查看任务边界与实机证据。
+可复现运行、环境与素材加工见 [制作规范](docs/PIPELINE.md)。对照 [需求索引](communication%20docs/REQUIREMENTS.md) 和 [开发报告](communication%20docs/REPORT.md) 查看任务边界与实机证据。
+
+[交付文档、实机录像与修改对照](communication%20docs/README.md)。

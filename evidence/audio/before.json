@@ -1,0 +1,18 @@
+{
+  "peak_dbfs": -5.5,
+  "low_power_rms_dbfs": -28.39,
+  "high_power_rms_dbfs": -18.59,
+  "exterior_shot_rms_dbfs": -19.69,
+  "cabin_shot_rms_dbfs": -27.57,
+  "exterior_shot_2750_to_6200_hz_dbfs": -23.52,
+  "cabin_shot_2750_to_6200_hz_dbfs": -72.97,
+  "pre_fire_950_to_2750_hz_dbfs": -43.72,
+  "under_thrust_shot_950_to_2750_hz_dbfs": -40.2,
+  "checks": {
+    "high_thrust_at_least_6dB_above_low_thrust": true,
+    "structure_mix_dampens_external_high_frequency_detail": true,
+    "cabin_discharge_midrange_at_least_10dB_above_prior_thruster_mix": false,
+    "signal_present_with_at_least_1dB_peak_headroom": true
+  },
+  "pass": false
+}
