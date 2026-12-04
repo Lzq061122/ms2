@@ -1,0 +1,61 @@
+# Regz V2 · 创意与设计档案
+2026-12-04。V2 为讨论中的版本称呼，非正式游戏名。此目录记录负责人新的设计意图，和 V1 历史审查分开。当前仅为设计讨论，不是开发派单，不启动重写、不删除旧项目、不改变既有任务状态。
+- [CI-001 负责人原始创意：机设、开场至出击](01_CREATIVE_INTENT/CI-001-ENTRY-AND-LAUNCH.md)
+- [DD-001 设计整理及待讨论事项](03_GAME_DESIGN/DD-001-ENTRY-AND-LAUNCH.md)
+规则：原始要求、外部建议、未确认事项分别标记；原始创意增量追加，修改通过后续编号记录，保留原意及否决原因。未经负责人确认，外部建议不得当作既定需求。第三方资产仅在核实模型及底层IP、使用和再分发权利后纳入可发布版本。
+- [CI-002 世界观方向：高达原作世界](01_CREATIVE_INTENT/CI-002-WORLD-DIRECTION.md)
+
+- [CI-003 时代范围：整个宇宙世纪](01_CREATIVE_INTENT/CI-003-UC-SCOPE.md)
+
+- [CI-004 母舰选择：自由选择UC母舰](01_CREATIVE_INTENT/CI-004-CARRIER-SELECTION.md)
+
+- [CI-005 美术方向：写实环境与原设机体混合风格](01_CREATIVE_INTENT/CI-005-ART-DIRECTION.md)
+
+- [CI-006 驾驶舱：各机体专属驾驶舱](01_CREATIVE_INTENT/CI-006-COCKPIT-IDENTITY.md)
+
+- [CI-007 飞控与工程系统原始创意](01_CREATIVE_INTENT/CI-007-FLIGHT-AND-ENGINEERING.md)
+- [DD-002 飞控与工程系统设计草案](03_GAME_DESIGN/DD-002-FLIGHT-AND-ENGINEERING.md)
+
+- [CI-008 防护体系：原作与自定义两套模拟战规则](01_CREATIVE_INTENT/CI-008-DEFENSE-RULESETS.md)
+
+- [CI-009 功能组件可破坏与鼠标优先瞄准](01_CREATIVE_INTENT/CI-009-COMPONENT-DAMAGE-AND-AIM.md)
+
+- [CI-009 实体防护组件与武器优先瞄准](01_CREATIVE_INTENT/CI-009-COMPONENT-DAMAGE-AND-AIM.md)
+
+- [CI-010 武器火控：区域锁定与精确打击辅助点](01_CREATIVE_INTENT/CI-010-WEAPON-FIRE-CONTROL.md)
+
+- [CI-010 火控：区域锁定与精确瞄准点](01_CREATIVE_INTENT/CI-010-FIRE-CONTROL.md)
+
+- [CI-011 武器操作：独立控制与武器组](01_CREATIVE_INTENT/CI-011-WEAPON-CONTROL.md)
+
+- [CI-011 武器控制：手持独立、辅助分组、备用切换](01_CREATIVE_INTENT/CI-011-WEAPON-CONTROL.md)
+
+- [CI-012 近战：以GBO2为主要参考](01_CREATIVE_INTENT/CI-012-MELEE.md)
+
+- [CI-013 浮游武器：锁定后自主协同攻击](01_CREATIVE_INTENT/CI-013-REMOTE-WEAPONS.md)
+
+- [CI-014 作战环境：全环境长期范围](01_CREATIVE_INTENT/CI-014-COMBAT-ENVIRONMENTS.md)
+
+- [CI-014 作战环境：全环境长期范围](01_CREATIVE_INTENT/CI-014-COMBAT-ENVIRONMENTS.md)
+
+- [CI-015 母舰跨战场转场：离场、抵达、恢复玩家视角](01_CREATIVE_INTENT/CI-015-CARRIER-TRANSIT.md)
+
+- [CI-016 玩家体验优先：纯驾驶模拟、打靶与三种后续任务](01_CREATIVE_INTENT/CI-016-PLAYER-FIRST-AND-MISSIONS.md)
+
+- [CI-016 玩家优先、飞行打靶与后续三种任务](01_CREATIVE_INTENT/CI-016-PLAYER-FIRST-AND-MISSIONS.md)
+
+- [CI-016 玩家驾驶优先、靶场与后续三种任务](01_CREATIVE_INTENT/CI-016-PLAYER-FIRST-AND-MISSIONS.md)
+- [DD-003 玩家体验样板与任务扩展草案](03_GAME_DESIGN/DD-003-PLAYER-EXPERIENCE-SLICE.md)
+
+- [CI-017 首台玩家MS：RX-93 ν高达](01_CREATIVE_INTENT/CI-017-FIRST-MOBILE-SUIT.md)
+
+- [CI-018 首阶段样板：ν高达、拉·凯拉姆号、宇宙训练区](01_CREATIVE_INTENT/CI-018-FIRST-VERTICAL-SLICE.md)
+
+- [DD-004 技术栈选型预研：Godot与UE5、Blender、Agent制作管线（待批准）](03_GAME_DESIGN/DD-004-TECHNOLOGY-SELECTION.md)
+
+- [CI-019 降低渲染预算，驾驶观感与动画优先](01_CREATIVE_INTENT/CI-019-ANIMATION-OVER-RENDERING.md)
+
+- [CI-020 音效质量：原作参考、音源与听觉验收](01_CREATIVE_INTENT/CI-020-SOUND-DESIGN.md)
+
+- [CI-021 Agent 尽可能全自动完成](01_CREATIVE_INTENT/CI-021-AGENT-AUTONOMY.md)
+- [DD-005 Agent 自主制作与质量验证闭环（提案）](03_GAME_DESIGN/DD-005-AGENT-AUTOMATION.md)

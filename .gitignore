@@ -1,0 +1,8 @@
+.local/
+.godot/
+__pycache__/
+*.blend[0-9]
+evidence/*
+!evidence/README.md
+assets/source/quarantine/
+*.tmp

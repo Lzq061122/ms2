@@ -1,0 +1,7 @@
+* text=auto
+docs/design-v2/**/*.md -text
+docs/design-v2/README.md -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.glb binary
+*.wav binary
+*.ogg binary
