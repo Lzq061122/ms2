@@ -1,6 +1,9 @@
-* text=auto
+* text=auto eol=lf
+*.cmd text eol=crlf
 docs/design-v2/**/*.md -text
 docs/design-v2/README.md -text
+docs/design-v2/INDEX.md text eol=lf
+assets/source/audio/kenney/License.txt -text -whitespace
 *.blend filter=lfs diff=lfs merge=lfs -text
 *.glb binary
 *.wav binary

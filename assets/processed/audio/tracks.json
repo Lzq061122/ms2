@@ -1,0 +1,74 @@
+{
+  "thrust_core": {
+    "duration_seconds": 3.0,
+    "peak_dbfs": -7.07,
+    "rms_dbfs": -16.38,
+    "sha256": "5a3ba712b8ea2ec41f31be9a2ac005eaee2a41aff3c028c1e761d7925630e217"
+  },
+  "thrust_shear": {
+    "duration_seconds": 3.0,
+    "peak_dbfs": -2.29,
+    "rms_dbfs": -21.0,
+    "sha256": "a1fafd28a7aa64043dd1d0ce2dd0a9deabf3bbb367df8cc00128d40e31aa0247"
+  },
+  "cabin_air": {
+    "duration_seconds": 3.8,
+    "peak_dbfs": -10.63,
+    "rms_dbfs": -25.57,
+    "sha256": "cc954221e1150cdd937c65652e5ea338552b69816fa655dcaa70b23fe888a405"
+  },
+  "thrust_ignite": {
+    "duration_seconds": 0.57,
+    "peak_dbfs": -7.0,
+    "rms_dbfs": -19.95,
+    "sha256": "3fbf2dbf1a1f31031c3342dd0fee5aeaa07bc0288a77b9b414ccefe2cfcde4a1"
+  },
+  "thrust_brake": {
+    "duration_seconds": 0.74,
+    "peak_dbfs": -5.5,
+    "rms_dbfs": -25.69,
+    "sha256": "980ddc33830e3f2d5dca2177385ba53832d6fa405d1f83585938e44d022de6d8"
+  },
+  "beam_fire": {
+    "duration_seconds": 0.91,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -26.42,
+    "sha256": "c54fb10a095131988df4180ba921ea7fc4538292ce4798015cb0f86a884040c0"
+  },
+  "beam_cabin": {
+    "duration_seconds": 0.43,
+    "peak_dbfs": -9.5,
+    "rms_dbfs": -25.33,
+    "sha256": "039a1a4f2cfac2cff725de16f0a4dd170ce5d75583e86c5a620a90638b1b83cf"
+  },
+  "servo_aim": {
+    "duration_seconds": 0.41,
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -20.2,
+    "sha256": "d1e4c44df00a69b285c0e8ea3ff1b9029e9606efaa605f76dc0ec47867c9e15e"
+  },
+  "switch_tap": {
+    "duration_seconds": 0.25,
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -27.07,
+    "sha256": "5325681d34f2e5cd7ff5630ba79f49894bb2659c7ecaf7a1219d41163860cc51"
+  },
+  "screen_confirm": {
+    "duration_seconds": 0.27,
+    "peak_dbfs": -11.0,
+    "rms_dbfs": -22.68,
+    "sha256": "d9d2a7f1fa951320c2a428cde8e1ea6529cf62c194bbadcda767f7ca24201929"
+  },
+  "flight_mode": {
+    "duration_seconds": 0.34,
+    "peak_dbfs": -11.0,
+    "rms_dbfs": -25.71,
+    "sha256": "62cdc19b174dd0030b8885858c2785e83856e110feda4b2ed579e71965ee5903"
+  },
+  "target_impact": {
+    "duration_seconds": 0.7,
+    "peak_dbfs": -8.0,
+    "rms_dbfs": -26.89,
+    "sha256": "9fe4981dbb88019d75d2769334aff397e194a04bbde3a2d26f452030c4ef3f20"
+  }
+}
