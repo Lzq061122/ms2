@@ -1,0 +1,132 @@
+--- before/instrument.gd
++++ after/instrument.gd
+@@ -259,15 +259,18 @@
+ 	tab(884,18,157,40,"01  STATUS",not tactical,"status")
+ 	tab(1049,18,198,40,"02  TACTICAL",tactical,"tactical")
+ 	txt(28,116,"TACTICAL PLOT" if tactical else "AIRFRAME STATUS",59,WHITE,true)
+-	var fault_count=0
+-	for p in data().get("parts",{}).values():
+-		if p.status!="ok": fault_count+=1
+-	var col=MINT if fault_count==0 else (RED if state=="C" else AMBER)
+-	var label="ALL SYSTEMS NORMAL" if fault_count==0 else ("%02d  ACTIVE FAULT%s"%[fault_count,"S" if fault_count>1 else ""])
+-	rect(907,75,340,47,Color(col,.12))
+-	if stress: rect(907,75,340,4,col)
+-	rect(907,75,5,47,col)
+-	txt(927,108,label,27,col,true)
++	var affected=[]
++	for id in data().get("parts",{}):
++		if part(id).status!="ok": affected.append(PART_NAMES.get(id,id))
++	var col=MINT if affected.is_empty() else (RED if state=="C" else AMBER)
++	var label="ALL SYSTEMS NORMAL" if affected.is_empty() else "  +  ".join(affected)
++	var flag="NOMINAL" if affected.is_empty() else ("%02d  FAULT%s"%[affected.size(),"S" if affected.size()>1 else ""])
++	var left=684
++	rect(left,75,1247-left,47,Color(col,.115))
++	if stress: rect(left,75,1247-left,4,col)
++	poly([Vector2(left,75),Vector2(left+100,75),Vector2(left+109,84),Vector2(left+109,122),Vector2(left,122)],col)
++	txt(left+11,107,flag,23,INK,true)
++	txt(left+126,108,label,29,col,true)
+ 	line(30,139,1248,139,LINE)
+ 	rect(30,137,182,4,LILAC)
+ 
+@@ -283,11 +286,19 @@
+ 	for spec in [["BUS ENERGY","energy","%"],["CORE TEMP","temp","°C"],["PROPELLANT","propellant","%"]]:
+ 		var y=221+row*119
+ 		var val=float(data().get(spec[1],0))
+-		txt(31,y,spec[0],20,MUTED,true)
+-		txt(28,y+60,"%02d"%roundi(val),65,WHITE,true)
+-		txt(109,y+58,spec[2],24,LILAC,true)
+-		for i in 20:
+-			rect(31+i*7.6,y+75,5.4,5,MINT if i<roundi(clampf(val,0,100)/5.0) else GRID)
++		var center=Vector2(76,y+34)
++		var fraction=clampf(val/100.,0.,1.)
++		arc(center,42,117,384,GRID,6)
++		arc(center,42,117,117+267*fraction,MINT,3)
++		for tick in 13:
++			var dir=Vector2.RIGHT.rotated(deg_to_rad(117.+tick*22.25))
++			draw_line(center+dir*48,center+dir*(52 if tick%3==0 else 50),LINE,1,true)
++		var number="%02d"%roundi(val)
++		var number_w=bold.get_string_size(number,HORIZONTAL_ALIGNMENT_LEFT,-1,roundi(43*ink_scale)).x
++		txt(center.x-number_w*.5,center.y+13,number,43,WHITE,true)
++		txt(131,y+31,spec[0].replace("BUS ","").replace("CORE ",""),20,MUTED,true)
++		txt(131,y+59,spec[2],24,WHITE,true)
++		if spec[1]=="temp": txt(31,y+95,"SCALE  0–100 °C",14,MUTED,true)
+ 		row+=1
+ 	line(31,578,192,578,LINE)
+ 	txt(31,611,"MODULE INDEX",18,LILAC,true)
+@@ -346,8 +357,8 @@
+ 		draw_line(elbow,end,c,1.5,true)
+ 		draw_circle(end,3.5,c)
+ 		txt(end.x-6 if left else end.x-63,end.y-9,selected.to_upper().replace("_","."),16,c,true)
+-	txt(267,195,{"front":"ANTERIOR","frame":"FRAME STUDY","side":"LATERAL","back":"POSTERIOR"}[view],21,WHITE,true)
+-	txt(774,735,"FT–01",23,LILAC,true)
++	txt(280,190,{"front":"ANTERIOR","frame":"FRAME STUDY","side":"LATERAL","back":"POSTERIOR"}[view],21,WHITE,true)
++	txt(782,709,"FT–01",22,LILAC,true)
+ 	for i in 4:
+ 		var v=["front","frame","side","back"][i]
+ 		tab(239+i*159,774,151,35,["ARMOR","STRUCTURE","SIDE","BACK"][i],view==v,"view/"+v)
+@@ -377,17 +388,29 @@
+ 		var dest=Rect2(center-region.size*factor*.5,region.size*factor)
+ 		draw_texture_rect_region(pictures.front,dest,region)
+ 	else:
+-		pic(id,Rect2(13,55,282,198))
++		pic(id,Rect2(67,50,229,206))
++		if selected=="r_arm":
++			# Index the visually distinct shoulder housing and elbow pivot on the true crop.
++			line(15,86,79,86,LINE)
++			line(79,86,145,103,LINE)
++			txt(12,78,"SHOULDER",15,MUTED,true)
++			line(15,190,92,190,LINE)
++			line(92,190,153,164,LINE)
++			txt(12,213,"ELBOW",15,MUTED,true)
+ 	txt(0,290,"ACTUATOR RETURN" if selected=="r_arm" else "COMPONENT HEALTH",20,MUTED,true)
+-	txt(-2,363,"%02d"%int(p.value),74,c,true)
+-	txt(106 if int(p.value)<100 else 136,359,"%",30,c,true)
+-	txt(167,353,str(p.status).to_upper(),27,c,true)
++	var number="%02d"%int(p.value)
++	txt(-2,363,number,83,c,true)
++	var number_w=bold.get_string_size(number,HORIZONTAL_ALIGNMENT_LEFT,-1,roundi(83*ink_scale)).x
++	txt(number_w+5,359,"%",30,c,true)
++	txt(180,353,str(p.status).to_upper(),30,c,true)
+ 	for j in 32: rect(j*10.2,380,7.5,11,c if j<roundi(float(p.value)*.32) else GRID)
+-	txt(0,428,"OUTPUT REPORT",17,LILAC,true)
+-	draw_multiline_string(font,Vector2(0,457),str(p.effect),HORIZONTAL_ALIGNMENT_LEFT,325,21,2,WHITE)
++	txt(0,425,"OUTPUT REPORT",18,LILAC,true)
++	rect(0,439,4,28,c)
++	draw_multiline_string(font,Vector2(13,462),str(p.effect),HORIZONTAL_ALIGNMENT_LEFT,305,24,2,WHITE)
+ 	line(0,504,330,504,GRID)
+-	txt(0,534,"BUS ENERGY  /  LAST 4.5 s",17,MUTED,true)
+-	line(0,569,330,569,GRID)
++	txt(0,530,"BUS ENERGY  /  LAST 4.5 s",18,MUTED,true)
++	line(0,573,330,573,GRID)
++	for n in 7: line(n*55,540,n*55,574,GRID)
+ 	if history.size()>1:
+ 		for i in range(1,history.size()):
+ 			var a=Vector2((i-1)*11,571-float(history[i-1])*.27)
+@@ -475,12 +498,22 @@
+ 
+ func boot():
+ 	var k=clampf(boot_time/BOOT,0,1)
+-	var center=Vector2(640,446)
++	var center=Vector2(640,397)
++	var has_part_map=id_image!=null
++	var channel_names=["DISPLAY BUS","REGION MAP","ACTUATOR CHANNELS","TELEMETRY READY"]
++	var online=[get_viewport()!=null,has_part_map,pictures.has("arm"),readings.size()==4]
++	pic("frame",Rect2(214,179,276,420),Color(.58,.5,.77,.45))
++	pic("front",Rect2(802,179,276,420),Color(.58,.5,.77,clampf(k*1.8-.3,0,.45)))
+ 	for i in 72:
+ 		var v=Vector2.RIGHT.rotated(i*TAU/72.)
+ 		draw_line(center+v*121,center+v*(136 if i%6==0 else 130),MINT if i/72.<=k else GRID,2,true)
+ 	arc(center,106,-90,-90+k*359.8,MINT,3)
+-	txt(562,467,"%03d%%"%roundi(k*100),54,WHITE,true)
+-	txt(463,650,"SYSTEM SELF TEST",44,WHITE,true)
+-	txt(440,695,["DISPLAY BUS","REGION MAP","ACTUATOR CHANNELS","TELEMETRY READY"][mini(3,int(k*4))],21,MINT,true)
+-	txt(442,779,"CLICK OR PRESS A KEY TO SKIP",19,MUTED,true)
++	txt(593,414,"%03d%%"%roundi(k*100),51,WHITE,true)
++	txt(496,609,"SYSTEM SELF TEST",48,WHITE,true)
++	for i in 4:
++		var y=646+i*27
++		var active=k>=(i+1)/4.
++		var col=MINT if active and online[i] else MUTED
++		txt(498,y,channel_names[i],20,col,true)
++		txt(721,y,("READY" if online[i] else "CHECK") if active else "…",18,col,true)
++	txt(498,791,"CLICK OR PRESS A KEY TO SKIP",18,MUTED,true)

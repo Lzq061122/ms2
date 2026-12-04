@@ -1,0 +1,12 @@
+A arm 100 alerts {}
+B arm 62 alerts {'r_arm': 'limited'}
+C arm 0 alerts {'r_arm': 'failed', 'fin4': 'failed'}
+D arm 100 alerts {}
+front alpha bounds (111, 19, 633, 816)
+side alpha bounds (192, 17, 474, 819)
+back alpha bounds (97, 29, 609, 815)
+frame alpha bounds (111, 24, 619, 816)
+front visible picking pixels {'head': 12483, 'torso': 34626, 'pelvis': 24060, 'r_arm': 26296, 'l_arm': 25869, 'r_leg': 29261, 'l_leg': 29479, 'pack': 6141, 'fin1': 6107, 'fin2': 3724, 'fin3': 3217, 'fin4': 2946, 'fin5': 2666, 'fin6': 3052}
+frame visible picking pixels {'head': 8159, 'torso': 34052, 'pelvis': 16331, 'r_arm': 24504, 'l_arm': 24474, 'r_leg': 25038, 'l_leg': 25353, 'pack': 4269, 'fin1': 3061, 'fin2': 2982, 'fin3': 2392, 'fin4': 2102, 'fin5': 1839, 'fin6': 2267}
+Arm cover sample (158,379): external armor; clear air in the structural view.
+PASS: fixture agreement, registered colors, clear image margins.

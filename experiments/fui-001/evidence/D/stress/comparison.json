@@ -1,0 +1,13 @@
+{
+  "region": [
+    510,
+    260,
+    705,
+    706
+  ],
+  "nonselected_torso_leg_identical": true,
+  "image_size": [
+    1280,
+    1024
+  ]
+}

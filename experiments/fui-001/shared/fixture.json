@@ -1,0 +1,372 @@
+{
+  "states": {
+    "A": {
+      "energy": 96,
+      "temp": 43,
+      "propellant": 88,
+      "parts": {
+        "head": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "torso": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pelvis": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_arm": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "l_arm": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "l_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pack": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "rifle": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "launcher": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "shield": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin1": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin2": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin3": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin4": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin5": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin6": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        }
+      }
+    },
+    "B": {
+      "energy": 91,
+      "temp": 57,
+      "propellant": 85,
+      "parts": {
+        "head": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "torso": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pelvis": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_arm": {
+          "value": 62,
+          "status": "limited",
+          "effect": "Output limited"
+        },
+        "l_arm": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "l_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pack": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "rifle": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "launcher": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "shield": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin1": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin2": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin3": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin4": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin5": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin6": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        }
+      }
+    },
+    "C": {
+      "energy": 84,
+      "temp": 68,
+      "propellant": 80,
+      "parts": {
+        "head": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "torso": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pelvis": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_arm": {
+          "value": 0,
+          "status": "failed",
+          "effect": "Drive offline"
+        },
+        "l_arm": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "l_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pack": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "rifle": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "launcher": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "shield": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin1": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin2": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin3": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin4": {
+          "value": 0,
+          "status": "failed",
+          "effect": "Link offline"
+        },
+        "fin5": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin6": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        }
+      }
+    },
+    "D": {
+      "energy": 96,
+      "temp": 43,
+      "propellant": 88,
+      "parts": {
+        "head": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "torso": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pelvis": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_arm": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "l_arm": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "r_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "l_leg": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "pack": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "rifle": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "launcher": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "shield": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin1": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin2": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin3": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin4": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin5": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        },
+        "fin6": {
+          "value": 100,
+          "status": "ok",
+          "effect": "Nominal"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+--- before/instrument.gd
++++ after/instrument.gd
+@@ -22,6 +22,7 @@
+ var pictures={}
+ var regions:Dictionary
+ var id_image:Image
++var frame_image:Image
+ var phase=0.0
+ var time_in_state=0.0
+ var boot_time=0.0
+@@ -33,6 +34,7 @@
+ var targets:Array=[]
+ var art_plate:TextureRect
+ var region_bounds={}
++var frame_bounds={}
+ var glow:TextureRect
+ var glow_mat:ShaderMaterial
+ var ink_scale=1.0
+@@ -50,7 +52,7 @@
+ 	bold=load("res://shared/fonts/BarlowCondensed-SemiBold.ttf") if ResourceLoader.exists("res://shared/fonts/BarlowCondensed-SemiBold.ttf") else ThemeDB.fallback_font
+ 	readings=read_json("res://shared/fixture.json").get("states",{})
+ 	regions=read_json("res://shared/art/regions.json")
+-	for n in ["front","frame","back","side","arm","rifle","launcher","shield","fin","front_id"]:
++	for n in ["front","frame","back","side","arm","rifle","launcher","shield","fin","front_id","frame_id"]:
+ 		var path="res://shared/art/"+n+".png"
+ 		if ResourceLoader.exists(path): pictures[n]=load(path)
+ 	if pictures.has("front"):
+@@ -61,10 +63,14 @@
+ 		plate_material.shader=preload("res://routes/D/inspection.gdshader")
+ 		art_plate.material=plate_material
+ 		add_child(art_plate)
++	if pictures.has("frame_id"):
++		frame_image=pictures.frame_id.get_image()
++		if frame_image.is_compressed(): frame_image.decompress()
++		frame_bounds=map_extents(frame_image)
+ 	if pictures.has("front_id"):
+ 		id_image=pictures.front_id.get_image()
+ 		if id_image.is_compressed(): id_image.decompress()
+-		map_extents()
++		region_bounds=map_extents(id_image)
+ 		glow=TextureRect.new()
+ 		glow.texture=pictures.front_id
+ 		glow.mouse_filter=Control.MOUSE_FILTER_IGNORE
+@@ -131,11 +137,12 @@
+ 		if targets[i][0].has_point(pos):
+ 			input_action(targets[i][1])
+ 			return
+-	if not tactical and view in ["front","frame"] and id_image:
++	var pick_image=frame_image if view=="frame" else id_image
++	if not tactical and view in ["front","frame"] and pick_image:
+ 		var region=fit_rect(pictures.front,BODY)
+ 		if region.has_point(pos):
+-			var pixel=Vector2i((pos-region.position)/region.size*Vector2(id_image.get_size()))
+-			var color=id_image.get_pixelv(pixel)
++			var pixel=Vector2i((pos-region.position)/region.size*Vector2(pick_image.get_size()))
++			var color=pick_image.get_pixelv(pixel)
+ 			if color.a>.65:
+ 				var best=""
+ 				var best_dist=0.04
+@@ -148,17 +155,19 @@
+ 	var v=regions.get(id,[0,0,0])
+ 	return Vector3(v[0],v[1],v[2])/255.0
+ 
+-func map_extents():
++func map_extents(mask:Image)->Dictionary:
++	var extents={}
+ 	var lookup={}
+ 	for key_name in regions:
+ 		var c=regions[key_name]
+ 		lookup[Color8(c[0],c[1],c[2]).to_rgba32()]=key_name
+-	for y in range(0,id_image.get_height(),5):
+-		for x in range(0,id_image.get_width(),5):
+-			var id=lookup.get(id_image.get_pixel(x,y).to_rgba32(),"")
++	for y in range(0,mask.get_height(),5):
++		for x in range(0,mask.get_width(),5):
++			var id=lookup.get(mask.get_pixel(x,y).to_rgba32(),"")
+ 			if id=="": continue
+-			if region_bounds.has(id): region_bounds[id]=region_bounds[id].expand(Vector2(x,y))
+-			else: region_bounds[id]=Rect2(x,y,1,1)
++			if extents.has(id): extents[id]=extents[id].expand(Vector2(x,y))
++			else: extents[id]=Rect2(x,y,1,1)
++	return extents
+ 
+ func update_highlight():
+ 	if art_plate:
+@@ -169,8 +178,11 @@
+ 			art_plate.position=bounds.position
+ 			art_plate.size=bounds.size
+ 	if not glow: return
+-	glow.visible=(not tactical and boot_time>=BOOT and view in ["front","frame"])
++	var mask_name="frame_id" if view=="frame" else "front_id"
++	glow.visible=(not tactical and boot_time>=BOOT and view in ["front","frame"] and pictures.has(mask_name))
+ 	if not glow.visible: return
++	glow.texture=pictures[mask_name]
++	glow_mat.set_shader_parameter("region_ids",pictures[mask_name])
+ 	var r=fit_rect(pictures.front,BODY)
+ 	glow.position=r.position
+ 	glow.size=r.size
+@@ -339,9 +351,10 @@
+ 	line(278,161,456,161,LILAC,3)
+ 	marks(254,254,93,true)
+ 	marks(856,570,93,true)
+-	if view in ["front","frame"] and region_bounds.has(selected):
++	var extents=frame_bounds if view=="frame" else region_bounds
++	if view in ["front","frame"] and extents.has(selected):
+ 		var rr=fit_rect(pictures.front,BODY)
+-		var pos=rr.position+(region_bounds[selected].get_center()/pictures.front.get_size())*rr.size
++		var pos=rr.position+(extents[selected].get_center()/pictures.front.get_size())*rr.size
+ 		var left=pos.x<origin.x
+ 		var elbow=Vector2(300 if left else 789,pos.y-26)
+ 		var end=Vector2(255 if left else 851,elbow.y)
+--- before/observe.gd
++++ after/observe.gd
+@@ -59,7 +59,9 @@
+ 		"ready": expect("normal self-test completes",p.boot_time>=p.BOOT and p.state=="A")
+ 		"B": click(Vector2(263,982)); expect("B limited output and 62 percent",p.state=="B" and int(p.part("r_arm").value)==62 and p.part("r_arm").status=="limited")
+ 		"arm": click(Vector2(163,640)); expect("right-arm inspection",p.selected=="r_arm")
+-		"frame": click(Vector2(428,790)); expect("structure layer",p.view=="frame")
++		"frame":
++			check_removed_armor()
++			expect("structure layer",p.view=="frame")
+ 		"tactical": click(Vector2(1095,37)); expect("forward page switch",p.tactical)
+ 		"C":
+ 			click(Vector2(312,983))
+@@ -152,13 +154,34 @@
+ 		get_tree().quit()
+ 	pending=false
+ 
++func check_removed_armor():
++	var p=lab.instrument
++	var removed=Vector2(158.5,379.5)
++	var valid=false
++	if p.frame_image:
++		var armor=p.id_image.get_pixelv(Vector2i(removed))
++		valid=armor.a>.98 and p.rgb("r_arm").distance_to(Vector3(armor.r,armor.g,armor.b))<.01 and p.frame_image.get_pixelv(Vector2i(removed)).a<.02
++	expect("registered arm pixel becomes empty after removing armor",valid)
++	if not valid: return
++	var bounds=p.fit_rect(p.pictures.front,p.BODY)
++	var pos=bounds.position+removed/p.pictures.front.get_size()*bounds.size
++	click(Vector2(162,665))
++	click(pos)
++	expect("exterior pixel picks right arm in armor view",p.selected=="r_arm")
++	click(Vector2(428,790))
++	click(Vector2(162,665))
++	click(pos)
++	expect("same pixel cannot select removed armor in frame view",p.selected=="l_arm")
++	results["removed_armor_probe"]={"source_pixel":[removed.x,removed.y],"panel_pixel":[pos.x,pos.y]}
++	click(Vector2(162,639))
++
+ func check_regions():
+ 	var p=lab.instrument
+ 	if not p.id_image: expect("front part map available",false);return
+ 	var r=p.fit_rect(p.pictures.front,p.BODY)
+ 	var seen={}
+-	for y in range(3,p.id_image.get_height(),9):
+-		for x in range(3,p.id_image.get_width(),9):
++	for y in range(2,p.id_image.get_height(),4):
++		for x in range(2,p.id_image.get_width(),4):
+ 			var c=p.id_image.get_pixel(x,y)
+ 			if c.a<.99: continue
+ 			for id in p.regions:
+@@ -166,7 +189,7 @@
+ 				var point=r.position+(Vector2(x,y)+Vector2(.5,.5))/Vector2(p.id_image.get_size())*r.size
+ 				click(point)
+ 				if p.selected==id: seen[id]=true
+-	expect("visible front regions respond to silhouette picks",seen.size()>=5)
++	for id in p.regions: expect("front silhouette pick "+id,seen.has(id))
+ 	results["mapped_regions"]=seen.keys()
+ 
+ func select_by_index(id):

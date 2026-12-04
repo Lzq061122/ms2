@@ -1,0 +1,132 @@
+--- before/instrument.gd
++++ after/instrument.gd
+@@ -12,7 +12,7 @@
+ const AMBER=Color("#ffc077")
+ const RED=Color("#ff797b")
+ const PART_NAMES={"head":"HEAD ARRAY","torso":"TORSO","pelvis":"HIP SECTION","r_arm":"RIGHT ARM","l_arm":"LEFT ARM","r_leg":"RIGHT LEG","l_leg":"LEFT LEG","pack":"BACKPACK","rifle":"RIFLE","launcher":"LAUNCHER","shield":"SHIELD","fin1":"FIN 01","fin2":"FIN 02","fin3":"FIN 03","fin4":"FIN 04","fin5":"FIN 05","fin6":"FIN 06"}
+-const BODY=Rect2(206,180,666,625)
++const BODY=Rect2(220,190,648,552)
+ const DIAG=Vector2(914,205)
+ const BOOT=2.4
+ const PERIOD=5.0
+@@ -31,6 +31,8 @@
+ var tactical=false
+ var automatic=false
+ var targets:Array=[]
++var art_plate:TextureRect
++var region_bounds={}
+ var glow:TextureRect
+ var glow_mat:ShaderMaterial
+ var ink_scale=1.0
+@@ -53,9 +55,18 @@
+ 	for n in ["front","frame","back","side","arm","rifle","launcher","shield","fin","front_id"]:
+ 		var path="res://shared/art/"+n+".png"
+ 		if ResourceLoader.exists(path): pictures[n]=load(path)
++	if pictures.has("front"):
++		art_plate=TextureRect.new()
++		art_plate.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
++		art_plate.mouse_filter=Control.MOUSE_FILTER_IGNORE
++		var plate_material=ShaderMaterial.new()
++		plate_material.shader=preload("res://routes/D/inspection.gdshader")
++		art_plate.material=plate_material
++		add_child(art_plate)
+ 	if pictures.has("front_id"):
+ 		id_image=pictures.front_id.get_image()
+ 		if id_image.is_compressed(): id_image.decompress()
++		map_extents()
+ 		glow=TextureRect.new()
+ 		glow.texture=pictures.front_id
+ 		glow.mouse_filter=Control.MOUSE_FILTER_IGNORE
+@@ -144,7 +155,26 @@
+ 	var v=regions.get(id,[0,0,0])
+ 	return Vector3(v[0],v[1],v[2])/255.0
+ 
++func map_extents():
++	var lookup={}
++	for key_name in regions:
++		var c=regions[key_name]
++		lookup[Color8(c[0],c[1],c[2]).to_rgba32()]=key_name
++	for y in range(0,id_image.get_height(),5):
++		for x in range(0,id_image.get_width(),5):
++			var id=lookup.get(id_image.get_pixel(x,y).to_rgba32(),"")
++			if id=="": continue
++			if region_bounds.has(id): region_bounds[id]=region_bounds[id].expand(Vector2(x,y))
++			else: region_bounds[id]=Rect2(x,y,1,1)
++
+ func update_highlight():
++	if art_plate:
++		art_plate.visible=not tactical and boot_time>=BOOT
++		if art_plate.visible and pictures.has(view):
++			var bounds=fit_rect(pictures[view],BODY)
++			art_plate.texture=pictures[view]
++			art_plate.position=bounds.position
++			art_plate.size=bounds.size
+ 	if not glow: return
+ 	glow.visible=(not tactical and boot_time>=BOOT and view in ["front","frame"])
+ 	if not glow.visible: return
+@@ -224,7 +254,7 @@
+ func header():
+ 	logo(30,26)
+ 	txt(75,42,"FLIGHT TEST DIVISION",20,WHITE,true)
+-	line(264,33,483,33,LINE)
++	line(315,33,483,33,LINE)
+ 	txt(497,42,"FT–01   /   CENTRAL DISPLAY",19,MUTED,true)
+ 	tab(884,18,157,40,"01  STATUS",not tactical,"status")
+ 	tab(1049,18,198,40,"02  TACTICAL",tactical,"tactical")
+@@ -275,9 +305,17 @@
+ 			register(x,y,90,27,"select/"+id)
+ 
+ func model():
+-	var origin=Vector2(537,484)
++	var origin=Vector2(537,466)
+ 	var bp=[Vector2(242,192),Vector2(275,161),Vector2(812,161),Vector2(879,222),Vector2(879,695),Vector2(819,754),Vector2(277,754),Vector2(232,713)]
+ 	poly(bp,Color("#211d31"))
++	# The lower brackets follow the shoulder-to-heel envelope.
++	var carrier=[Vector2(243,225),Vector2(274,191),Vector2(327,191),Vector2(309,200),Vector2(281,200),Vector2(252,234)]
++	poly(carrier,Color("#564660"))
++	var lower=[Vector2(236,688),Vector2(274,721),Vector2(365,721),Vector2(387,747),Vector2(349,747),Vector2(331,734),Vector2(267,734),Vector2(235,705)]
++	poly(lower,Color("#54445e"))
++	var mirrored=[]
++	for point in lower: mirrored.append(Vector2(1107-point.x,point.y))
++	poly(mirrored,Color("#54445e"))
+ 	for rad in [201,224,248]:
+ 		arc(origin,rad,219,321,GRID)
+ 		arc(origin,rad,38,142,GRID)
+@@ -297,7 +335,17 @@
+ 	line(278,161,456,161,LILAC,3)
+ 	marks(254,254,93,true)
+ 	marks(856,570,93,true)
+-	pic(view,BODY)
++	if view in ["front","frame"] and region_bounds.has(selected):
++		var rr=fit_rect(pictures.front,BODY)
++		var pos=rr.position+(region_bounds[selected].get_center()/pictures.front.get_size())*rr.size
++		var left=pos.x<origin.x
++		var elbow=Vector2(300 if left else 789,pos.y-26)
++		var end=Vector2(255 if left else 851,elbow.y)
++		var c=status_color(part(selected).status)
++		draw_line(pos,elbow,c,1.5,true)
++		draw_line(elbow,end,c,1.5,true)
++		draw_circle(end,3.5,c)
++		txt(end.x-6 if left else end.x-63,end.y-9,selected.to_upper().replace("_","."),16,c,true)
+ 	txt(267,195,{"front":"ANTERIOR","frame":"FRAME STUDY","side":"LATERAL","back":"POSTERIOR"}[view],21,WHITE,true)
+ 	txt(774,735,"FT–01",23,LILAC,true)
+ 	for i in 4:
+@@ -323,10 +371,16 @@
+ 		arc(center,r,282,356,LINE)
+ 	line(4,157,43,157,LINE)
+ 	line(267,157,303,157,LINE)
+-	pic(id,Rect2(18,51,274,210))
++	if selected in ["head","torso","pelvis","l_arm","r_leg","l_leg"] and region_bounds.has(selected):
++		var region=region_bounds[selected].grow(9)
++		var factor=minf(263./region.size.x,184./region.size.y)
++		var dest=Rect2(center-region.size*factor*.5,region.size*factor)
++		draw_texture_rect_region(pictures.front,dest,region)
++	else:
++		pic(id,Rect2(13,55,282,198))
+ 	txt(0,290,"ACTUATOR RETURN" if selected=="r_arm" else "COMPONENT HEALTH",20,MUTED,true)
+ 	txt(-2,363,"%02d"%int(p.value),74,c,true)
+-	txt(111,359,"%",34,c,true)
++	txt(106 if int(p.value)<100 else 136,359,"%",30,c,true)
+ 	txt(167,353,str(p.status).to_upper(),27,c,true)
+ 	for j in 32: rect(j*10.2,380,7.5,11,c if j<roundi(float(p.value)*.32) else GRID)
+ 	txt(0,428,"OUTPUT REPORT",17,LILAC,true)

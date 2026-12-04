@@ -1,0 +1,14 @@
+--- before/highlight.gdshader
++++ after/highlight.gdshader
+@@ -28,5 +28,11 @@
+             opacity=0.56;
+         }
+     }
++    if(opacity>0.0){
++        vec2 dx=vec2(TEXTURE_PIXEL_SIZE.x*2.0,0.0);
++        vec2 dy=vec2(0.0,TEXTURE_PIXEL_SIZE.y*2.0);
++        float border=distance(mask.rgb,texture(region_ids,UV+dx).rgb)+distance(mask.rgb,texture(region_ids,UV-dx).rgb)+distance(mask.rgb,texture(region_ids,UV+dy).rgb)+distance(mask.rgb,texture(region_ids,UV-dy).rgb);
++        opacity=border>.13 ? min(1.0,opacity+.39) : opacity*.58;
++    }
+     COLOR=vec4(c,opacity);
+ }

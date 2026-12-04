@@ -1,0 +1,396 @@
+{
+  "B": {
+    "bench": false,
+    "elapsed": 3.65265776190478,
+    "input_to_two_composited_frames_ms": 20.465,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "C": {
+    "bench": false,
+    "elapsed": 7.60247111111119,
+    "input_to_two_composited_frames_ms": 21.0,
+    "layer": "frame",
+    "part": "r_arm",
+    "state": "C",
+    "tactical": true
+  },
+  "C-airframe": {
+    "bench": false,
+    "elapsed": 8.50014288888898,
+    "input_to_two_composited_frames_ms": 27.041,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "C",
+    "tactical": false
+  },
+  "C-fin04": {
+    "bench": false,
+    "elapsed": 9.35414588888896,
+    "input_to_two_composited_frames_ms": 21.225,
+    "layer": "front",
+    "part": "fin4",
+    "state": "C",
+    "tactical": false
+  },
+  "D": {
+    "bench": false,
+    "elapsed": 11.2007477777779,
+    "input_to_two_composited_frames_ms": 27.847,
+    "layer": "front",
+    "part": "fin5",
+    "state": "D",
+    "tactical": false
+  },
+  "arm": {
+    "bench": false,
+    "elapsed": 4.60411688888893,
+    "input_to_two_composited_frames_ms": 21.008,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "auto": {
+    "bench": false,
+    "elapsed": 14.2549965555558,
+    "input_to_two_composited_frames_ms": 21.032,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "A",
+    "tactical": false
+  },
+  "auto-B": {
+    "bench": false,
+    "elapsed": 19.7012500476185,
+    "input_to_two_composited_frames_ms": 20.45,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "bench": {
+    "bench": true,
+    "elapsed": 12.206819888889,
+    "input_to_two_composited_frames_ms": 20.43,
+    "layer": "front",
+    "part": "fin5",
+    "state": "D",
+    "tactical": false
+  },
+  "boot": {
+    "bench": false,
+    "elapsed": 0.552993666666666,
+    "input_to_two_composited_frames_ms": 20.735,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "A",
+    "tactical": false
+  },
+  "checks": [
+    {
+      "check": "normal self-test completes",
+      "pass": true
+    },
+    {
+      "check": "B limited output and 62 percent",
+      "pass": true
+    },
+    {
+      "check": "right-arm inspection",
+      "pass": true
+    },
+    {
+      "check": "registered arm pixel becomes empty after removing armor",
+      "pass": true
+    },
+    {
+      "check": "exterior pixel picks right arm in armor view",
+      "pass": true
+    },
+    {
+      "check": "same pixel cannot select removed armor in frame view",
+      "pass": true
+    },
+    {
+      "check": "structure layer",
+      "pass": true
+    },
+    {
+      "check": "forward page switch",
+      "pass": true
+    },
+    {
+      "check": "C arm fail plus independent fault",
+      "pass": true
+    },
+    {
+      "check": "C overview has right arm and 4th remote fault",
+      "pass": true
+    },
+    {
+      "check": "C fin 04 individual failure",
+      "pass": true
+    },
+    {
+      "check": "individual unit from tactical table",
+      "pass": true
+    },
+    {
+      "check": "D clears all warnings and STATUS returns",
+      "pass": true
+    },
+    {
+      "check": "perspective screen",
+      "pass": true
+    },
+    {
+      "check": "perspective left selection",
+      "pass": true
+    },
+    {
+      "check": "perspective B plus silhouette right-arm pick",
+      "pass": true
+    },
+    {
+      "check": "UV round-trip under one native pixel",
+      "pass": true
+    },
+    {
+      "check": "automatic advance enabled",
+      "pass": true
+    },
+    {
+      "check": "automatic fixture changes",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick head",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick torso",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick pelvis",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick r_arm",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick l_arm",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick r_leg",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick l_leg",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick pack",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick fin1",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick fin2",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick fin3",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick fin4",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick fin5",
+      "pass": true
+    },
+    {
+      "check": "front silhouette pick fin6",
+      "pass": true
+    },
+    {
+      "check": "operative selection head",
+      "pass": true
+    },
+    {
+      "check": "operative selection torso",
+      "pass": true
+    },
+    {
+      "check": "operative selection pelvis",
+      "pass": true
+    },
+    {
+      "check": "operative selection r_arm",
+      "pass": true
+    },
+    {
+      "check": "operative selection l_arm",
+      "pass": true
+    },
+    {
+      "check": "operative selection r_leg",
+      "pass": true
+    },
+    {
+      "check": "operative selection l_leg",
+      "pass": true
+    },
+    {
+      "check": "operative selection pack",
+      "pass": true
+    },
+    {
+      "check": "operative selection rifle",
+      "pass": true
+    },
+    {
+      "check": "operative selection launcher",
+      "pass": true
+    },
+    {
+      "check": "operative selection shield",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin1",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin2",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin3",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin4",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin5",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin6",
+      "pass": true
+    },
+    {
+      "check": "self test restart",
+      "pass": true
+    },
+    {
+      "check": "boot interrupt",
+      "pass": true
+    }
+  ],
+  "fin": {
+    "bench": false,
+    "elapsed": 10.200142888889,
+    "input_to_two_composited_frames_ms": 27.561,
+    "layer": "front",
+    "part": "fin5",
+    "state": "C",
+    "tactical": true
+  },
+  "frame": {
+    "bench": false,
+    "elapsed": 5.55585000000005,
+    "input_to_two_composited_frames_ms": 20.399,
+    "layer": "frame",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "mapped": {
+    "bench": true,
+    "elapsed": 13.2567942222224,
+    "input_to_two_composited_frames_ms": 20.819,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "mapped_regions": [
+    "fin1",
+    "fin2",
+    "head",
+    "fin3",
+    "fin4",
+    "fin5",
+    "fin6",
+    "l_arm",
+    "r_arm",
+    "torso",
+    "pack",
+    "pelvis",
+    "r_leg",
+    "l_leg"
+  ],
+  "perspective_pixel": [
+    377.933715820313,
+    844.172119140625
+  ],
+  "ready": {
+    "bench": false,
+    "elapsed": 2.70100430158732,
+    "input_to_two_composited_frames_ms": 20.694,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "A",
+    "tactical": false
+  },
+  "removed_armor_probe": {
+    "panel_pixel": [
+      411.585693359375,
+      439.385711669922
+    ],
+    "source_pixel": [
+      158.5,
+      379.5
+    ]
+  },
+  "stress": {
+    "bench": false,
+    "elapsed": 20.6001428888882,
+    "input_to_two_composited_frames_ms": 43.305,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "tactical": {
+    "bench": false,
+    "elapsed": 6.60344446031752,
+    "input_to_two_composited_frames_ms": 20.863,
+    "layer": "frame",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": true
+  },
+  "timing": {
+    "driver": "opengl3",
+    "engine": "4.7.2-stable (official)",
+    "frames": 1972,
+    "observed_fps": 139.064031370363,
+    "p95_frame_ms": 7.526,
+    "renderer": "NVIDIA GeForce RTX 5070 Ti",
+    "run_ms": 20844,
+    "window": "(1280, 1024)"
+  }
+}

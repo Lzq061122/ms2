@@ -1,0 +1,9 @@
+{
+  "empty_directory_before_launch": true,
+  "entry": "routes/D/run.ps1 -Verify",
+  "runtime": "4.7.2-stable (steam)",
+  "checks": 52,
+  "failed": 0,
+  "wall_seconds": 25.04,
+  "region_count": 14
+}

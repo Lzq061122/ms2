@@ -1,0 +1,27 @@
+; Standalone display laboratory
+config_version=5
+
+[application]
+config/name="Flight Test 01 | Instrument Laboratory"
+run/main_scene="res://routes/D/Console.tscn"
+config/features=PackedStringArray("4.7","GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.048,0.044,0.085,1)
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=1024
+window/size/window_width_override=960
+window/size/window_height_override=768
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=1
+
+[editor]
+import/use_multiple_threads=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.035,0.035,0.068,1)
+textures/default_filters/use_nearest_mipmap_filter=false

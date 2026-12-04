@@ -1,0 +1,84 @@
+--- before/instrument.gd
++++ after/instrument.gd
+@@ -38,8 +38,6 @@
+ var ink_scale=1.0
+ var diagnostic_offset=Vector2.ZERO
+ var stress=false
+-var history:Array=[]
+-var sample_clock=0.0
+ var clicks=0
+ 
+ func read_json(path):
+@@ -88,11 +86,6 @@
+ 		time_in_state+=delta
+ 		if automatic and time_in_state>=PERIOD:
+ 			change_state("ABCD"[("ABCD".find(state)+1)%4])
+-		sample_clock+=delta
+-		if sample_clock>=.15 and not readings.is_empty():
+-			sample_clock=0
+-			history.append(int(data().get("energy",0)))
+-			if history.size()>30: history.pop_front()
+ 	update_highlight()
+ 	queue_redraw()
+ 
+@@ -402,20 +395,26 @@
+ 	txt(-2,363,number,83,c,true)
+ 	var number_w=bold.get_string_size(number,HORIZONTAL_ALIGNMENT_LEFT,-1,roundi(83*ink_scale)).x
+ 	txt(number_w+5,359,"%",30,c,true)
+-	txt(180,353,str(p.status).to_upper(),30,c,true)
++	txt(190,351,"OF NOMINAL",20,MUTED,true)
+ 	for j in 32: rect(j*10.2,380,7.5,11,c if j<roundi(float(p.value)*.32) else GRID)
+ 	txt(0,425,"OUTPUT REPORT",18,LILAC,true)
+ 	rect(0,439,4,28,c)
+ 	draw_multiline_string(font,Vector2(13,462),str(p.effect),HORIZONTAL_ALIGNMENT_LEFT,305,24,2,WHITE)
+ 	line(0,504,330,504,GRID)
+-	txt(0,530,"BUS ENERGY  /  LAST 4.5 s",18,MUTED,true)
+-	line(0,573,330,573,GRID)
+-	for n in 7: line(n*55,540,n*55,574,GRID)
+-	if history.size()>1:
+-		for i in range(1,history.size()):
+-			var a=Vector2((i-1)*11,571-float(history[i-1])*.27)
+-			var b=Vector2(i*11,571-float(history[i])*.27)
+-			draw_line(a,b,MINT,1.5,true)
++	txt(0,529,"COMPONENT RETURN  /  TEST POINTS",18,MUTED,true)
++	var last=Vector2.ZERO
++	for n in 4:
++		var letter="ABCD"[n]
++		var fixture_part=readings[letter].parts[selected]
++		var pos=Vector2(12+n*96,576.-float(fixture_part.value)*.31)
++		line(pos.x,540,pos.x,578,GRID)
++		if n: draw_line(last,pos,LINE,1.5,true)
++		var tone=status_color(fixture_part.status)
++		var now=letter==state
++		draw_circle(pos,5.5 if now else 3.3,tone)
++		if now: arc(pos,9,0,360,tone)
++		txt(pos.x-5,602,letter,19,WHITE if now else MUTED,true)
++		last=pos
+ 	if stress:
+ 		draw_circle(Vector2(308,287),5,AMBER)
+ 		txt(239,300,"TEST",15,AMBER,true)
+@@ -430,18 +429,18 @@
+ 		var x=30+i*208
+ 		var c=status_color(part(id).status)
+ 		rect(x,866,200,67,PLATE if selected!=id else Color("#3e3551"))
+-		pic(id,Rect2(x+6,873,80,50))
+-		txt(x+94,895,PART_NAMES[id],21,WHITE,true)
+-		txt(x+94,918,str(part(id).status).to_upper(),16,c,true)
++		pic(id,Rect2(x+4,871,102,54))
++		txt(x+113,895,PART_NAMES[id],21,WHITE,true)
++		txt(x+113,918,str(part(id).status).to_upper(),17,c,true)
+ 		register(x,863,198,76,"select/"+id)
+ 	for i in 6:
+ 		var id="fin"+str(i+1)
+ 		var x=671+i*97
+ 		var c=status_color(part(id).status)
+ 		rect(x,866,87,67,PLATE if selected!=id else Color("#3e3551"))
+-		pic("fin",Rect2(x+4,872,31,49))
+-		txt(x+41,895,"%02d"%(i+1),24,WHITE,true)
+-		rect(x+42,909,24,4,c)
++		pic("fin",Rect2(x+4,871,35,55))
++		txt(x+43,895,"%02d"%(i+1),26,WHITE,true)
++		txt(x+43,916,"OK" if part(id).status=="ok" else "FAIL",17,c,true)
+ 		register(x,865,87,73,"select/"+id)
+ 
+ func bottom_strip():

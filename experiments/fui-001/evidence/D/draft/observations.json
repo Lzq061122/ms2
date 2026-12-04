@@ -1,0 +1,272 @@
+{
+  "B": {
+    "bench": false,
+    "elapsed": 3.65251400000004,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "C": {
+    "bench": false,
+    "elapsed": 7.6062080000001,
+    "layer": "frame",
+    "part": "r_arm",
+    "state": "C",
+    "tactical": true
+  },
+  "D": {
+    "bench": false,
+    "elapsed": 9.65424158730176,
+    "layer": "front",
+    "part": "fin5",
+    "state": "D",
+    "tactical": false
+  },
+  "arm": {
+    "bench": false,
+    "elapsed": 4.60387511111117,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "auto": {
+    "bench": false,
+    "elapsed": 13.0065583650796,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "A",
+    "tactical": false
+  },
+  "auto-B": {
+    "bench": false,
+    "elapsed": 18.5016171428577,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "bench": {
+    "bench": true,
+    "elapsed": 10.7028192539684,
+    "layer": "front",
+    "part": "fin5",
+    "state": "D",
+    "tactical": false
+  },
+  "boot": {
+    "bench": false,
+    "elapsed": 0.550224333333333,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "A",
+    "tactical": false
+  },
+  "checks": [
+    {
+      "check": "normal self-test completes",
+      "pass": true
+    },
+    {
+      "check": "B limited output and 62 percent",
+      "pass": true
+    },
+    {
+      "check": "right-arm inspection",
+      "pass": true
+    },
+    {
+      "check": "structure layer",
+      "pass": true
+    },
+    {
+      "check": "forward page switch",
+      "pass": true
+    },
+    {
+      "check": "C arm fail plus independent fault",
+      "pass": true
+    },
+    {
+      "check": "individual unit from tactical table",
+      "pass": true
+    },
+    {
+      "check": "D clears all warnings and STATUS returns",
+      "pass": true
+    },
+    {
+      "check": "perspective screen",
+      "pass": true
+    },
+    {
+      "check": "perspective input B and right-arm",
+      "pass": true
+    },
+    {
+      "check": "UV round-trip under one native pixel",
+      "pass": true
+    },
+    {
+      "check": "automatic advance enabled",
+      "pass": true
+    },
+    {
+      "check": "automatic fixture changes",
+      "pass": true
+    },
+    {
+      "check": "visible front regions respond to silhouette picks",
+      "pass": true
+    },
+    {
+      "check": "operative selection head",
+      "pass": true
+    },
+    {
+      "check": "operative selection torso",
+      "pass": true
+    },
+    {
+      "check": "operative selection pelvis",
+      "pass": true
+    },
+    {
+      "check": "operative selection r_arm",
+      "pass": true
+    },
+    {
+      "check": "operative selection l_arm",
+      "pass": true
+    },
+    {
+      "check": "operative selection r_leg",
+      "pass": true
+    },
+    {
+      "check": "operative selection l_leg",
+      "pass": true
+    },
+    {
+      "check": "operative selection pack",
+      "pass": true
+    },
+    {
+      "check": "operative selection rifle",
+      "pass": true
+    },
+    {
+      "check": "operative selection launcher",
+      "pass": true
+    },
+    {
+      "check": "operative selection shield",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin1",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin2",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin3",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin4",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin5",
+      "pass": true
+    },
+    {
+      "check": "operative selection fin6",
+      "pass": true
+    },
+    {
+      "check": "self test restart",
+      "pass": true
+    },
+    {
+      "check": "boot interrupt",
+      "pass": true
+    }
+  ],
+  "fin": {
+    "bench": false,
+    "elapsed": 8.55040300000013,
+    "layer": "frame",
+    "part": "fin5",
+    "state": "C",
+    "tactical": true
+  },
+  "frame": {
+    "bench": false,
+    "elapsed": 5.55555555555563,
+    "layer": "frame",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "mapped": {
+    "bench": true,
+    "elapsed": 11.8051574761907,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "mapped_regions": [
+    "head",
+    "l_arm",
+    "torso",
+    "r_arm",
+    "pack",
+    "pelvis",
+    "r_leg",
+    "l_leg"
+  ],
+  "perspective_pixel": [
+    377.933715820313,
+    844.172119140625
+  ],
+  "ready": {
+    "bench": false,
+    "elapsed": 2.70317430158732,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "A",
+    "tactical": false
+  },
+  "stress": {
+    "bench": false,
+    "elapsed": 19.5011866984132,
+    "layer": "front",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": false
+  },
+  "tactical": {
+    "bench": false,
+    "elapsed": 6.60416666666676,
+    "layer": "frame",
+    "part": "r_arm",
+    "state": "B",
+    "tactical": true
+  },
+  "timing": {
+    "driver": "opengl3",
+    "engine": "4.7.2-stable (steam)",
+    "frames": 1974,
+    "observed_fps": 139.892183804156,
+    "p95_frame_ms": 7.514,
+    "renderer": "NVIDIA GeForce RTX 5070 Ti",
+    "run_ms": 19651,
+    "window": "(1280, 1024)"
+  }
+}
