@@ -1,0 +1,28 @@
+<Rive version="1" kind="fragment">
+  <Artboard width="450" height="140" viewModelId="0:40" styleId="0:5" defaultStateMachineId="0:7" name="Actuator feedback" id="0:2">
+    <Fill name="Phosphor ground"><SolidColor colorValue="FF101A27"/></Fill>
+    <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+    <Shape x="25" y="74" scaleX="4" name="Output">
+      <Rectangle originX="0" originY="0" width="100" height="12">
+        <DataBindContext sourcePathIds="0:40-0:42" propertyKey="20"/>
+      </Rectangle>
+      <Fill><SolidColor colorValue="FFF3AD76"/></Fill>
+    </Shape>
+    <Shape x="25" y="74" scaleX="4" name="Track">
+      <Rectangle originX="0" originY="0" width="100" height="12"/>
+      <Fill><SolidColor colorValue="FF304552"/></Fill>
+    </Shape>
+    <Shape x="25" y="98" name="Lower datum">
+      <Rectangle originX="0" originY="0" width="400" height="2"/>
+      <Fill><SolidColor colorValue="FF627F89"/></Fill>
+    </Shape>
+    <StateMachine name="Telemetry" id="0:7"><StateMachineLayer name="Live reading" id="0:8"><AnyState x="140" y="-100"/><ExitState x="280" y="-100"/><EntryState/></StateMachineLayer></StateMachine>
+  </Artboard>
+  <ViewModel defaultInstanceId="0:41" name="Actuator" id="0:40">
+    <ViewModelPropertyNumber name="output" id="0:42"/>
+    <ViewModelInstance exports="true" name="Bench" id="0:41">
+      <ViewModelInstanceNumber viewModelPropertyId="0:42" propertyValue="100"/>
+    </ViewModelInstance>
+  </ViewModel>
+</Rive>
+

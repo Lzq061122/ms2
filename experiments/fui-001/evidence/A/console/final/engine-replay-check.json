@@ -1,0 +1,170 @@
+{
+  "frames": 540,
+  "fps": 30,
+  "seconds": 18,
+  "source": "one official Rive renderer; 60 Hz simulation, every second frame captured; 10 pointer events",
+  "color_samples": [
+    {
+      "seconds": 4.25,
+      "reference": "B.png",
+      "samples": [
+        {
+          "xy": [
+            248,
+            300
+          ],
+          "video": [
+            156,
+            171,
+            155
+          ],
+          "reference": [
+            157,
+            173,
+            157
+          ]
+        },
+        {
+          "xy": [
+            760,
+            430
+          ],
+          "video": [
+            149,
+            167,
+            152
+          ],
+          "reference": [
+            150,
+            168,
+            152
+          ]
+        },
+        {
+          "xy": [
+            775,
+            898
+          ],
+          "video": [
+            16,
+            26,
+            32
+          ],
+          "reference": [
+            16,
+            27,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 8.75,
+      "reference": "C.png",
+      "samples": [
+        {
+          "xy": [
+            248,
+            300
+          ],
+          "video": [
+            156,
+            171,
+            155
+          ],
+          "reference": [
+            157,
+            173,
+            157
+          ]
+        },
+        {
+          "xy": [
+            760,
+            430
+          ],
+          "video": [
+            149,
+            167,
+            152
+          ],
+          "reference": [
+            150,
+            168,
+            152
+          ]
+        },
+        {
+          "xy": [
+            775,
+            898
+          ],
+          "video": [
+            16,
+            26,
+            32
+          ],
+          "reference": [
+            16,
+            27,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 11.5,
+      "reference": "tactical.png",
+      "samples": [
+        {
+          "xy": [
+            248,
+            300
+          ],
+          "video": [
+            20,
+            37,
+            43
+          ],
+          "reference": [
+            22,
+            38,
+            44
+          ]
+        },
+        {
+          "xy": [
+            760,
+            430
+          ],
+          "video": [
+            20,
+            37,
+            43
+          ],
+          "reference": [
+            22,
+            38,
+            44
+          ]
+        },
+        {
+          "xy": [
+            775,
+            898
+          ],
+          "video": [
+            16,
+            26,
+            32
+          ],
+          "reference": [
+            16,
+            27,
+            32
+          ]
+        }
+      ]
+    }
+  ]
+}

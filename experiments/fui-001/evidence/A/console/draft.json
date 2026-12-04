@@ -1,0 +1,769 @@
+{
+  "schema": 1,
+  "artboard": "FT 01 Inspection Console",
+  "stateMachine": "Telemetry and input",
+  "viewModel": {
+    "name": "Central display",
+    "viewModel": "Instrument",
+    "properties": [
+      {
+        "name": "statusTab",
+        "path": "statusTab",
+        "type": "number",
+        "value": 1,
+        "changed": false
+      },
+      {
+        "name": "tacticalTab",
+        "path": "tacticalTab",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "pageName",
+        "path": "pageName",
+        "type": "string",
+        "value": "01  /  AIRFRAME INSPECTION",
+        "changed": false
+      },
+      {
+        "name": "banner",
+        "path": "banner",
+        "type": "string",
+        "value": "01  /  RIGHT ARM",
+        "changed": true
+      },
+      {
+        "name": "warn",
+        "path": "warn",
+        "type": "number",
+        "value": 1,
+        "changed": true
+      },
+      {
+        "name": "fail",
+        "path": "fail",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frontOn",
+        "path": "frontOn",
+        "type": "number",
+        "value": 1,
+        "changed": false
+      },
+      {
+        "name": "frameOn",
+        "path": "frameOn",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_head_pick",
+        "path": "front_head_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_torso_pick",
+        "path": "front_torso_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_pelvis_pick",
+        "path": "front_pelvis_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_r_arm_pick",
+        "path": "front_r_arm_pick",
+        "type": "number",
+        "value": 0,
+        "changed": true
+      },
+      {
+        "name": "front_r_arm_limited",
+        "path": "front_r_arm_limited",
+        "type": "number",
+        "value": 1,
+        "changed": true
+      },
+      {
+        "name": "front_r_arm_failed",
+        "path": "front_r_arm_failed",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_l_arm_pick",
+        "path": "front_l_arm_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_r_leg_pick",
+        "path": "front_r_leg_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_l_leg_pick",
+        "path": "front_l_leg_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_pack_pick",
+        "path": "front_pack_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin1_pick",
+        "path": "front_fin1_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin2_pick",
+        "path": "front_fin2_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin3_pick",
+        "path": "front_fin3_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin4_pick",
+        "path": "front_fin4_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin4_limited",
+        "path": "front_fin4_limited",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin4_failed",
+        "path": "front_fin4_failed",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin5_pick",
+        "path": "front_fin5_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "front_fin6_pick",
+        "path": "front_fin6_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_head_pick",
+        "path": "frame_head_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_torso_pick",
+        "path": "frame_torso_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_pelvis_pick",
+        "path": "frame_pelvis_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_r_arm_pick",
+        "path": "frame_r_arm_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_r_arm_limited",
+        "path": "frame_r_arm_limited",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_r_arm_failed",
+        "path": "frame_r_arm_failed",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_l_arm_pick",
+        "path": "frame_l_arm_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_r_leg_pick",
+        "path": "frame_r_leg_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_l_leg_pick",
+        "path": "frame_l_leg_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_pack_pick",
+        "path": "frame_pack_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin1_pick",
+        "path": "frame_fin1_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin2_pick",
+        "path": "frame_fin2_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin3_pick",
+        "path": "frame_fin3_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin4_pick",
+        "path": "frame_fin4_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin4_limited",
+        "path": "frame_fin4_limited",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin4_failed",
+        "path": "frame_fin4_failed",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin5_pick",
+        "path": "frame_fin5_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "frame_fin6_pick",
+        "path": "frame_fin6_pick",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "plateName",
+        "path": "plateName",
+        "type": "string",
+        "value": "ANTERIOR",
+        "changed": false
+      },
+      {
+        "name": "sel_head",
+        "path": "sel_head",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_torso",
+        "path": "sel_torso",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_pelvis",
+        "path": "sel_pelvis",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_r_arm",
+        "path": "sel_r_arm",
+        "type": "number",
+        "value": 1,
+        "changed": false
+      },
+      {
+        "name": "sel_l_arm",
+        "path": "sel_l_arm",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_r_leg",
+        "path": "sel_r_leg",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_l_leg",
+        "path": "sel_l_leg",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_pack",
+        "path": "sel_pack",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "channelNo",
+        "path": "channelNo",
+        "type": "string",
+        "value": "CHANNEL  04",
+        "changed": false
+      },
+      {
+        "name": "partName",
+        "path": "partName",
+        "type": "string",
+        "value": "Right arm",
+        "changed": false
+      },
+      {
+        "name": "sel_rifle",
+        "path": "sel_rifle",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_launcher",
+        "path": "sel_launcher",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_shield",
+        "path": "sel_shield",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_fin1",
+        "path": "sel_fin1",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_fin2",
+        "path": "sel_fin2",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_fin3",
+        "path": "sel_fin3",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_fin4",
+        "path": "sel_fin4",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_fin5",
+        "path": "sel_fin5",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "sel_fin6",
+        "path": "sel_fin6",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "value",
+        "path": "value",
+        "type": "string",
+        "value": "62%",
+        "changed": true
+      },
+      {
+        "name": "effect",
+        "path": "effect",
+        "type": "string",
+        "value": "Output limited",
+        "changed": true
+      },
+      {
+        "name": "returnBar",
+        "path": "returnBar",
+        "type": "number",
+        "value": 248,
+        "changed": true
+      },
+      {
+        "name": "partWarn",
+        "path": "partWarn",
+        "type": "number",
+        "value": 1,
+        "changed": true
+      },
+      {
+        "name": "partFail",
+        "path": "partFail",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "energyBar",
+        "path": "energyBar",
+        "type": "number",
+        "value": 164.710007,
+        "changed": true
+      },
+      {
+        "name": "energy",
+        "path": "energy",
+        "type": "string",
+        "value": "91%",
+        "changed": true
+      },
+      {
+        "name": "tempBar",
+        "path": "tempBar",
+        "type": "number",
+        "value": 103.169998,
+        "changed": true
+      },
+      {
+        "name": "temp",
+        "path": "temp",
+        "type": "string",
+        "value": "57°C",
+        "changed": true
+      },
+      {
+        "name": "propellantBar",
+        "path": "propellantBar",
+        "type": "number",
+        "value": 153.850006,
+        "changed": true
+      },
+      {
+        "name": "propellant",
+        "path": "propellant",
+        "type": "string",
+        "value": "85%",
+        "changed": true
+      },
+      {
+        "name": "st_rifle",
+        "path": "st_rifle",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "st_launcher",
+        "path": "st_launcher",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "st_shield",
+        "path": "st_shield",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "st_fin1",
+        "path": "st_fin1",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "fault_fin1",
+        "path": "fault_fin1",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "st_fin2",
+        "path": "st_fin2",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "fault_fin2",
+        "path": "fault_fin2",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "st_fin3",
+        "path": "st_fin3",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "fault_fin3",
+        "path": "fault_fin3",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "st_fin4",
+        "path": "st_fin4",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "fault_fin4",
+        "path": "fault_fin4",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "st_fin5",
+        "path": "st_fin5",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "fault_fin5",
+        "path": "fault_fin5",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "st_fin6",
+        "path": "st_fin6",
+        "type": "string",
+        "value": "OK",
+        "changed": false
+      },
+      {
+        "name": "fault_fin6",
+        "path": "fault_fin6",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "caseA",
+        "path": "caseA",
+        "type": "number",
+        "value": 0,
+        "changed": true
+      },
+      {
+        "name": "caseB",
+        "path": "caseB",
+        "type": "number",
+        "value": 1,
+        "changed": true
+      },
+      {
+        "name": "caseC",
+        "path": "caseC",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "caseD",
+        "path": "caseD",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "autoText",
+        "path": "autoText",
+        "type": "string",
+        "value": "AUTO  /  OFF",
+        "changed": false
+      },
+      {
+        "name": "sweep",
+        "path": "sweep",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "lv_fin1",
+        "path": "lv_fin1",
+        "type": "string",
+        "value": "100%",
+        "changed": false
+      },
+      {
+        "name": "lv_fin2",
+        "path": "lv_fin2",
+        "type": "string",
+        "value": "100%",
+        "changed": false
+      },
+      {
+        "name": "lv_fin3",
+        "path": "lv_fin3",
+        "type": "string",
+        "value": "100%",
+        "changed": false
+      },
+      {
+        "name": "lv_fin4",
+        "path": "lv_fin4",
+        "type": "string",
+        "value": "100%",
+        "changed": false
+      },
+      {
+        "name": "lv_fin5",
+        "path": "lv_fin5",
+        "type": "string",
+        "value": "100%",
+        "changed": false
+      },
+      {
+        "name": "lv_fin6",
+        "path": "lv_fin6",
+        "type": "string",
+        "value": "100%",
+        "changed": false
+      },
+      {
+        "name": "bootName",
+        "path": "bootName",
+        "type": "string",
+        "value": "TELEMETRY READY",
+        "changed": true
+      },
+      {
+        "name": "bootBar",
+        "path": "bootBar",
+        "type": "number",
+        "value": 474,
+        "changed": true
+      },
+      {
+        "name": "bootPercent",
+        "path": "bootPercent",
+        "type": "string",
+        "value": "100%",
+        "changed": true
+      },
+      {
+        "name": "statusOn",
+        "path": "statusOn",
+        "type": "number",
+        "value": 1,
+        "changed": false
+      },
+      {
+        "name": "tacticalOn",
+        "path": "tacticalOn",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "bootOn",
+        "path": "bootOn",
+        "type": "number",
+        "value": 0,
+        "changed": true
+      }
+    ]
+  },
+  "globals": [],
+  "nested": []
+}

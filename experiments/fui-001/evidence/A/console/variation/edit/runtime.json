@@ -1,0 +1,686 @@
+{
+  "duration_seconds": 1.725,
+  "pointer_events": 73,
+  "checked_snapshots": 72,
+  "passed": 72,
+  "checks": [
+    {
+      "check": "startup active",
+      "pass": true,
+      "readback": {
+        "bootOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "skip self-test",
+      "pass": true,
+      "readback": {
+        "bootOn": 0,
+        "statusOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "fixture B",
+      "pass": true,
+      "readback": {
+        "caseB": 1,
+        "energy": "91%",
+        "temp": "57°C",
+        "propellant": "85%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "right arm output limitation",
+      "pass": true,
+      "readback": {
+        "value": "62%",
+        "effect": "Output limited",
+        "front_r_arm_limited": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection head",
+      "pass": true,
+      "readback": {
+        "partName": "Head array",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection torso",
+      "pass": true,
+      "readback": {
+        "partName": "Torso",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection pelvis",
+      "pass": true,
+      "readback": {
+        "partName": "Hip section",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection r_arm",
+      "pass": true,
+      "readback": {
+        "partName": "Right arm",
+        "value": "62%",
+        "effect": "Output limited"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection l_arm",
+      "pass": true,
+      "readback": {
+        "partName": "Left arm",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection r_leg",
+      "pass": true,
+      "readback": {
+        "partName": "Right leg",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection l_leg",
+      "pass": true,
+      "readback": {
+        "partName": "Left leg",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection pack",
+      "pass": true,
+      "readback": {
+        "partName": "Backpack",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection rifle",
+      "pass": true,
+      "readback": {
+        "partName": "Rifle",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection launcher",
+      "pass": true,
+      "readback": {
+        "partName": "Launcher",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection shield",
+      "pass": true,
+      "readback": {
+        "partName": "Shield",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection fin1",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 01",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection fin2",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 02",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection fin3",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 03",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection fin4",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 04",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection fin5",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 05",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "index selection fin6",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 06",
+        "value": "100%",
+        "effect": "Nominal"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map head",
+      "pass": true,
+      "readback": {
+        "partName": "Head array",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map torso",
+      "pass": true,
+      "readback": {
+        "partName": "Torso",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map pelvis",
+      "pass": true,
+      "readback": {
+        "partName": "Hip section",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map r_arm",
+      "pass": true,
+      "readback": {
+        "partName": "Right arm",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map l_arm",
+      "pass": true,
+      "readback": {
+        "partName": "Left arm",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map r_leg",
+      "pass": true,
+      "readback": {
+        "partName": "Right leg",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map l_leg",
+      "pass": true,
+      "readback": {
+        "partName": "Left leg",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map pack",
+      "pass": true,
+      "readback": {
+        "partName": "Backpack",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map fin1",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 01",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map fin2",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 02",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map fin3",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 03",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map fin4",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 04",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map fin5",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 05",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "front map fin6",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 06",
+        "frontOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map head",
+      "pass": true,
+      "readback": {
+        "partName": "Head array",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map torso",
+      "pass": true,
+      "readback": {
+        "partName": "Torso",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map pelvis",
+      "pass": true,
+      "readback": {
+        "partName": "Hip section",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map r_arm",
+      "pass": true,
+      "readback": {
+        "partName": "Right arm",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map l_arm",
+      "pass": true,
+      "readback": {
+        "partName": "Left arm",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map r_leg",
+      "pass": true,
+      "readback": {
+        "partName": "Right leg",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map l_leg",
+      "pass": true,
+      "readback": {
+        "partName": "Left leg",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map pack",
+      "pass": true,
+      "readback": {
+        "partName": "Backpack",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map fin1",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 01",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map fin2",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 02",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map fin3",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 03",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map fin4",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 04",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map fin5",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 05",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "frame map fin6",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 06",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "exterior plate receives right arm",
+      "pass": true,
+      "readback": {
+        "partName": "Right arm"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "removed plate becomes an empty hit",
+      "pass": true,
+      "readback": {
+        "partName": "Left arm",
+        "frameOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "side plate",
+      "pass": true,
+      "readback": {
+        "sideOn": 1,
+        "plateName": "LATERAL"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "back plate",
+      "pass": true,
+      "readback": {
+        "backOn": 1,
+        "plateName": "POSTERIOR"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "fixture C",
+      "pass": true,
+      "readback": {
+        "caseC": 1,
+        "energy": "84%",
+        "temp": "68°C",
+        "propellant": "80%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "independent faults C",
+      "pass": true,
+      "readback": {
+        "front_r_arm_failed": 1,
+        "front_fin4_failed": 1,
+        "st_fin4": "FAIL",
+        "st_fin3": "OK",
+        "value": "0%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical page",
+      "pass": true,
+      "readback": {
+        "tacticalOn": 1,
+        "statusOn": 0
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical row fin1",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 01",
+        "sel_fin1": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical row fin2",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 02",
+        "sel_fin2": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical row fin3",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 03",
+        "sel_fin3": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical row fin4",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 04",
+        "sel_fin4": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical row fin5",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 05",
+        "sel_fin5": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "tactical row fin6",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 06",
+        "sel_fin6": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "scope beacon 04",
+      "pass": true,
+      "readback": {
+        "partName": "Fin 04",
+        "lv_fin4": "0%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "fixture D",
+      "pass": true,
+      "readback": {
+        "caseD": 1,
+        "energy": "96%",
+        "temp": "43°C",
+        "propellant": "88%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "restoration",
+      "pass": true,
+      "readback": {
+        "warn": 0,
+        "fail": 0,
+        "st_fin4": "OK",
+        "front_fin4_failed": 0,
+        "value": "100%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "fixture A",
+      "pass": true,
+      "readback": {
+        "caseA": 1,
+        "energy": "96%",
+        "temp": "43°C",
+        "propellant": "88%"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "auto reaches B",
+      "pass": true,
+      "readback": {
+        "caseB": 1,
+        "autoText": "AUTO  /  ON"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "auto reaches C",
+      "pass": true,
+      "readback": {
+        "caseC": 1,
+        "autoText": "AUTO  /  ON"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "auto reaches D",
+      "pass": true,
+      "readback": {
+        "caseD": 1,
+        "autoText": "AUTO  /  ON"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "auto reaches A",
+      "pass": true,
+      "readback": {
+        "caseA": 1,
+        "autoText": "AUTO  /  ON"
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "self-test restarts",
+      "pass": true,
+      "readback": {
+        "bootOn": 1
+      },
+      "mismatch": {}
+    },
+    {
+      "check": "self-test completes",
+      "pass": true,
+      "readback": {
+        "bootOn": 0,
+        "statusOn": 1,
+        "caseA": 1
+      },
+      "mismatch": {}
+    }
+  ]
+}

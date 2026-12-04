@@ -1,0 +1,25 @@
+[02:49:42.483] rive  verified (0 bytes, 4ms, 0 errors, 0 warnings)
+{
+  "schema": 1,
+  "summary": true,
+  "problems": [],
+  "artboards": [
+    {"name": "Actuator feedback", "objects": 22, "types": {"AnyState": 1, "Artboard": 1, "DataBindContext": 1, "EntryState": 1, "ExitState": 1, "Fill": 4, "LayoutComponentStyle": 1, "Rectangle": 3, "Shape": 3, "SolidColor": 4, "StateMachine": 1, "StateMachineLayer": 1}}
+  ],
+  "events": [],
+  "roots": {"objects": 5, "types": {"Backboard": 1, "ViewModel": 1, "ViewModelInstance": 1, "ViewModelInstanceNumber": 1, "ViewModelPropertyNumber": 1}}
+}
+[02:49:42.774] rive  deferred replay: inline
+[02:49:42.792] rive  built (468 bytes, 17ms, 0 errors, 0 warnings)
+[02:49:42.793] rive  data: output = 100
+[02:49:42.793] rive  showing Actuator feedback [1/1]
+[02:49:42.793] rive  viewport 450x140 @1x
+[02:49:42.900] rive  wrote ../../evidence/A/normal.png
+[02:49:43.180] rive  deferred replay: inline
+[02:49:43.193] rive  built (468 bytes, 13ms, 0 errors, 0 warnings)
+[02:49:43.195] rive  data: output = 62
+[02:49:43.195] rive  showing Actuator feedback [1/1]
+[02:49:43.195] rive  viewport 450x140 @1x
+[02:49:43.301] rive  wrote ../../evidence/A/limited.png
+Not logged in. Run: rive login
+publish exit = 3

@@ -1,0 +1,108 @@
+{
+  "client": [
+    1600,
+    1315
+  ],
+  "art_crop": [
+    1600,
+    1280
+  ],
+  "native_clicks": [
+    [
+      0.75,
+      1150,
+      966,
+      "restart"
+    ],
+    [
+      3.7,
+      244,
+      963,
+      "B"
+    ],
+    [
+      4.7,
+      87,
+      465,
+      "left arm"
+    ],
+    [
+      5.55,
+      356,
+      417,
+      "right arm / silhouette"
+    ],
+    [
+      6.65,
+      424,
+      743,
+      "structure"
+    ],
+    [
+      7.8,
+      313,
+      963,
+      "C"
+    ],
+    [
+      8.8,
+      279,
+      743,
+      "armor"
+    ],
+    [
+      9.75,
+      996,
+      850,
+      "fin 04"
+    ],
+    [
+      10.8,
+      1100,
+      50,
+      "tactical"
+    ],
+    [
+      12.2,
+      907,
+      501,
+      "link row 04"
+    ],
+    [
+      13.3,
+      934,
+      51,
+      "status"
+    ],
+    [
+      14.3,
+      381,
+      963,
+      "D reset"
+    ],
+    [
+      15.3,
+      510,
+      960,
+      "cycle"
+    ],
+    [
+      19.9,
+      1150,
+      966,
+      "restart"
+    ],
+    [
+      20.5,
+      800,
+      490,
+      "skip boot"
+    ]
+  ],
+  "red_pixel_count_change_at_640": 1788,
+  "capture_frames": {
+    "captured": 130,
+    "repeated": 296
+  },
+  "measurement": "actual Rive window, Windows WM_LBUTTONDOWN/UP, timed Pillow desktop RGB captures encoded to H.264; native performance footer sampled separately"
+}

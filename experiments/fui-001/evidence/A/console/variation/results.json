@@ -1,0 +1,27 @@
+{
+  "clean": {
+    "checks": 72,
+    "elapsed_s": 4.267,
+    "preexisting_preview": false
+  },
+  "local_edit": {
+    "elapsed_s": 4.357,
+    "checks": 72,
+    "same_model_pixels": true,
+    "crop": [
+      360,
+      255,
+      604,
+      630
+    ]
+  },
+  "fault_transfer": {
+    "banner": "FAULT  /  RIGHT ARM  +  FIN 02",
+    "fin02_slot": "FAIL",
+    "fin04_slot": "OK",
+    "fin02_plate": 1,
+    "fin04_plate_present": false,
+    "fin2_changed_optical_pixels": 1364,
+    "fin4_changed_optical_pixels": 1071
+  }
+}

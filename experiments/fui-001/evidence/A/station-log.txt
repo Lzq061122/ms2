@@ -1,0 +1,11 @@
+[03:06:18.893] rive  verified (0 bytes, 16ms, 0 errors, 0 warnings)
+{
+  "schema": 1,
+  "summary": true,
+  "problems": [],
+  "artboards": [
+    {"name": "Actuator service station", "objects": 134, "types": {"AnyState": 1, "Artboard": 1, "DataBindContext": 16, "EntryState": 1, "ExitState": 1, "Fill": 22, "Image": 8, "LayoutComponent": 1, "LayoutComponentStyle": 2, "Rectangle": 7, "ScriptedLayout": 1, "Shape": 7, "SolidColor": 22, "StateMachine": 1, "StateMachineLayer": 1, "Text": 14, "TextStylePaint": 14, "TextValueRun": 14}}
+  ],
+  "events": [],
+  "roots": {"objects": 46, "types": {"Backboard": 1, "FontAsset": 2, "ImageAsset": 8, "ScriptAsset": 1, "ViewModel": 1, "ViewModelInstance": 1, "ViewModelInstanceNumber": 10, "ViewModelInstanceString": 6, "ViewModelPropertyNumber": 10, "ViewModelPropertyString": 6}}
+}

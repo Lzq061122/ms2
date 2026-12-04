@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "artboard": "Actuator service station",
+  "stateMachine": "Service controller",
+  "viewModel": {
+    "name": "Bench",
+    "viewModel": "Service",
+    "properties": [
+      {
+        "name": "level",
+        "path": "level",
+        "type": "string",
+        "value": "0%",
+        "changed": true
+      },
+      {
+        "name": "health",
+        "path": "health",
+        "type": "string",
+        "value": "FAILED",
+        "changed": true
+      },
+      {
+        "name": "effect",
+        "path": "effect",
+        "type": "string",
+        "value": "Drive offline",
+        "changed": true
+      },
+      {
+        "name": "bus",
+        "path": "bus",
+        "type": "string",
+        "value": "ENERGY  84%      THERMAL  68 C      PROP  80%",
+        "changed": true
+      },
+      {
+        "name": "caseLabel",
+        "path": "caseLabel",
+        "type": "string",
+        "value": "Fixture C",
+        "changed": true
+      },
+      {
+        "name": "arm",
+        "path": "arm",
+        "type": "number",
+        "value": 0,
+        "changed": true
+      },
+      {
+        "name": "armor",
+        "path": "armor",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "structure",
+        "path": "structure",
+        "type": "number",
+        "value": 1,
+        "changed": true
+      },
+      {
+        "name": "bar",
+        "path": "bar",
+        "type": "number",
+        "value": 0,
+        "changed": true
+      },
+      {
+        "name": "tab",
+        "path": "tab",
+        "type": "number",
+        "value": 455,
+        "changed": true
+      },
+      {
+        "name": "cursor",
+        "path": "cursor",
+        "type": "number",
+        "value": 851,
+        "changed": true
+      },
+      {
+        "name": "limited",
+        "path": "limited",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "failed",
+        "path": "failed",
+        "type": "number",
+        "value": 1,
+        "changed": true
+      },
+      {
+        "name": "other",
+        "path": "other",
+        "type": "string",
+        "value": "FIN4   Link offline",
+        "changed": true
+      },
+      {
+        "name": "limitedArmor",
+        "path": "limitedArmor",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      },
+      {
+        "name": "failedArmor",
+        "path": "failedArmor",
+        "type": "number",
+        "value": 0,
+        "changed": false
+      }
+    ]
+  },
+  "globals": [],
+  "nested": []
+}

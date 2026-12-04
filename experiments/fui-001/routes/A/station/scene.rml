@@ -1,0 +1,99 @@
+<Rive version="1" kind="fragment">
+  <Artboard width="1280" height="1024" name="Actuator service station" id="0:2" styleId="0:5" viewModelId="0:40" viewModelInstanceId="0:41" defaultStateMachineId="0:7">
+    <Fill><SolidColor colorValue="FF172133"/></Fill><LayoutComponentStyle id="0:5"/>
+    <LayoutComponent width="1280" height="1024" styleId="0:11" name="Keys and instrument scales" id="0:10">
+      <LayoutComponentStyle layoutWidthScaleType="1" layoutHeightScaleType="1" widthUnitsValue="3" heightUnitsValue="3" id="0:11"/>
+      <ScriptedLayout scriptAssetId="0:80" name="Fixture and controls"/>
+    </LayoutComponent>
+    <Text x="47" y="31" width="1150" height="47" name="Kicker">
+      <TextStylePaint fontSize="23" fontAssetId="0:30" id="0:120"><Fill><SolidColor colorValue="FFB3C6CD"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:120" text="FT–01    /    SERVICE INSTRUMENTATION"/>
+    </Text>
+    <Text x="43" y="67" width="1170" height="107" name="Title">
+      <TextStylePaint fontSize="82" fontAssetId="0:30" id="0:121"><Fill><SolidColor colorValue="FFE1E9ED"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:121" text="Actuator diagnosis"/>
+    </Text>
+    <Text x="47" y="192" width="540" height="48" name="Assembly label">
+      <TextStylePaint fontSize="25" fontAssetId="0:30" id="0:122"><Fill><SolidColor colorValue="FFB4C8D1"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:122" text="RIGHT ARM   /   ASSEMBLY"/>
+    </Text>
+    <Text x="737" y="192" width="475" height="48" name="Channel label">
+      <TextStylePaint fontSize="25" fontAssetId="0:30" id="0:123"><Fill><SolidColor colorValue="FFB4C8D1"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:123" text="FEEDBACK CHANNEL"/>
+    </Text>
+    <Text x="741" y="262" width="474" height="45" name="Available output">
+      <TextStylePaint fontSize="27" fontAssetId="0:30" id="0:124"><Fill><SolidColor colorValue="FFB4C8D1"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:124" text="AVAILABLE OUTPUT"/>
+    </Text>
+    <Text x="735" y="290" width="468" height="142" name="Percentage">
+      <TextStylePaint fontSize="114" fontAssetId="0:30" id="0:125"><Fill><SolidColor colorValue="FFE6ECED"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:125" text="100%"><DataBindContext sourcePathIds="0:40-0:42" propertyKey="268"/></TextValueRun>
+    </Text>
+    <Text x="744" y="483" width="473" height="56" name="Health">
+      <TextStylePaint fontSize="42" fontAssetId="0:30" id="0:126"><Fill><SolidColor colorValue="FFD8E9E2"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:126" text="Nominal"><DataBindContext sourcePathIds="0:40-0:43" propertyKey="268"/></TextValueRun>
+    </Text>
+    <Text x="744" y="564" width="465" height="100" name="Effect">
+      <TextStylePaint fontSize="26" fontAssetId="0:31" id="0:127"><Fill><SolidColor colorValue="FFBDCDD5"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:127" text="Drive enabled"><DataBindContext sourcePathIds="0:40-0:44" propertyKey="268"/></TextValueRun>
+    </Text>
+    <Text x="744" y="686" width="470" height="64" name="Bus">
+      <TextStylePaint fontSize="24" fontAssetId="0:30" id="0:128"><Fill><SolidColor colorValue="FFAEC8CC"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:128" text="Power"><DataBindContext sourcePathIds="0:40-0:45" propertyKey="268"/></TextValueRun>
+    </Text>
+    <Text x="46" y="780" width="645" height="53" name="Plate selector">
+      <TextStylePaint fontSize="30" fontAssetId="0:30" id="0:129"><Fill><SolidColor colorValue="FFD6E4DF"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:129" text="ARM DETAIL        /        ARMOR        /        STRUCTURE"/>
+    </Text>
+    <Text x="50" y="892" width="440" height="103" name="Case label">
+      <TextStylePaint fontSize="47" fontAssetId="0:30" id="0:130"><Fill><SolidColor colorValue="FFE3E9EA"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:130" text="Fixture A"><DataBindContext sourcePathIds="0:40-0:46" propertyKey="268"/></TextValueRun>
+    </Text>
+    <Text x="587" y="902" width="663" height="85" name="Case selectors">
+      <TextStylePaint fontSize="42" fontAssetId="0:30" id="0:131"><Fill><SolidColor colorValue="FFE0E6E8"/></Fill></TextStylePaint>
+      <TextValueRun styleId="0:131" text="A                 B                 C                 D"/>
+    </Text>
+    <Text x="744" y="622" width="470" height="52" name="Other alerts"><TextStylePaint fontSize="23" fontAssetId="0:30" id="0:136"><Fill><SolidColor colorValue="FFF1BC8C"/></Fill></TextStylePaint><TextValueRun styleId="0:136" text=""><DataBindContext sourcePathIds="0:40-0:55" propertyKey="268"/></TextValueRun></Text>
+    <Text x="49" y="958" width="460" height="41" name="Cycle hint"><TextStylePaint fontSize="20" fontAssetId="0:30" id="0:137"><Fill><SolidColor colorValue="FFB4C8D1"/></Fill></TextStylePaint><TextValueRun styleId="0:137" text="PRESS TO CYCLE"/></Text>
+    <Shape x="741" y="453" name="Live output"><Rectangle originX="0" originY="0" width="472" height="13"><DataBindContext sourcePathIds="0:40-0:50" propertyKey="20"/></Rectangle><Fill><SolidColor colorValue="FF99D8C4"/></Fill></Shape>
+    <Shape x="741" y="453" name="Output track"><Rectangle originX="0" originY="0" width="472" height="13"/><Fill><SolidColor colorValue="FF3E5363"/></Fill></Shape>
+    <Shape x="47" y="831" name="Plate selection"><DataBindContext sourcePathIds="0:40-0:51" propertyKey="13"/><Rectangle originX="0" originY="0" width="119" height="4"/><Fill><SolidColor colorValue="FF99D8C4"/></Fill></Shape>
+    <Shape x="537" y="972" name="Case selection"><DataBindContext sourcePathIds="0:40-0:52" propertyKey="13"/><Rectangle originX="0" originY="0" width="131" height="4"/><Fill><SolidColor colorValue="FF99D8C4"/></Fill></Shape>
+    <Shape x="43" y="173" name="Header seam"><Rectangle originX="0" originY="0" width="1192" height="2"/><Fill><SolidColor colorValue="FF658091"/></Fill></Shape>
+    <Shape x="43" y="853" name="Key seam"><Rectangle originX="0" originY="0" width="1192" height="2"/><Fill><SolidColor colorValue="FF658091"/></Fill></Shape>
+    <Image x="369" y="492" assetId="0:64" name="Calibration scale"/>
+    <Image x="369" y="492" assetId="0:67" name="Armor warning"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="18"/></Image>
+    <Image x="369" y="492" assetId="0:68" name="Armor failure"><DataBindContext sourcePathIds="0:40-0:57" propertyKey="18"/></Image>
+    <Image x="369" y="492" assetId="0:65" name="Right arm warning"><DataBindContext sourcePathIds="0:40-0:53" propertyKey="18"/></Image>
+    <Image x="369" y="492" assetId="0:66" name="Right arm failure"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="18"/></Image>
+    <Image x="369" y="492" assetId="0:61" name="Arm orthographic"><DataBindContext sourcePathIds="0:40-0:47" propertyKey="18"/></Image>
+    <Image x="369" y="492" assetId="0:62" name="Armor orthographic"><DataBindContext sourcePathIds="0:40-0:48" propertyKey="18"/></Image>
+    <Image x="369" y="492" assetId="0:63" name="Experimental structure"><DataBindContext sourcePathIds="0:40-0:49" propertyKey="18"/></Image>
+    <Shape x="41" y="246" name="Optical bay"><Rectangle width="657" height="500" originX="0" originY="0"/><Fill><SolidColor colorValue="FF28394A"/></Fill></Shape>
+    <StateMachine name="Service controller" id="0:7"><StateMachineLayer name="Feedback" id="0:8"><AnyState x="140" y="-100"/><ExitState x="280" y="-100"/><EntryState/></StateMachineLayer></StateMachine>
+  </Artboard>
+  <ViewModel defaultInstanceId="0:41" name="Service" id="0:40">
+    <ViewModelPropertyString name="level" id="0:42"/><ViewModelPropertyString name="health" id="0:43"/>
+    <ViewModelPropertyString name="effect" id="0:44"/><ViewModelPropertyString name="bus" id="0:45"/>
+    <ViewModelPropertyString name="caseLabel" id="0:46"/>
+    <ViewModelPropertyNumber name="arm" id="0:47"/><ViewModelPropertyNumber name="armor" id="0:48"/><ViewModelPropertyNumber name="structure" id="0:49"/>
+    <ViewModelPropertyNumber name="bar" id="0:50"/><ViewModelPropertyNumber name="tab" id="0:51"/><ViewModelPropertyNumber name="cursor" id="0:52"/><ViewModelPropertyNumber name="limited" id="0:53"/><ViewModelPropertyNumber name="failed" id="0:54"/>
+    <ViewModelPropertyString name="other" id="0:55"/>
+    <ViewModelPropertyNumber name="limitedArmor" id="0:56"/><ViewModelPropertyNumber name="failedArmor" id="0:57"/>
+    <ViewModelInstance exports="true" name="Bench" id="0:41">
+      <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:56"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:57"/>
+      <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:55"/>
+      <ViewModelInstanceNumber propertyValue="472" viewModelPropertyId="0:50"/><ViewModelInstanceNumber propertyValue="47" viewModelPropertyId="0:51"/><ViewModelInstanceNumber propertyValue="537" viewModelPropertyId="0:52"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:53"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:54"/>
+      <ViewModelInstanceString propertyValue="100%" viewModelPropertyId="0:42"/><ViewModelInstanceString propertyValue="Nominal" viewModelPropertyId="0:43"/>
+      <ViewModelInstanceString propertyValue="Drive enabled" viewModelPropertyId="0:44"/><ViewModelInstanceString propertyValue="BUS" viewModelPropertyId="0:45"/>
+      <ViewModelInstanceString propertyValue="Fixture A" viewModelPropertyId="0:46"/>
+      <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:47"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:48"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:49"/>
+    </ViewModelInstance>
+  </ViewModel>
+  <ImageAsset file="arm.png" name="Arm plate" id="0:61"/><ImageAsset file="front.png" name="Armor plate" id="0:62"/><ImageAsset file="frame.png" name="Structure plate" id="0:63"/>
+  <FontAsset file="BarlowCondensed-SemiBold.ttf" name="Barlow Condensed" id="0:30"/><FontAsset file="Barlow-Regular.ttf" name="Barlow" id="0:31"/>
+  <ImageAsset file="reticle.png" name="Reticle" id="0:64"/><ImageAsset file="limited-frame.png" name="Limited arm" id="0:65"/><ImageAsset file="failed-frame.png" name="Failed arm" id="0:66"/>
+  <ImageAsset file="limited-front.png" name="Armor warning" id="0:67"/><ImageAsset file="failed-front.png" name="Armor failure" id="0:68"/>
+  <ScriptAsset file="control.luau" name="control" id="0:80"/>
+</Rive>
+

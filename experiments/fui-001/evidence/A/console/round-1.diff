@@ -1,0 +1,115 @@
+--- before/prepare.py
++++ after/prepare.py
+@@ -94,18 +94,22 @@
+         t(common,x+13,42,title,25,PALE,155)
+     b(common,32,101,1216,2,RIB)
+     t(common,34,113,"01  /  AIRFRAME INSPECTION",27,PALE,540,"pageName")
+-    t(common,796,115,"ALL SYSTEMS ONLINE",29,TEAL,439,"banner")
++    for binding,tone in [("normalLamp",TEAL),("warn",LIMIT),("fail",FAULT)]:
++        layer=[]
++        t(layer,796,115,"ALL SYSTEMS ONLINE",29,tone,455,"banner")
++        s.group("Annunciation "+binding,layer,common,binding)
+     b(common,775,120,6,28,TEAL,"Annunciator")
+     b(common,775,120,6,28,LIMIT,"Restrict",alpha="warn")
+     b(common,775,120,6,28,FAULT,"Fault",alpha="fail")
+     # Sight glass, direct movement of the plate is deliberately independent of inspector keys.
+-    b(status,*BOX,LIGHT,"Survey glass")
++    b(status,*BOX,LIGHT,"Survey glass backplate")
++    p(status,"inspection-glass",BOX[0]+BOX[2]/2,BOX[1]+BOX[3]/2)
+     p(status,"inspection-scale",BOX[0]+BOX[2]/2,BOX[1]+BOX[3]/2)
+     p(status,"front",PLATE[0]+PLATE[2]/2,PLATE[1]+PLATE[3]/2,"frontOn")
+     p(status,"frame",PLATE[0]+PLATE[2]/2,PLATE[1]+PLATE[3]/2,"frameOn")
+     for name,pos in positions.items():p(status,name,*pos,name.replace("-","_"))
+-    t(status,226,171,"A–A",25,DARK,83);t(status,660,672,"FT / 01",22,DARK,104)
+-    t(status,226,674,"ANTERIOR",19,DARK,296,"plateName")
++    t(status,230,178,"A–A",24,DARK,83);t(status,663,667,"FT / 01",21,DARK,96)
++    t(status,230,667,"ANTERIOR",20,DARK,296,"plateName")
+     b(status,32,160,162,554,PANEL,"Component index")
+     t(status,44,172,"COMPONENTS",22,DIM,146)
+     for i,key in enumerate(BODY_NAMES):
+@@ -128,7 +132,11 @@
+     t(g,828,174,"CHANNEL 04",18,DIM,162,"channelNo")
+     t(g,826,201,"Right arm",51,PALE,400,"partName")
+     b(g,813,266,413,1,RIB)
+-    for key in PARTS:p(g,key+"-detail",1098,368,"sel_"+key)
++    for y in [285,446]:
++        b(g,1009,y,20,1,DIM);b(g,1199,y,20,1,DIM)
++    for x in [1009,1218]:
++        b(g,x,285,1,16,DIM);b(g,x,432,1,15,DIM)
++    for key in PARTS:p(g,key+"-detail",1103,365,"sel_"+key)
+     t(g,817,288,"RETURN",21,DIM,162)
+     t(g,813,316,"100%",73,PALE,218,"value")
+     t(g,819,413,"Nominal",23,DIM,212,"effect",regular=True)
+@@ -165,7 +173,8 @@
+         b(common,x,820,94,77,PANEL)
+         p(common,"fin",x+21,857)
+         t(common,x+41,825,f"{i+1:02}",29,PALE,50)
+-        t(common,x+40,862,"OK",17,TEAL,54,"st_"+key)
++        t(common,x+40,862,"OK",17,DIM,54,"st_"+key)
++        fail_label=[];t(fail_label,x+40,862,"FAIL",17,FAULT,54);s.group("Lost "+key,fail_label,common,"fault_"+key)
+         b(common,x+2,893,90,3,TEAL,alpha="sel_"+key)
+         b(common,x,820,4,77,FAULT,alpha="fault_"+key)
+     # Mode strip is deliberately confined to the last 90 px.
+@@ -198,7 +207,8 @@
+         b(tactical,795,y,451,63,PANEL)
+         b(tactical,795,y,4,63,TEAL,alpha="sel_"+key)
+         t(tactical,811,y+12,f"FIN   {i+1:02}",28,PALE,156)
+-        t(tactical,1020,y+16,"OK",21,TEAL,92,"st_"+key)
++        t(tactical,1020,y+16,"OK",21,DIM,92,"st_"+key)
++        fail_label=[];t(fail_label,1020,y+16,"FAIL",21,FAULT,92);s.group("Fail "+key,fail_label,tactical,"fault_"+key)
+         t(tactical,1150,y+10,"100%",28,PALE,94,"lv_"+key)
+     # Boot film uses live animation and real artwork, never a whole-screen PNG.
+     b(boot,0,0,1280,1024,INK)
+--- before/control.luau
++++ after/control.luau
+@@ -53,7 +53,8 @@
+             end
+         end
+     end
+-    txt(self,"banner",if #alerts==0 then "ALL SYSTEMS ONLINE" else string.format("%02d  /  ",#alerts)..table.concat(alerts,"  +  "))
++    txt(self,"banner",if #alerts==0 then "ALL SYSTEMS ONLINE" else (if failure then "FAULT  /  " else "CAUTION  /  ")..table.concat(alerts,"  +  "))
++    flag(self,"normalLamp",#alerts==0)
+     flag(self,"warn",#alerts>0 and not failure)
+     flag(self,"fail",failure)
+     flag(self,"partWarn",part.status=="limited")
+--- before/lenses.py
++++ after/lenses.py
+@@ -33,10 +33,28 @@
+         for x in range(36,width-16,22): line([(x,height-12),(x,height-17)],color)
+     return im.resize((width,height),Image.Resampling.LANCZOS)
+ 
++def glass():
++    w,h=556,554
++    im=Image.new("RGB",(w,h))
++    pixels=im.load()
++    for y in range(h):
++        for x in range(w):
++            distance=((x-w*.48)/(w*.75))**2+((y-h*.40)/(h*.92))**2
++            value=max(0.,1.-distance)
++            grain=((x*31+y*19)%7-3)*.19
++            pixels[x,y]=tuple(round(a+(b-a)*value+grain) for a,b in [(119,176),(143,188),(132,169)])
++    d=ImageDraw.Draw(im)
++    for y in [10,h-11]:
++        d.line((11,y,128,y),fill=(86,115,101))
++        d.line((w-100,y,w-14,y),fill=(98,123,111))
++    for x,y,sx,sy in [(9,9,1,1),(w-10,9,-1,1),(9,h-10,1,-1),(w-10,h-10,-1,-1)]:
++        d.line([(x,y+sy*35),(x,y),(x+sx*24,y)],fill=(63,90,81),width=2)
++    return im
++
+ def tonal(im):
+     alpha=im.getchannel("A")
+-    gray=ImageOps.grayscale(im)
+-    result=ImageOps.colorize(gray,"#132a2b","#e4e3c6",mid="#596f68",midpoint=135).convert("RGBA")
++    gray=ImageOps.grayscale(im).filter(ImageFilter.UnsharpMask(radius=1.3,percent=155,threshold=4))
++    result=ImageOps.colorize(gray,"#102323","#f6f0d6",mid="#4f6b61",midpoint=131).convert("RGBA")
+     result.putalpha(alpha)
+     return result
+ 
+@@ -102,6 +120,7 @@
+             mask.putdata([255 if p[:3]==rgb and p[3]>=128 else 0 for p in ids.getdata()])
+             source=raw.copy();source.putalpha(mask);source=source.crop(mask.getbbox())
+         ImageOps.contain(source,(213,183),method=Image.Resampling.LANCZOS).save(OUT/(key+"-detail.png"))
++    glass().save(OUT/"inspection-glass.png")
+     optic(556,554).save(OUT/"inspection-scale.png")
+     optic(556,554,compass=True).save(OUT/"network-scale.png")
+     return image_places,map_strings

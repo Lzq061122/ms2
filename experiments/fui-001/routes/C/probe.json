@@ -1,0 +1,19 @@
+{
+  "msi_product": "Cavalry",
+  "version": "2.8.1",
+  "bytes": 158474240,
+  "windows_installer_admin_extract_exit_code": 0,
+  "authenticode_status": "Valid",
+  "signer": "Scene Group Limited",
+  "msi_sha256": "B79D08290B6F1320154B9FEC46CEE1B4BBA81A9670AF636611F4C53E8057420A",
+  "bundled_executables": [
+    "Cavalry.exe",
+    "CavalryPlayer.exe",
+    "crashpad_handler.exe"
+  ],
+  "cavalry_cli_found": false,
+  "observed_window_title": "Welcome to Cavalry",
+  "visible_primary_button": "Sign in with Canva",
+  "reached_editor": false,
+  "local_only_capture_sha256": "ed1c17233ac927163682ea45a665ea908033dc219c223197e9513ab99e85a266"
+}

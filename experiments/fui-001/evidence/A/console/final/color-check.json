@@ -1,0 +1,54 @@
+{
+  "(248, 300)": {
+    "source": [
+      157,
+      173,
+      157
+    ],
+    "movie": [
+      247,
+      254,
+      247
+    ],
+    "separate_desktop_capture": [
+      156,
+      173,
+      157
+    ]
+  },
+  "(760, 430)": {
+    "source": [
+      150,
+      168,
+      152
+    ],
+    "movie": [
+      236,
+      254,
+      239
+    ],
+    "separate_desktop_capture": [
+      149,
+      167,
+      153
+    ]
+  },
+  "(775, 898)": {
+    "source": [
+      16,
+      27,
+      32
+    ],
+    "movie": [
+      31,
+      45,
+      55
+    ],
+    "separate_desktop_capture": [
+      14,
+      28,
+      31
+    ]
+  },
+  "method": "Three flat artwork points sampled from B.png, desktop interaction.mp4 at six seconds, and independent desktop-entry.jpg. The Windows RGB movie visibly clips highlights on this workstation; see engine-replay-check.json for official engine sequence and decoded H.264 samples. An additional 16-bit Graphics Capture calibration did not reproduce independently measured swatches accurately, so no color correction was applied to the authentic desktop movie."
+}

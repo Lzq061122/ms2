@@ -1,0 +1,97 @@
+{
+  "input": "Disposable clean checkout from the Git index; local Windows with installed dependencies; no user configuration copied to the project.",
+  "godot": {
+    "exported_and_ran": true,
+    "passed": 52,
+    "mapped_regions": 14,
+    "frame_hole": {
+      "panel_pixel": [
+        411.585693359375,
+        439.385711669922
+      ],
+      "source_pixel": [
+        158.5,
+        379.5
+      ]
+    }
+  },
+  "web": {
+    "from_versioned_plates_and_source_sha256": "29cb4e3e92f52eab72824d72ab3bbb44a694092e4aa0b3e321ede51eadbad780",
+    "fresh_git_checkout_sha256": "29cb4e3e92f52eab72824d72ab3bbb44a694092e4aa0b3e321ede51eadbad780"
+  },
+  "blender": {
+    "version": "5.3.0",
+    "fresh_generated_plates_compared_to_delivery": {
+      "arm.png": {
+        "different_pixels": 3,
+        "max_channel_difference": 1
+      },
+      "back.png": {
+        "different_pixels": 4,
+        "max_channel_difference": 1
+      },
+      "fin.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "frame.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "frame_id.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "front.png": {
+        "different_pixels": 13,
+        "max_channel_difference": 4
+      },
+      "front_id.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "launcher.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "rifle.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "shield.png": {
+        "different_pixels": 0,
+        "max_channel_difference": 0
+      },
+      "side.png": {
+        "different_pixels": 25,
+        "max_channel_difference": 4
+      }
+    },
+    "both_selection_maps_identical": true
+  },
+  "rive_actuator_study": {
+    "rebuilt_verified": true,
+    "warnings": 0,
+    "errors": 0,
+    "headless_capture": [
+      1280,
+      1024
+    ]
+  },
+  "rive_full_console": {
+    "input": "fresh Git entries and original shared plates, fonts and fixture; local Rive CLI 1.12.0",
+    "rebuilt_verified": true,
+    "assembled_images": 62,
+    "bound_fields": 110,
+    "errors": 0,
+    "warnings": 0,
+    "compiled_bytes_logged": 1471582,
+    "headless_capture": [
+      1280,
+      1024
+    ],
+    "compared_to_nominal_A_bbox": null,
+    "separate_windows_entry": "Console.cmd launched in a fresh copy; manual pointer selected fixture C and STATUS; right arm 0% and FIN 04 visible",
+    "desktop_screenshot": "A/console/final/desktop-entry.jpg"
+  }
+}

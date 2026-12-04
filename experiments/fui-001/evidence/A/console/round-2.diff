@@ -1,0 +1,278 @@
+--- before/prepare.py
++++ after/prepare.py
+@@ -67,11 +67,29 @@
+         node=el("Node",name=name)
+         if alpha:self.bind(node,alpha,18)
+         node.extend(reversed(items));parent.append(node)
++    def leader(self,parent,x,y,part,binding,tone):
++        left=x<477
++        end=254 if left else 728
++        elbow=291 if left else 690
++        offset=-18 if y>224 else 20
++        line_y=y+offset
++        grp=[]
++        path=el("Shape",name="Registered leader "+part)
++        points=child(path,"PointsPath",isClosed="false")
++        for xx,yy in [(x,y),(elbow,line_y),(end,line_y)]:
++            child(points,"StraightVertex",x=round(xx,2),y=round(yy,2))
++        child(child(path,"Stroke",thickness=1.6,join="round"),"SolidColor",colorValue="FF"+tone)
++        grp.append(path)
++        self.box(grp,x-2.5,y-2.5,5,5,tone,"Indexed texel",shape="Ellipse")
++        idx=PARTS.index(part)+1
++        locator=f"F{int(part[3:]):02}" if part.startswith('fin') else f"{idx:02}"
++        self.text(grp,end-12 if left else end-27,line_y-26,locator,21,tone,48)
++        self.group("Part locator "+part,grp,parent,binding)
+     def finish(self):
+         self.board.extend(reversed(self.stack))
+         machine=child(self.board,"StateMachine",name="Telemetry and input",id="0:7")
+         layer=child(machine,"StateMachineLayer",name="Bound instrumentation",id="0:8")
+-        for tag in ["AnyState","ExitState","EntryState"]:child(layer,tag)
++        for index,tag in enumerate(["EntryState","AnyState","ExitState"]):child(layer,tag,x=index*155,y=0)
+         self.vm.append(self.instance);self.root.append(self.vm)
+         for name,id_ in self.assets.items():child(self.root,"ImageAsset",file=name+".png",name=name,id=id_)
+         for name,id_ in [("BarlowCondensed-SemiBold","0:30"),("Barlow-Regular","0:31")]:child(self.root,"FontAsset",file=name+".ttf",name=name,id=id_)
+@@ -79,7 +97,7 @@
+         ET.indent(self.root)
+         ET.ElementTree(self.root).write(OUT/"scene.rml",encoding="utf8")
+ 
+-def draw(scene,positions):
++def draw(scene,positions,anchors,alert_modes):
+     s=scene;t=s.text;b=s.box;p=s.pic
+     common=[]; status=[]; tactical=[]; boot=[]
+     # Chief strip: letterform, identification rule and two persistent page selectors.
+@@ -101,13 +119,22 @@
+     b(common,775,120,6,28,TEAL,"Annunciator")
+     b(common,775,120,6,28,LIMIT,"Restrict",alpha="warn")
+     b(common,775,120,6,28,FAULT,"Fault",alpha="fail")
++    if s.stress:
++        b(common,775,150,452,3,LIMIT,"Modified caution edge",alpha="warn")
++        b(common,775,150,452,3,FAULT,"Modified fault edge",alpha="fail")
+     # Sight glass, direct movement of the plate is deliberately independent of inspector keys.
+     b(status,*BOX,LIGHT,"Survey glass backplate")
+     p(status,"inspection-glass",BOX[0]+BOX[2]/2,BOX[1]+BOX[3]/2)
+     p(status,"inspection-scale",BOX[0]+BOX[2]/2,BOX[1]+BOX[3]/2)
+     p(status,"front",PLATE[0]+PLATE[2]/2,PLATE[1]+PLATE[3]/2,"frontOn")
+     p(status,"frame",PLATE[0]+PLATE[2]/2,PLATE[1]+PLATE[3]/2,"frameOn")
++    for view in ["side","back"]:p(status,view,PLATE[0]+PLATE[2]/2,PLATE[1]+PLATE[3]/2,view+"On")
+     for name,pos in positions.items():p(status,name,*pos,name.replace("-","_"))
++    for (view,key),(xx,yy) in anchors.items():
++        s.leader(status,xx,yy,key,view+"_"+key+"_pick",DARK)
++        for mode in alert_modes.get(key,[]):
++            tone="994D0F" if mode=="limited" else "941C31"
++            s.leader(status,xx,yy,key,view+"_"+key+"_"+mode,tone)
+     t(status,230,178,"A–A",24,DARK,83);t(status,663,667,"FT / 01",21,DARK,96)
+     t(status,230,667,"ANTERIOR",20,DARK,296,"plateName")
+     b(status,32,160,162,554,PANEL,"Component index")
+@@ -116,30 +143,38 @@
+         y=218+i*56
+         b(status,41,y+42,143,1,RIB)
+         b(status,37,y+3,3,31,TEAL,alpha="sel_"+key)
++        for mode in alert_modes.get(key,[]):
++            b(status,37,y+3,4,31,LIMIT if mode=="limited" else FAULT,alpha="condition_"+key+"_"+mode)
+         t(status,47,y+2,f"{i+1:02}",18,DIM,28)
+         t(status,77,y,NAMES[i].upper(),20,PALE,111)
+-    for i,key in enumerate(FRAMES):
+-        x=214+i*172
+-        b(status,x,719,166,43,PANEL)
+-        b(status,x,757,165,3,TEAL,alpha=key+"On")
+-        t(status,x+11,727,["ARMOR","STRUCTURE"][i],23,PALE,148)
+-    t(status,581,729,"ORTHOGRAPHIC",19,DIM,175)
++    for i,key in enumerate(["front","frame","side","back"]):
++        x=213+i*140
++        b(status,x,719,134,43,PANEL)
++        b(status,x,757,133,3,TEAL,alpha=key+"On")
++        t(status,x+11,727,["ARMOR","STRUCTURE","SIDE","BACK"][i],23,PALE,124)
+     # Diagnostic instrument. Live readout and isolated component are separate Rive items.
+     dx=-9 if s.stress else 0;dy=7 if s.stress else 0
+     g=[]
+     b(g,795,160,453,326,PANEL,"Selected channel")
+     b(g,810,172,6,37,TEAL)
+-    t(g,828,174,"CHANNEL 04",18,DIM,162,"channelNo")
++    t(g,828,174,"ASSEMBLY READBACK",18,DIM,245)
+     t(g,826,201,"Right arm",51,PALE,400,"partName")
+     b(g,813,266,413,1,RIB)
+-    for y in [285,446]:
++    b(g,1009,272,209,186,"536C5F","Microscope field")
++    for y in [272,457]:
+         b(g,1009,y,20,1,DIM);b(g,1199,y,20,1,DIM)
+     for x in [1009,1218]:
+-        b(g,x,285,1,16,DIM);b(g,x,432,1,15,DIM)
++        b(g,x,272,1,16,DIM);b(g,x,443,1,15,DIM)
+     for key in PARTS:p(g,key+"-detail",1103,365,"sel_"+key)
+     t(g,817,288,"RETURN",21,DIM,162)
+     t(g,813,316,"100%",73,PALE,218,"value")
+     t(g,819,413,"Nominal",23,DIM,212,"effect",regular=True)
++    for mode,tone in [("partWarn",LIMIT),("partFail",FAULT)]:
++        reading=[]
++        t(reading,813,316,"100%",73,tone,218,"value")
++        t(reading,819,413,"Nominal",23,tone,212,"effect",regular=True)
++        b(reading,810,172,6,37,tone)
++        s.group("Readback severity "+mode,reading,g,mode)
+     b(g,816,465,400,7,RIB)
+     b(g,816,465,400,7,TEAL,width_prop="returnBar")
+     b(g,816,465,400,7,LIMIT,width_prop="returnBar",alpha="partWarn")
+@@ -164,9 +199,9 @@
+     for i,key in enumerate(STORES):
+         x=32+i*201
+         b(common,x,820,193,77,PANEL)
+-        p(common,key,x+49,857)
+-        t(common,x+101,828,NAMES[8+i].upper(),22,PALE,92)
+-        t(common,x+101,861,"OK",18,TEAL,90,"st_"+key)
++        p(common,key,x+50,857)
++        t(common,x+109,828,NAMES[8+i].upper(),21,PALE,83)
++        t(common,x+109,861,"OK",18,TEAL,82,"st_"+key)
+         b(common,x+2,893,188,3,TEAL,alpha="sel_"+key)
+     for i,key in enumerate(FINS):
+         x=655+i*100
+@@ -230,18 +265,20 @@
+     if isinstance(obj,str):return json.dumps(obj,ensure_ascii=False)
+     return str(obj).lower()
+ 
+-def main(stress=False):
++def main(stress=False,fixture=None):
+     OUT.mkdir(parents=True,exist_ok=True)
+     for key in ["Barlow-Regular.ttf","BarlowCondensed-SemiBold.ttf","OFL.txt","OFL-BarlowCondensed.txt"]:shutil.copy2(SHARED/"fonts"/key,OUT/key)
+-    pos,maps=prepare_lenses()
+-    s=Scene(stress);draw(s,pos);s.finish()
+-    rows=json.loads((SHARED/"fixture.json").read_text(encoding="utf8"))["states"]
+-    replacements={"STATES":rows,"PARTS":PARTS,"NAMES":NAMES,"MAPS":maps,"BODY":list(PLATE)}
++    rows=json.loads((fixture or SHARED/"fixture.json").read_text(encoding="utf8"))["states"]
++    alert_modes={key:sorted({row["parts"][key]["status"] for row in rows.values()}-{"ok"}) for key in PARTS}
++    pos,maps,anchors=prepare_lenses(alert_modes)
++    s=Scene(stress);draw(s,pos,anchors,alert_modes);s.finish()
++    replacements={"ALERT_MODES":alert_modes,"STATES":rows,"PARTS":PARTS,"NAMES":NAMES,"MAPS":maps,"BODY":list(PLATE)}
+     source=(HERE/"control.luau").read_text(encoding="utf8")
+     for key,value in replacements.items():source=source.replace("--!"+key,to_luau(value))
+     (OUT/"control.luau").write_text(source,encoding="utf8")
+     (OUT/"rive.yaml").write_text("name: airframe-inspection\nlogs:\n  file: build/rive.log\n  problems: build/problems.log\n",encoding="utf8")
+     print(f"{OUT} ({len(s.assets)} images, {len(s.props)} bound fields)")
+ if __name__=="__main__":
+-    parser=argparse.ArgumentParser();parser.add_argument("--stress",action="store_true")
+-    main(parser.parse_args().stress)
++    parser=argparse.ArgumentParser();parser.add_argument("--stress",action="store_true");parser.add_argument("--fixture",type=Path)
++    args=parser.parse_args()
++    main(args.stress,args.fixture)
+--- before/control.luau
++++ after/control.luau
+@@ -1,6 +1,7 @@
+ type Console = {vm: ViewModel?, state: number, selected: number, layer: string, page: string, boot: number, auto: boolean, clock: number, scan: number}
+ local cases={"A","B","C","D"}
+ local rows: any=--!STATES
++local alertModes: any=--!ALERT_MODES
+ local names: {string}=--!NAMES
+ local parts: {string}=--!PARTS
+ local maps: any=--!MAPS
+@@ -25,12 +26,11 @@
+     local alerts={}
+     local failure=false
+     txt(self,"partName",names[self.selected])
+-    txt(self,"channelNo",string.format("CHANNEL  %02d",self.selected))
+     txt(self,"value",tostring(part.value).."%")
+     txt(self,"effect",part.effect)
+-    txt(self,"pageName",if self.page=="status" then "01  /  AIRFRAME INSPECTION" else "02  /  TACTICAL NETWORK")
++    txt(self,"pageName",if self.page=="status" then "AIRFRAME INSPECTION" else "TACTICAL NETWORK")
+     txt(self,"autoText",if self.auto then "AUTO  /  ON" else "AUTO  /  OFF")
+-    txt(self,"plateName",if self.layer=="front" then "ANTERIOR" else "STRUCTURE STUDY")
++    txt(self,"plateName",({front="ANTERIOR",frame="STRUCTURE STUDY",side="LATERAL",back="POSTERIOR"})[self.layer])
+     for _,key in {"energy","temp","propellant"} do
+         txt(self,key,tostring(row[key])..(if key=="temp" then "°C" else "%"))
+         num(self,key.."Bar",math.clamp(row[key],0,100)*1.81)
+@@ -47,9 +47,9 @@
+         if p.status=="failed" then failure=true end
+         for _,view in {"front","frame"} do
+             flag(self,view.."_"..id.."_pick",self.layer==view and self.selected==index and p.status=="ok")
+-            if id=="r_arm" or id=="fin4" then
+-                flag(self,view.."_"..id.."_limited",self.layer==view and p.status=="limited")
+-                flag(self,view.."_"..id.."_failed",self.layer==view and p.status=="failed")
++            for _,mode in alertModes[id] do
++                flag(self,view.."_"..id.."_"..mode,self.layer==view and p.status==mode)
++                flag(self,"condition_"..id.."_"..mode,p.status==mode)
+             end
+         end
+     end
+@@ -60,7 +60,7 @@
+     flag(self,"partWarn",part.status=="limited")
+     flag(self,"partFail",part.status=="failed")
+     num(self,"returnBar",part.value*4)
+-    for _,v in {"front","frame"} do flag(self,v.."On",self.layer==v) end
++    for _,v in {"front","frame","side","back"} do flag(self,v.."On",self.layer==v) end
+     for _,v in {"status","tactical"} do
+         flag(self,v.."On",self.page==v)
+         flag(self,v.."Tab",self.page==v)
+@@ -74,6 +74,7 @@
+     return true
+ end
+ local function identify(self: Console,x: number,y: number): number
++    if self.layer~="front" and self.layer~="frame" then return 0 end
+     local u=math.floor((x-plate[1])*720/plate[3])
+     local v=math.floor((y-plate[2])*840/plate[4])
+     if u<0 or u>=720 or v<0 or v>=840 then return 0 end
+@@ -102,8 +103,8 @@
+     elseif self.page=="status" then
+         if x>=32 and x<195 and y>=217 and y<666 then
+             self.selected=math.clamp(1+math.floor((y-217)/56),1,8)
+-        elseif x>=213 and x<551 and y>=718 and y<=765 then
+-            self.layer=if x<385 then "front" else "frame"
++        elseif x>=213 and x<768 and y>=718 and y<=765 then
++            self.layer=({"front","frame","side","back"})[math.clamp(1+math.floor((x-213)/140),1,4)]
+         else
+             local id=identify(self,x,y)
+             if id>0 then self.selected=id end
+--- before/lenses.py
++++ after/lenses.py
+@@ -58,11 +58,12 @@
+     result.putalpha(alpha)
+     return result
+ 
+-def prepare_lenses():
++def prepare_lenses(alert_modes):
+     art=SHARED/"art"
+     colors=json.loads((art/"regions.json").read_text(encoding="utf8"))
+     colored={tuple(v):k for k,v in colors.items()}
+     image_places={}
++    anchors={}
+     map_strings={}
+     alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+     for view in FRAMES:
+@@ -89,8 +90,19 @@
+         map_strings[view]=rows
+         for key,mask in masks.items():
+             if not mask.getbbox(): continue
++            x0,y0,x1,y1=mask.getbbox()
++            cy=(y0+y1)//2; center=(x0+x1)//2
++            # Use a visible ID texel, even when the part surrounds an empty joint.
++            anchor=None
++            for radius in range(max(y1-y0,2)):
++                yy=min(y1-1,cy+radius//2) if radius%2==0 else max(y0,cy-radius//2-1)
++                xs=[xx for xx in range(x0,x1) if mask.getpixel((xx,yy))]
++                if xs:
++                    anchor=(min(xs,key=lambda xx:abs(xx-center)),yy);break
++            if anchor:
++                anchors[(view,key)]=(PLATE[0]+(anchor[0]+.5)*PLATE[2]/720,PLATE[1]+(anchor[1]+.5)*PLATE[3]/840)
+             for mode,color in [("pick",(48,132,117)),("limited",(212,107,16)),("failed",(205,38,49))]:
+-                if mode!="pick" and key not in ("r_arm","fin4"): continue
++                if mode!="pick" and mode not in alert_modes.get(key,[]): continue
+                 scaled=mask.resize(PLATE[2:],Image.Resampling.NEAREST)
+                 rim=ImageChops.subtract(scaled,scaled.filter(ImageFilter.MinFilter(5)))
+                 layer=Image.new("RGBA",scaled.size,color+(0,))
+@@ -106,7 +118,8 @@
+                 image_places[name]=(PLATE[0]+bounds[0]+crop.width/2,PLATE[1]+bounds[1]+crop.height/2)
+     for key in ["side","back","arm","rifle","launcher","shield","fin"]:
+         src=Image.open(art/(key+".png")).convert("RGBA")
+-        size=(238,187) if key=="arm" else (195,123) if key in ["side","back"] else (98,59)
++        size=(238,187) if key=="arm" else PLATE[2:] if key in ["side","back"] else (98,59)
++        if key in ("side","back"): src=tonal(src)
+         ImageOps.contain(src,size,method=Image.Resampling.LANCZOS).save(OUT/(key+".png"))
+     # Small component photographs use the shared registered pick pass as the cutout.
+     raw=Image.open(art/"front.png").convert("RGBA")
+@@ -119,8 +132,8 @@
+             mask=Image.new("L",ids.size)
+             mask.putdata([255 if p[:3]==rgb and p[3]>=128 else 0 for p in ids.getdata()])
+             source=raw.copy();source.putalpha(mask);source=source.crop(mask.getbbox())
+-        ImageOps.contain(source,(213,183),method=Image.Resampling.LANCZOS).save(OUT/(key+"-detail.png"))
++        ImageOps.contain(tonal(source),(213,183),method=Image.Resampling.LANCZOS).save(OUT/(key+"-detail.png"))
+     glass().save(OUT/"inspection-glass.png")
+     optic(556,554).save(OUT/"inspection-scale.png")
+     optic(556,554,compass=True).save(OUT/"network-scale.png")
+-    return image_places,map_strings
++    return image_places,map_strings,anchors
