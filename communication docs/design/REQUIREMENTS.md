@@ -1,6 +1,6 @@
 # Regz V2 需求索引
 
-设计档案来自 [3a0bde4](https://github.com/Lzq061122/MS/tree/3a0bde431a9ecf14c0061045cc281119b2684bda/docs/design-v2)。[完整派单](../docs/design-v2/04_DISPATCH/V2-DEV-001-BOOTSTRAP.md) 来自 b85cd227，启动授权来自负责人本次消息。CI 指负责人创意记录，DD 指外部设计提案。原文保存在 [设计档案](../docs/design-v2/README.md)，本地导读见 [INDEX](../docs/design-v2/INDEX.md)。
+设计档案来自 [3a0bde4](https://github.com/Lzq061122/MS/tree/3a0bde431a9ecf14c0061045cc281119b2684bda/docs/design-v2)。[完整派单](../../docs/design-v2/04_DISPATCH/V2-DEV-001-BOOTSTRAP.md) 来自 b85cd227，启动授权来自负责人本次消息。CI 指负责人创意记录，DD 指外部设计提案。原文保存在 [设计档案](../../docs/design-v2/README.md)，本地导读见 [INDEX](../../docs/design-v2/INDEX.md)。
 
 | 已确认要求 | 来源 | 本派单落实或验收 |
 |---|---|---|
