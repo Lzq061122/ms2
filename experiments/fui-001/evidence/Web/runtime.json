@@ -1,0 +1,104 @@
+{
+  "loadToBootMs": 1006,
+  "states": {
+    "A": {
+      "arm": 100,
+      "effects": []
+    },
+    "B": {
+      "arm": 62,
+      "effects": [
+        [
+          "r_arm",
+          "Output limited"
+        ]
+      ]
+    },
+    "C": {
+      "arm": 0,
+      "effects": [
+        [
+          "r_arm",
+          "Drive offline"
+        ],
+        [
+          "fin4",
+          "Link offline"
+        ]
+      ]
+    },
+    "D": {
+      "arm": 100,
+      "effects": []
+    }
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "picked": [
+    "head",
+    "torso",
+    "pelvis",
+    "r_arm",
+    "l_arm",
+    "r_leg",
+    "l_leg",
+    "pack",
+    "rifle",
+    "launcher",
+    "shield",
+    "fin1",
+    "fin2",
+    "fin3",
+    "fin4",
+    "fin5",
+    "fin6"
+  ],
+  "maskPicks": [
+    "head",
+    "torso",
+    "pelvis",
+    "r_arm",
+    "l_arm",
+    "r_leg",
+    "l_leg",
+    "pack",
+    "fin1",
+    "fin2",
+    "fin3",
+    "fin4",
+    "fin5",
+    "fin6"
+  ],
+  "removedArmorPixel": {
+    "source": [
+      158,
+      379
+    ],
+    "armor": "r_arm",
+    "structure": "no pick (torso selection retained)"
+  },
+  "pageSwitchActionToReadbackMs": 62,
+  "autoCycle": "A>B>C>D",
+  "frameTiming": {
+    "samples": 352,
+    "elapsedMs": 2206.199999994038,
+    "meanFPS": 159.55035808220072,
+    "p95Ms": 6.30000000000291
+  },
+  "textBounds": [],
+  "source": "Final persistent SVG artwork, separate armor and structure masks. Launch duration includes the fixed-viewport command and cold instrument navigation.",
+  "postPersistentArtwork": {
+    "browser": "isolated Edge 156.0.4314.58",
+    "coldNavigationToLoadedArtAndSelfTestMs": 428,
+    "pageSwitchActionToReadbackMs": 95,
+    "frameTiming": {
+      "samples": 353,
+      "elapsedMs": 2206.0999999985097,
+      "meanFPS": 160.01087892672066,
+      "p95Ms": 6.300000000000182
+    },
+    "resolution": [
+      1280,
+      1024
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "browser": "156.0.4314.58",
+  "backend": "Fresh isolated Chromium context; native Playwright compositor recording",
+  "resolution": [
+    1280,
+    1024
+  ],
+  "capturedFrames": 691,
+  "elapsedSeconds": 27.64,
+  "encodedFPS": 25.0,
+  "firstStatusFrame": 57,
+  "fullPostBootFramesChecked": 634,
+  "invalidPostBootFrames": 0,
+  "resizeEvents": [],
+  "pageErrors": [],
+  "minRiflePixels": 2158,
+  "statusBodyFramesChecked": 580,
+  "diagnosisArtworkFramesChecked": 618,
+  "minStatusBodyPixels": 10720,
+  "minDetailPixelsWhenExposed": 4204,
+  "midpointChecks_time_control_pixelsStoresDetailMain": [
+    [
+      3.16,
+      "case-B",
+      [
+        2170,
+        4467,
+        43686
+      ]
+    ],
+    [
+      4.48,
+      "pick-r_arm",
+      [
+        2164,
+        4458,
+        43673
+      ]
+    ],
+    [
+      5.24,
+      "frame",
+      [
+        2166,
+        4457,
+        11179
+      ]
+    ],
+    [
+      6.16,
+      "case-C",
+      [
+        2164,
+        4463,
+        10736
+      ]
+    ],
+    [
+      7.0,
+      "select-fin4",
+      [
+        2162,
+        4287,
+        10745
+      ]
+    ],
+    [
+      8.0,
+      "page-tactical",
+      [
+        2164,
+        4279,
+        930
+      ]
+    ],
+    [
+      9.0,
+      "plot-fin2",
+      [
+        2164,
+        4289,
+        11499
+      ]
+    ],
+    [
+      9.72,
+      "armor",
+      [
+        2166,
+        4270,
+        42177
+      ]
+    ],
+    [
+      10.52,
+      "case-D",
+      [
+        2167,
+        4282,
+        49615
+      ]
+    ],
+    [
+      11.2,
+      "case-A",
+      [
+        2166,
+        4281,
+        49566
+      ]
+    ],
+    [
+      17.56,
+      "auto",
+      [
+        2177,
+        4217,
+        43867
+      ]
+    ],
+    [
+      23.96,
+      "auto",
+      [
+        2158,
+        4213,
+        49592
+      ]
+    ],
+    [
+      24.68,
+      "page-tactical",
+      [
+        2158,
+        4219,
+        1095
+      ]
+    ],
+    [
+      25.44,
+      "page-status",
+      [
+        2158,
+        4213,
+        49696
+      ]
+    ],
+    [
+      26.72,
+      "case-B",
+      [
+        2158,
+        4213,
+        44033
+      ]
+    ]
+  ],
+  "inputEvents": [
+    {
+      "control": "case-B",
+      "afterReboot": 2.75,
+      "page": "status",
+      "case": "B",
+      "layer": "armor"
+    },
+    {
+      "control": "part-index",
+      "afterReboot": 3.56,
+      "page": "status",
+      "case": "B",
+      "layer": "armor"
+    },
+    {
+      "control": "pick-r_arm",
+      "afterReboot": 4.16,
+      "page": "status",
+      "case": "B",
+      "layer": "armor"
+    },
+    {
+      "control": "frame",
+      "afterReboot": 4.82,
+      "page": "status",
+      "case": "B",
+      "layer": "structure"
+    },
+    {
+      "control": "case-C",
+      "afterReboot": 5.67,
+      "page": "status",
+      "case": "C",
+      "layer": "structure"
+    },
+    {
+      "control": "select-fin4",
+      "afterReboot": 6.62,
+      "page": "status",
+      "case": "C",
+      "layer": "structure"
+    },
+    {
+      "control": "page-tactical",
+      "afterReboot": 7.37,
+      "page": "tactical",
+      "case": "C",
+      "layer": "structure"
+    },
+    {
+      "control": "plot-fin2",
+      "afterReboot": 8.61,
+      "page": "status",
+      "case": "C",
+      "layer": "structure"
+    },
+    {
+      "control": "armor",
+      "afterReboot": 9.36,
+      "page": "status",
+      "case": "C",
+      "layer": "armor"
+    },
+    {
+      "control": "case-D",
+      "afterReboot": 10.11,
+      "page": "status",
+      "case": "D",
+      "layer": "armor"
+    },
+    {
+      "control": "case-A",
+      "afterReboot": 10.94,
+      "page": "status",
+      "case": "A",
+      "layer": "armor"
+    },
+    {
+      "control": "auto",
+      "afterReboot": 11.49,
+      "page": "status",
+      "case": "A",
+      "layer": "armor"
+    },
+    {
+      "control": "auto",
+      "afterReboot": 23.63,
+      "page": "status",
+      "case": "D",
+      "layer": "armor"
+    },
+    {
+      "control": "page-tactical",
+      "afterReboot": 24.32,
+      "page": "tactical",
+      "case": "D",
+      "layer": "armor"
+    },
+    {
+      "control": "page-status",
+      "afterReboot": 25.05,
+      "page": "status",
+      "case": "D",
+      "layer": "armor"
+    },
+    {
+      "control": "case-B",
+      "afterReboot": 25.81,
+      "page": "status",
+      "case": "B",
+      "layer": "armor"
+    }
+  ]
+}

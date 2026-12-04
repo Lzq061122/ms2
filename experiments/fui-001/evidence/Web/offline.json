@@ -1,0 +1,14 @@
+{
+  "location": "file:",
+  "fixture": "C",
+  "layer": "structure",
+  "output": "0",
+  "failedRegions": 2,
+  "persistentArtworkNodes": 9,
+  "manualRepeatEnds": [
+    "D",
+    "D",
+    "D",
+    "D"
+  ]
+}

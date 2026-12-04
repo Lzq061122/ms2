@@ -1,0 +1,80 @@
+--- a/panel.js
++++ b/panel.js
+@@ -96,6 +96,20 @@
+  }
+  path("M36 214L70 180H678L717 218V652L668 702H85L36 653Z",{class:"rim"},p);
+  txt(55,242,"R","small-key muted");txt(696,242,"L","small-key muted",{"text-anchor":"end"});
++ const marked=severity().find(([key])=>anchors[key])?.[0] || (anchors[state.part]?state.part:"torso");
++ const [anchorX,anchorY]=anchors[marked]||[375,400];
++ const signal=item(marked),shade=signal.status==="ok"?"#b4c8da":tints[signal.status];
++ const left=anchorX<400, end=left?59:685, y=anchorY-46, align=left?"start":"end";
++ path("M"+anchorX+" "+anchorY+"l"+(left?-27:27)+" -46H"+end,{fill:"none",stroke:shade,"stroke-width":2});
++ circle(anchorX,anchorY,5,{fill:"#272f45",stroke:shade,"stroke-width":2});
++ txt(end,y-10,indices[marked]+"  /  "+(marked.endsWith("arm")?"ACTUATOR":nameFor(marked).toUpperCase()),"eyebrow",{"text-anchor":align,style:"fill:"+shade});
++ const thumbnailX=left?612:111;
++ for(const [i,view] of ["side","back"].entries()){
++ const top=279+i*133;
++ img(view,thumbnailX-48,top,96,99,p,{opacity:".57"});
++ path("M"+(thumbnailX-35)+" "+(top+100)+"h70",{stroke:"#6c7998"});
++ txt(thumbnailX,top+119,view==="side"?"LATERAL":"DORSAL","eyebrow subtle",{"text-anchor":"middle",style:"font-size:13px"});
++ }
+  txt(57,676,"BODY AXIS","eyebrow muted");
+  const map=el("rect",{x:bodyBox.x,y:bodyBox.y,width:bodyBox.w,height:bodyBox.h,fill:"transparent",role:"img","aria-label":"Select a visible body part","data-id":"body-map",style:"cursor:crosshair"},layers.inputs);
+  map.addEventListener("pointermove",e=>{const id=hitPart(e);if(id!==hoverPart){hoverPart=id;map.style.cursor=id?"pointer":"crosshair";}});
+@@ -113,16 +127,24 @@
+  return pixelId(maskPixels.data,(y*maskPixels.width+x)*4);
+ }
+ let rgbMap={};
+-function pixelId(data,i){return data[i+3]>127?rgbMap[(data[i]<<16)|(data[i+1]<<8)|data[i+2]]||"":"";}
++const anchors={};
++function pixelId(data,i){
++ if(data[i+3]<128)return "";
++ return rgbMap[(data[i]<<16)|(data[i+1]<<8)|data[i+2]]||"";
++}
+ async function loadMask(){
+  const im=new Image();im.src=assets+"front_id.png";await im.decode();
+  const cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;const ctx=cv.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(im,0,0);maskPixels=ctx.getImageData(0,0,cv.width,cv.height);
+- for(const [id,[r,g,b]] of Object.entries(regions)){rgbMap[(r<<16)|(g<<8)|b]=id;}
++ for(const [id,[r,g,b]] of Object.entries(regions)){for(let dr=-2;dr<=2;dr++)for(let dg=-2;dg<=2;dg++)for(let db=-2;db<=2;db++)
++ rgbMap[((r+dr)<<16)|((g+dg)<<8)|(b+db)]=id;}
+  const ids=Object.keys(regions), W=cv.width,H=cv.height, pixels=maskPixels.data;
+  const indexMap=new Int16Array(W*H).fill(-1);
+  for(let i=0;i<indexMap.length;i++){indexMap[i]=ids.indexOf(pixelId(pixels,i*4));}
+  for(const [idx,id] of ids.entries()){
++ let n=0,sx=0,sy=0;
++ for(let k=0;k<indexMap.length;k++)if(indexMap[k]===idx){n++;sx+=k%W;sy+=Math.floor(k/W);}
++ if(n)anchors[id]=[bodyBox.x+(sx/n)/W*bodyBox.w,bodyBox.y+(sy/n)/H*bodyBox.h];
+  silhouettes[id]={};
+  for(const hex of ["#b9d8ff",tints.limited,tints.failed]){
+  const rgba=ctx.createImageData(W,H);
+@@ -132,7 +154,7 @@
+  const edge=indexMap[k-2]!==idx||indexMap[k+2]!==idx||indexMap[k-W*2]!==idx||indexMap[k+W*2]!==idx;
+  const j=k*4;
+  rgba.data[j]=n>>16;rgba.data[j+1]=(n>>8)&255;rgba.data[j+2]=n&255;
+- rgba.data[j+3]=edge?245:(Math.floor(k/W)+k%W)%14<3?138:60;}
++ rgba.data[j+3]=edge?250:(Math.floor(k/W)+k%W)%16<3?142:72;}
+  ctx.putImageData(rgba,0,0);silhouettes[id][hex]=cv.toDataURL();}
+  }
+ }
+@@ -167,7 +189,8 @@
+  line(271,281,475,281,"fine",p);line(372,198,372,365,"fine",p);
+  img(asset,281,201,183,157,p);
+  txt(472,392,artLabel+" VIEW","eyebrow subtle",{"text-anchor":"end"},p);
+- txt(18,341,String(v.value),"number",{style:"fill:"+color},p);txt(139,340,"%","key muted",{},p);
++ const numeral=txt(18,341,String(v.value),"number",{style:"fill:"+color},p);
++ txt(25+numeral.getComputedTextLength(),340,"%","key muted",{},p);
+  txt(19,367,"AVAILABLE OUTPUT","eyebrow muted",{},p);
+  badge(26,400,v.status,p);txt(44,408,v.status==="ok"?"Nominal":v.status==="limited"?"Limited":"Failed","key",{style:"fill:"+color},p);
+  line(18,424,470,424,"fine",p);txt(18,455,v.effect,"",{style:"font-size:19px"},p);
+@@ -176,8 +199,8 @@
+  for(const [i,v] of metrics.entries()){
+  const x=0+i*166;
+  txt(x,563,resourceNames[i],"eyebrow muted",{},p);
+- txt(x,617,v,"section",{style:"font-size:50px"},p);
+- txt(x+67,615,i===1?"°C":"%","key muted",{},p);
++ const amount=txt(x,617,v,"section",{style:"font-size:50px"},p);
++ txt(x+6+amount.getComputedTextLength(),615,i===1?"°C":"%","key muted",{},p);
+  for(let j=0;j<12;j++)rect(x+j*11.5,639,8,12,j<Math.round(v/100*12)?"#a8c8c5":"#3e465e",p);
+  }
+  const faults=severity();badge(7,683,faults.length?faults.some(([,q])=>q.status==="failed")?"failed":"limited":"ok",p);

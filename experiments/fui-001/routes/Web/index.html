@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT-01 • Systems display</title>
+<link rel="stylesheet" href="panel.css">
+<main aria-label="FT-01 telemetry console">
+<svg id="screen" viewBox="0 0 1280 1024" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Central systems display"><defs>
+  <linearGradient id="ground" x1="0" x2=".8" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#20213b"/><stop offset=".56" stop-color="#14172b"/><stop offset="1" stop-color="#101426"/></linearGradient>
+  <radialGradient id="well"><stop stop-color="#444965"/><stop offset=".6" stop-color="#313651"/><stop offset="1" stop-color="#22263c"/></radialGradient>
+  <linearGradient id="slot" x2="1" y2="1"><stop stop-color="#333751"/><stop offset="1" stop-color="#22253d"/></linearGradient>
+  <pattern id="dots" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#929ac0" opacity=".24"/></pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V9" stroke="currentColor" stroke-width="2" opacity=".5"/></pattern>
+  <clipPath id="aperture"><path d="M36 214 L70 180 H678 L717 218 V652 L668 702 H85 L36 653Z"/></clipPath>
+</defs><g id="base"></g><g id="content"></g><g id="inputs"></g><g id="overlay"></g></svg>
+</main><noscript>JavaScript is required.</noscript>
+<script type="module" src="panel.js"></script>
+</html>

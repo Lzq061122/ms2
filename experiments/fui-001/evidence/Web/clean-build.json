@@ -1,0 +1,16 @@
+{
+  "cleanInputs": "route sources, shared/art, shared/fonts and shared/fixture.json only",
+  "python": "3.14.7",
+  "pillow": "12.3.0",
+  "identicalHtmlSHA256": "29cb4e3e92f52eab72824d72ab3bbb44a694092e4aa0b3e321ede51eadbad780",
+  "licensePreserved": true,
+  "Rive": "[03:07:34.176] rive  verified (0 bytes, 18ms, 0 errors, 0 warnings)",
+  "textContrastOnRightPanel": {
+    "normalText": 11.49,
+    "secondary": 6.17,
+    "limited": 8.74,
+    "failure": 5.42
+  },
+  "licenseComparison": "Original license and author text compared after text-mode newline normalization.",
+  "newlineCheck": "The working tree and clean all-LF source/JSON rebuilt a byte-identical standalone HTML file. Author and OFL text compared in the running file."
+}
