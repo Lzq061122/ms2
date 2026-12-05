@@ -1,0 +1,486 @@
+{
+  "elevation": {
+    "body_link": {
+      "id": 1,
+      "mesh": "body.stl"
+    },
+    "head_pan_link": {
+      "id": 2,
+      "mesh": "h1.stl"
+    },
+    "head_tilt_link": {
+      "id": 3,
+      "mesh": "h2.stl"
+    },
+    "l_sho_pitch_link": {
+      "id": 6,
+      "mesh": "la1.stl"
+    },
+    "l_sho_roll_link": {
+      "id": 7,
+      "mesh": "la2.stl"
+    },
+    "l_el_link": {
+      "id": 8,
+      "mesh": "la3.stl"
+    },
+    "l_hip_yaw_link": {
+      "id": 9,
+      "mesh": "ll1.stl"
+    },
+    "l_hip_roll_link": {
+      "id": 10,
+      "mesh": "ll2.stl"
+    },
+    "l_hip_pitch_link": {
+      "id": 11,
+      "mesh": "ll3.stl"
+    },
+    "l_knee_link": {
+      "id": 12,
+      "mesh": "ll4.stl"
+    },
+    "l_ank_pitch_link": {
+      "id": 13,
+      "mesh": "ll5.stl"
+    },
+    "l_ank_roll_link": {
+      "id": 14,
+      "mesh": "ll6.stl"
+    },
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link": {
+      "id": 16,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link": {
+      "id": 17,
+      "mesh": "ra3.stl"
+    },
+    "r_hip_yaw_link": {
+      "id": 18,
+      "mesh": "rl1.stl"
+    },
+    "r_hip_roll_link": {
+      "id": 19,
+      "mesh": "rl2.stl"
+    },
+    "r_hip_pitch_link": {
+      "id": 20,
+      "mesh": "rl3.stl"
+    },
+    "r_knee_link": {
+      "id": 21,
+      "mesh": "rl4.stl"
+    },
+    "r_ank_pitch_link": {
+      "id": 22,
+      "mesh": "rl5.stl"
+    },
+    "r_ank_roll_link": {
+      "id": 23,
+      "mesh": "rl6.stl"
+    }
+  },
+  "oblique": {
+    "body_link": {
+      "id": 1,
+      "mesh": "body.stl"
+    },
+    "head_pan_link": {
+      "id": 2,
+      "mesh": "h1.stl"
+    },
+    "head_tilt_link": {
+      "id": 3,
+      "mesh": "h2.stl"
+    },
+    "l_sho_pitch_link": {
+      "id": 6,
+      "mesh": "la1.stl"
+    },
+    "l_sho_roll_link": {
+      "id": 7,
+      "mesh": "la2.stl"
+    },
+    "l_el_link": {
+      "id": 8,
+      "mesh": "la3.stl"
+    },
+    "l_hip_yaw_link": {
+      "id": 9,
+      "mesh": "ll1.stl"
+    },
+    "l_hip_roll_link": {
+      "id": 10,
+      "mesh": "ll2.stl"
+    },
+    "l_hip_pitch_link": {
+      "id": 11,
+      "mesh": "ll3.stl"
+    },
+    "l_knee_link": {
+      "id": 12,
+      "mesh": "ll4.stl"
+    },
+    "l_ank_pitch_link": {
+      "id": 13,
+      "mesh": "ll5.stl"
+    },
+    "l_ank_roll_link": {
+      "id": 14,
+      "mesh": "ll6.stl"
+    },
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link": {
+      "id": 16,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link": {
+      "id": 17,
+      "mesh": "ra3.stl"
+    },
+    "r_hip_yaw_link": {
+      "id": 18,
+      "mesh": "rl1.stl"
+    },
+    "r_hip_roll_link": {
+      "id": 19,
+      "mesh": "rl2.stl"
+    },
+    "r_hip_pitch_link": {
+      "id": 20,
+      "mesh": "rl3.stl"
+    },
+    "r_knee_link": {
+      "id": 21,
+      "mesh": "rl4.stl"
+    },
+    "r_ank_pitch_link": {
+      "id": 22,
+      "mesh": "rl5.stl"
+    },
+    "r_ank_roll_link": {
+      "id": 23,
+      "mesh": "rl6.stl"
+    }
+  },
+  "structure": {
+    "head_pan_link": {
+      "id": 2,
+      "mesh": "h1.stl"
+    },
+    "l_sho_pitch_link": {
+      "id": 6,
+      "mesh": "la1.stl"
+    },
+    "l_sho_roll_link": {
+      "id": 7,
+      "mesh": "la2.stl"
+    },
+    "l_el_link": {
+      "id": 8,
+      "mesh": "la3.stl"
+    },
+    "l_hip_yaw_link": {
+      "id": 9,
+      "mesh": "ll1.stl"
+    },
+    "l_hip_roll_link": {
+      "id": 10,
+      "mesh": "ll2.stl"
+    },
+    "l_hip_pitch_link": {
+      "id": 11,
+      "mesh": "ll3.stl"
+    },
+    "l_knee_link": {
+      "id": 12,
+      "mesh": "ll4.stl"
+    },
+    "l_ank_pitch_link": {
+      "id": 13,
+      "mesh": "ll5.stl"
+    },
+    "l_ank_roll_link": {
+      "id": 14,
+      "mesh": "ll6.stl"
+    },
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link": {
+      "id": 16,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link": {
+      "id": 17,
+      "mesh": "ra3.stl"
+    },
+    "r_hip_yaw_link": {
+      "id": 18,
+      "mesh": "rl1.stl"
+    },
+    "r_hip_roll_link": {
+      "id": 19,
+      "mesh": "rl2.stl"
+    },
+    "r_hip_pitch_link": {
+      "id": 20,
+      "mesh": "rl3.stl"
+    },
+    "r_knee_link": {
+      "id": 21,
+      "mesh": "rl4.stl"
+    },
+    "r_ank_pitch_link": {
+      "id": 22,
+      "mesh": "rl5.stl"
+    },
+    "r_ank_roll_link": {
+      "id": 23,
+      "mesh": "rl6.stl"
+    }
+  },
+  "arm": {
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link": {
+      "id": 16,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link": {
+      "id": 17,
+      "mesh": "ra3.stl"
+    }
+  },
+  "exploded": {
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link": {
+      "id": 16,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link": {
+      "id": 17,
+      "mesh": "ra3.stl"
+    }
+  },
+  "cutaway": {
+    "body_link-island-02": {
+      "id": 42,
+      "mesh": "body.stl"
+    },
+    "body_link-island-03": {
+      "id": 43,
+      "mesh": "body.stl"
+    },
+    "body_link-island-04": {
+      "id": 44,
+      "mesh": "body.stl"
+    },
+    "body_link-island-05": {
+      "id": 45,
+      "mesh": "body.stl"
+    },
+    "body_link-island-06": {
+      "id": 46,
+      "mesh": "body.stl"
+    },
+    "body_link-island-07": {
+      "id": 47,
+      "mesh": "body.stl"
+    },
+    "body_link-island-08": {
+      "id": 48,
+      "mesh": "body.stl"
+    },
+    "body_link-island-09": {
+      "id": 49,
+      "mesh": "body.stl"
+    },
+    "body_link-island-10": {
+      "id": 50,
+      "mesh": "body.stl"
+    },
+    "body_link-island-11": {
+      "id": 51,
+      "mesh": "body.stl"
+    },
+    "body_link-island-16": {
+      "id": 56,
+      "mesh": "body.stl"
+    },
+    "body_link-island-17": {
+      "id": 57,
+      "mesh": "body.stl"
+    },
+    "body_link-island-18": {
+      "id": 58,
+      "mesh": "body.stl"
+    },
+    "body_link-island-19": {
+      "id": 59,
+      "mesh": "body.stl"
+    },
+    "body_link-island-20": {
+      "id": 60,
+      "mesh": "body.stl"
+    },
+    "body_link-island-21": {
+      "id": 61,
+      "mesh": "body.stl"
+    },
+    "body_link-island-22": {
+      "id": 62,
+      "mesh": "body.stl"
+    },
+    "body_link-island-23": {
+      "id": 63,
+      "mesh": "body.stl"
+    },
+    "head_pan_link": {
+      "id": 2,
+      "mesh": "h1.stl"
+    },
+    "head_tilt_link": {
+      "id": 3,
+      "mesh": "h2.stl"
+    },
+    "l_sho_pitch_link": {
+      "id": 6,
+      "mesh": "la1.stl"
+    },
+    "l_sho_roll_link": {
+      "id": 7,
+      "mesh": "la2.stl"
+    },
+    "l_el_link": {
+      "id": 8,
+      "mesh": "la3.stl"
+    },
+    "l_hip_yaw_link": {
+      "id": 9,
+      "mesh": "ll1.stl"
+    },
+    "l_hip_roll_link": {
+      "id": 10,
+      "mesh": "ll2.stl"
+    },
+    "l_hip_pitch_link": {
+      "id": 11,
+      "mesh": "ll3.stl"
+    },
+    "l_knee_link": {
+      "id": 12,
+      "mesh": "ll4.stl"
+    },
+    "l_ank_pitch_link": {
+      "id": 13,
+      "mesh": "ll5.stl"
+    },
+    "l_ank_roll_link": {
+      "id": 14,
+      "mesh": "ll6.stl"
+    },
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link": {
+      "id": 16,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link": {
+      "id": 17,
+      "mesh": "ra3.stl"
+    },
+    "r_hip_yaw_link": {
+      "id": 18,
+      "mesh": "rl1.stl"
+    },
+    "r_hip_roll_link": {
+      "id": 19,
+      "mesh": "rl2.stl"
+    },
+    "r_hip_pitch_link": {
+      "id": 20,
+      "mesh": "rl3.stl"
+    },
+    "r_knee_link": {
+      "id": 21,
+      "mesh": "rl4.stl"
+    },
+    "r_ank_pitch_link": {
+      "id": 22,
+      "mesh": "rl5.stl"
+    },
+    "r_ank_roll_link": {
+      "id": 23,
+      "mesh": "rl6.stl"
+    }
+  },
+  "links-detail": {
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link-island-00": {
+      "id": 76,
+      "mesh": "ra2.stl"
+    },
+    "r_sho_roll_link-island-01": {
+      "id": 77,
+      "mesh": "ra2.stl"
+    },
+    "r_sho_roll_link-island-02": {
+      "id": 78,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link-island-00": {
+      "id": 86,
+      "mesh": "ra3.stl"
+    },
+    "r_el_link-island-01": {
+      "id": 87,
+      "mesh": "ra3.stl"
+    }
+  },
+  "links-profile": {
+    "r_sho_pitch_link": {
+      "id": 15,
+      "mesh": "ra1.stl"
+    },
+    "r_sho_roll_link-island-00": {
+      "id": 76,
+      "mesh": "ra2.stl"
+    },
+    "r_sho_roll_link-island-01": {
+      "id": 77,
+      "mesh": "ra2.stl"
+    },
+    "r_sho_roll_link-island-02": {
+      "id": 78,
+      "mesh": "ra2.stl"
+    },
+    "r_el_link-island-00": {
+      "id": 86,
+      "mesh": "ra3.stl"
+    },
+    "r_el_link-island-01": {
+      "id": 87,
+      "mesh": "ra3.stl"
+    }
+  }
+}
