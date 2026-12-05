@@ -11,6 +11,8 @@ var chase_orbit := Vector2(0.55, 0.24)
 var chasing := false
 var inspection := ""
 var first_chase := true
+var diagnostic := ""
+var sensor_in_cabin := Basis.IDENTITY
 
 func _ready() -> void:
 	feed.name = "ExteriorWorld"
@@ -61,10 +63,41 @@ func light(angles: Vector3, tone: Color, power: float) -> void:
 	add_child(lamp)
 
 func resize() -> void:
-	feed.size = Vector2i(get_viewport().get_visible_rect().size).max(Vector2i(64,64))
+	feed.size = get_window().size.max(Vector2i(64,64))
+
+func place_monitor(camera: Camera3D,sim) -> void:
+	camera.global_transform = sim.get_sensor_pose().orthonormalized()
+	camera.near = 0.09
+	camera.far = 9000
+	camera.fov = 82.0
+	camera.cull_mask = 1|2
+
+func place_full_body(camera: Camera3D,sim) -> void:
+	var basis: Basis = sim.body.global_basis.orthonormalized()
+	var pivot: Vector3 = sim.body.to_global(Vector3(0,0.2,0))
+	camera.global_position = pivot + basis * Vector3(15,6,-22)
+	camera.look_at(pivot,basis.y)
+	camera.fov = 48.0
+	camera.near = 0.14
+	camera.far = 9000
+	camera.cull_mask = 1|2
+
+func place_weapon_arm(camera: Camera3D,sim) -> void:
+	var rig: Skeleton3D = sim.frame.skeleton
+	var shoulder: Vector3 = rig.to_global(rig.get_bone_global_pose(sim.frame.arms[1].upper).origin)
+	var wrist: Vector3 = rig.to_global(rig.get_bone_global_pose(sim.frame.arms[1].hand).origin)
+	var basis: Basis = sim.body.global_basis.orthonormalized()
+	var pivot := shoulder.lerp(wrist,0.63)
+	camera.global_position = pivot + basis * Vector3(5.5,4.8,-6.4)
+	camera.look_at(pivot,basis.y)
+	camera.fov = 48.0
+	camera.near = 0.14
+	camera.far = 9000
+	camera.cull_mask = 1|2
 
 func step(sim,cabin,delta:float) -> void:
 	seat_transform = cabin.get_eye_pose()
+	sim.frame.view_request = looking
 	var head := Basis(Vector3.UP,looking.x) * Basis(Vector3.RIGHT,looking.y)
 	eye.transform = Transform3D(head * seat_transform.basis,seat_transform.origin)
 	globe.position = seat_transform.origin
@@ -74,7 +107,11 @@ func step(sim,cabin,delta:float) -> void:
 		eye.transform = cabin.inspection_pose(inspection)
 		eye.cull_mask = 1|2|4
 		eye.fov = 52.0
-	if chasing:
+	if diagnostic == "head":
+		place_monitor(sensor,sim)
+	elif diagnostic == "arm":
+		place_weapon_arm(sensor,sim)
+	elif chasing:
 		var basis: Basis = sim.body.global_basis.orthonormalized()
 		var yaw_pitch := Basis(Vector3.UP,chase_orbit.x)*Basis(Vector3.RIGHT,-chase_orbit.y)
 		var pivot: Vector3 = sim.body.global_position + basis * Vector3(0,0.8,0)
@@ -87,9 +124,12 @@ func step(sim,cabin,delta:float) -> void:
 		sensor.cull_mask = 1|2
 		first_chase = false
 	else:
-		var mount: Transform3D = sim.get_sensor_pose()
-		sensor.global_transform = Transform3D(mount.basis.orthonormalized()*eye.basis,mount.origin)
-		sensor.fov = eye.fov
-		sensor.cull_mask = 1
+		place_monitor(sensor,sim)
 		first_chase = true
-	cabin.visible = not chasing
+	cabin.visible = not chasing and diagnostic.is_empty()
+	sensor_in_cabin = sim.body.global_basis.orthonormalized().inverse() * sensor.global_basis.orthonormalized()
+	var display: ShaderMaterial = globe.material_override
+	display.set_shader_parameter("sensor_in_cabin",sensor_in_cabin)
+	display.set_shader_parameter("tan_half_fov",tan(deg_to_rad(sensor.fov)*0.5))
+	display.set_shader_parameter("source_aspect",float(feed.size.x)/float(feed.size.y))
+	display.set_shader_parameter("panorama_active",cabin.visible)

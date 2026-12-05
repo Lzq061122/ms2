@@ -27,7 +27,7 @@ func look_toward(id:String) -> void:
 	pilot._input(InputEventMouseMotion.new())
 	var contact:Dictionary=av.contact_by_id(id)
 	var mount:Transform3D=pilot.sim.get_sensor_pose()
-	var axis:Vector3=mount.basis.inverse()*mount.origin.direction_to(contact.position)
+	var axis:Vector3=pilot.sim.body.global_basis.orthonormalized().inverse()*mount.origin.direction_to(contact.position)
 	var seat_pitch:float=pilot.cabin.get_eye_pose().basis.get_euler().x
 	var desired:=Vector2(atan2(-axis.x,-axis.z),asin(axis.y)-seat_pitch)
 	var movement:=InputEventMouseMotion.new()

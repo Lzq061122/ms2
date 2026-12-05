@@ -56,7 +56,7 @@ try {
     }
     Copy-Item -LiteralPath (Join-Path $game 'integration/avionics/art/OFL-BarlowCondensed.txt') -Destination $notices
     Copy-Item -LiteralPath (Join-Path $projectRoot 'assets/source/audio/kenney/License.txt') -Destination (Join-Path $notices 'Kenney-Sci-Fi-Sounds.txt')
-    Copy-Item -LiteralPath (Join-Path $source 'READ-ME-ZH.txt') -Destination $player
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'communication docs/FLIGHT-001/READ-ME-ZH.txt') -Destination $player
     $stamp = @("Engine: $version", 'Platform: Windows x86-64', 'Preset: Windows Desktop')
     if ($SourceRevision) { $stamp += "Source revision: $SourceRevision" }
     [IO.File]::WriteAllLines((Join-Path $player 'BUILD.txt'), [string[]]$stamp)

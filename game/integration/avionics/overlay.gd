@@ -22,10 +22,13 @@ func outline(p: Vector2,r: float,color: Color,from_angle:=0.0,to_angle:=TAU) -> 
 
 func project(point: Vector3) -> Vector2:
 	var cam: Camera3D = deck.outside
-	if cam.is_position_behind(point):
+	if not deck.inside_optic(point):
 		return Vector2.INF
-	var source := cam.get_viewport().get_visible_rect().size
-	return cam.unproject_position(point)*size/source
+	var lens_ray := cam.global_basis.inverse() * cam.global_position.direction_to(point)
+	var glass_point: Vector3 = deck.eye.global_position + deck.sensor_in_cabin * lens_ray * 6.0
+	if deck.eye.is_position_behind(glass_point):
+		return Vector2.INF
+	return deck.eye.unproject_position(glass_point) * size / deck.eye.get_viewport().get_visible_rect().size
 
 func in_glass(p: Vector2,limit: float) -> bool:
 	return p.is_finite() and Rect2(10,10,size.x-20,limit-18).has_point(p)
@@ -62,7 +65,7 @@ func _draw() -> void:
 	var mid := size*.5
 	var bottom := windshield_limit()
 	var sight := mid
-	if in_glass(sight,bottom):
+	if deck.looking_at_signal() and in_glass(sight,bottom):
 		stroke(sight+Vector2(-11,0),sight+Vector2(-6,0),DIM)
 		stroke(sight+Vector2(6,0),sight+Vector2(11,0),DIM)
 		draw_circle(sight,1.3,GREEN)
@@ -145,8 +148,16 @@ func _draw() -> void:
 	text_at(Vector2(size.x*.68,pad.y),"P %+.0f°   R %+.0f°" % [pitch,roll],16,DIM)
 	var faults: Array = deck.active_faults()
 	if faults.size()>0:
-		var query_hint := "   /   HOLD V" if deck.assists_enabled and not deck.borrowed and not deck.pointer_active else ""
-		text_at(pad+Vector2(0,56),"!   %d FAULT%s%s" % [faults.size(),"S" if faults.size()>1 else "",query_hint],20,AMBER)
+		var alert: Dictionary = faults[0]
+		for entry in faults:
+			if not entry.acknowledged:
+				alert = entry
+				break
+		var status := "ACK" if alert.acknowledged else "B ACK"
+		text_at(pad+Vector2(0,54),"%s   %s   ·   %s" % [str(alert.name).to_upper(),alert.state,status],19,AMBER)
+		var more := "   +%d" % (faults.size()-1) if faults.size()>1 else ""
+		var hint := "   /   V DETAILS" if deck.assists_enabled and not deck.borrowed else ""
+		text_at(pad+Vector2(0,73),str(deck.alert_details(alert)[1])+more+hint,15,AMBER)
 	var ref_state: Dictionary = deck.contact_by_id(ref)
 	if ref_state.get("state","") == "LOST":
 		var prompt: String = "Z  ·  FOCUS LEFT"

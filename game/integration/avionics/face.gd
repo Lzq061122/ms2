@@ -1,9 +1,7 @@
 extends Node2D
 
 const TYPE = preload("res://integration/avionics/art/BarlowCondensed-SemiBold.ttf")
-const FRONT = preload("res://integration/avionics/art/front.png")
-const BACK = preload("res://integration/avionics/art/back.png")
-const ARM_LIMIT = preload("res://integration/avionics/art/arm_limited.png")
+const PLATE = preload("res://integration/avionics/art/service_plate.png")
 const RIFLE = preload("res://integration/avionics/art/rifle.png")
 const INK := Color("#101d22")
 const BAR := Color("#213b40")
@@ -91,28 +89,30 @@ func draw_airframe() -> void:
 		return
 	var idx: int = deck.selected_index(slot)
 	var part: Dictionary = parts[idx]
-	var rear: bool = part.id == "thruster" and (deck.detail[slot] or not deck.state.get("arm_fault",false))
-	var diagram: Texture2D = BACK if rear else (ARM_LIMIT if deck.state.get("arm_fault",false) else FRONT)
-	var image_rect := Rect2(7,62,202,245)
-	portrait(diagram,image_rect)
-	var feature := Vector2(105,152)
-	match str(part.id):
-		"thruster": feature = Vector2(75,153) if rear else Vector2(141,146)
-		"arm": feature = Vector2(48,161)
-		"weapon": feature = Vector2(45,190)
-		"sensor": feature = Vector2(153,128)
+	var rear: bool = part.id == "thruster"
 	var cue := key_color(part.state)
-	draw_arc(feature,10,0,TAU,24,cue,2,true)
-	line(feature+Vector2(10,0),feature+Vector2(32,-14),cue)
-	label(13,317,"AFT" if rear else "ANTERIOR",18,QUIET)
+	var rect := Rect2(13,62,178,236)
+	draw_texture_rect_region(PLATE,rect,Rect2(0,360 if rear else 0,272,360),Color("#96bebb"))
+	for column in range(1,4):
+		var id: String = ["thruster","arm","weapon"][column-1]
+		var entry: Dictionary = deck.alert_book.get(id,{})
+		if entry.is_empty() and part.id != id:
+			continue
+		var tint := GREEN if entry.is_empty() else HOT
+		draw_texture_rect_region(PLATE,rect,Rect2(column*272,360 if rear else 0,272,360),tint)
+	label(15,317,"AFT   /   FT-01" if rear else "FRONT   /   FT-01",18,QUIET)
 	if deck.detail[slot]:
 		label(219,95,str(part.name).to_upper(),36,TEXT,370)
 		label(219,151,part_value(part),50,cue,364)
 		label(219,197,str(part.state),36,cue)
 		var source := {"hull":"BODY VELOCITY","thruster":"PORT MAIN CAPACITY","arm":"REACH FROM CENTER","weapon":"EMITTER DISCHARGES","sensor":"KITE-7 RELAY" }
-		label(219,243,source.get(part.id,"TELEMETRY"),24,QUIET)
 		if part.state != "OK":
-			label(219,275,"CAUSE  /  UNKNOWN",23,AMBER)
+			var explain: Array = deck.alert_details(part)
+			label(219,229,explain[0],23,AMBER)
+			label(219,258,explain[1],23,QUIET)
+			label(219,284,explain[2],22,GREEN)
+		else:
+			label(219,243,source.get(part.id,"TELEMETRY"),24,QUIET)
 		label(219,313,"‹   BACK",25,GREEN)
 		return
 	for n in parts.size():
@@ -222,8 +222,10 @@ func draw_loan() -> void:
 			var y := 74+i*70
 			fill(14,y,5,52,HOT)
 			label(30,y+23,str(p.name).to_upper(),28)
-			label(30,y+50,part_value(p),24,QUIET)
-			label(436,y+32,p.state,30,HOT)
+			var explain: Array = deck.alert_details(p)
+			label(30,y+50,str(explain[1])+"  /  "+str(explain[2]),22,QUIET)
+			label(407,y+24,str(p.state)+"  "+part_value(p),24,HOT,183)
+			label(453,y+50,"ACK" if p.acknowledged else "B ACK",20,AMBER)
 	else:
 		label(20,95,"SPEED",26,QUIET)
 		label(270,106,"%.1f m/s" % float(deck.state.get("speed",0)),43)

@@ -15,6 +15,10 @@ var cabin: Node3D
 var sim
 var eye: Camera3D
 var outside: Camera3D
+var sensor_in_cabin := Basis.IDENTITY
+var alert_book := {}
+var alert_quiet_until := 0.0
+var alert_tones := 0
 var panels: Array = []
 var panel_keys: StaticBody3D
 var overlay: Control
@@ -88,9 +92,12 @@ func set_cockpit_visible(on: bool) -> void:
 		cancel_modes()
 
 func _process(delta: float) -> void:
-	if sim == null or not cockpit_visible:
+	if sim == null:
 		return
 	state = sim.telemetry()
+	update_alerts(state, cockpit_visible and get_window().has_focus())
+	if not cockpit_visible:
+		return
 	if not preview.is_empty():
 		preview_age += delta
 		if sight_id() != preview:
@@ -127,18 +134,33 @@ func sight_id() -> String:
 		return ""
 	var min_dot := cos(deg_to_rad(PREVIEW_DEGREES))
 	var result := ""
+	var sight_axis := outside.global_basis * sensor_in_cabin.inverse() * -eye.global_basis.z
 	for c in state.get("contacts",[]):
 		if c.state != "LIVE" or c.position == null:
 			continue
 		var dir := outside.global_position.direction_to(c.position)
-		var dot := (-outside.global_basis.z).dot(dir)
+		if not inside_optic(c.position):
+			continue
+		var dot := sight_axis.dot(dir)
 		if dot > min_dot:
 			min_dot = dot
 			result = c.id
 	return result
 
+func inside_optic(point: Vector3) -> bool:
+	if outside.is_position_behind(point):
+		return false
+	return outside.get_viewport().get_visible_rect().has_point(outside.unproject_position(point))
+
+func looking_at_signal() -> bool:
+	if not is_instance_valid(outside):
+		return false
+	var cabin_ray := -eye.global_basis.z
+	var world_ray := outside.global_basis * sensor_in_cabin.inverse() * cabin_ray
+	return inside_optic(outside.global_position + world_ray * 50.0)
+
 func sight_clear() -> bool:
-	return is_instance_valid(overlay) and overlay.size.y*.5 < overlay.windshield_limit()-12
+	return is_instance_valid(overlay) and looking_at_signal() and overlay.size.y*.5 < overlay.windshield_limit()-12
 
 func _end_preview(commit: bool) -> void:
 	var id := preview
@@ -184,11 +206,51 @@ func cancel_modes() -> void:
 	id_held = false
 
 func active_faults() -> Array:
-	var result: Array = []
-	for part in state.get("components",[]):
-		if part.state != "OK":
-			result.append(part)
+	var result: Array = alert_book.values()
+	result.sort_custom(func(a,b): return a.priority > b.priority if a.priority != b.priority else a.id < b.id)
 	return result
+
+func update_alerts(sample: Dictionary, audible: bool) -> void:
+	var now := float(sample.get("sim_time",0.0))
+	for part in sample.get("components",[]):
+		var id: String = part.id
+		var status: String = part.get("state","UNKNOWN")
+		if status == "OK":
+			if alert_book.erase(id):
+				notice(str(part.name).to_upper()+"   /   RESTORED")
+			continue
+		var rank := 3 if status == "OFFLINE" else (2 if status == "LIMIT" else 1)
+		var previous: Dictionary = alert_book.get(id,{})
+		var new_alert := previous.is_empty() or rank > int(previous.get("priority",0))
+		var entry: Dictionary = part.duplicate()
+		entry.state = status
+		entry.priority = rank
+		entry.acknowledged = false if new_alert else previous.acknowledged
+		entry.pending_tone = true if new_alert else previous.pending_tone
+		alert_book[id] = entry
+	if audible and now >= alert_quiet_until:
+		for entry in active_faults():
+			if entry.pending_tone and not entry.acknowledged:
+				entry.pending_tone = false
+				alert_quiet_until = now + 1.3
+				alert_tones += 1
+				device_event.emit("fault")
+				break
+
+func acknowledge_alert() -> void:
+	for entry in active_faults():
+		if not entry.acknowledged:
+			entry.acknowledged = true
+			entry.pending_tone = false
+			notice(str(entry.name).to_upper()+"   /   ACKNOWLEDGED")
+			return
+
+func alert_details(part: Dictionary) -> Array:
+	match [str(part.id),str(part.state)]:
+		["thruster","LIMIT"]: return ["TRAINING LIMIT / F5", "LESS FWD THRUST", "F7 RESTORE"]
+		["arm","LIMIT"]: return ["TRAINING LIMIT / F6", "AIM ARC REDUCED", "F7 RESTORE"]
+		["sensor","OFFLINE"]: return ["RANGE RELAY / F9", "KITE-7 DATA LOST", "F9 RECONNECT"]
+	return ["CAUSE UNKNOWN","EFFECT UNKNOWN","CHECK TELEMETRY"]
 
 func option_count(slot: int) -> int:
 	match pages[slot]:
@@ -231,6 +293,10 @@ func activate_row(slot: int, captured_id := "") -> void:
 func handle_key(keycode: int, pressed: bool) -> bool:
 	if not cockpit_visible or sim == null:
 		return false
+	if keycode == KEY_B:
+		if pressed:
+			acknowledge_alert()
+		return true
 	if keycode == KEY_F:
 		cancel_modes()
 		pointer_active = pressed
@@ -262,7 +328,10 @@ func handle_key(keycode: int, pressed: bool) -> bool:
 			preview = sight_id()
 			preview_age = 0.0
 			if preview.is_empty():
-				notice("NO LIVE ID ON SIGHT" if sight_clear() else "LOOK ABOVE CONSOLE   /   RETRY G","reject")
+				if not looking_at_signal():
+					notice("OUTSIDE HEAD OPTIC   /   LOOK FORWARD","reject")
+				else:
+					notice("NO LIVE ID ON SIGHT" if sight_clear() else "LOOK ABOVE CONSOLE   /   RETRY G","reject")
 		return true
 	var commands := [KEY_Z,KEY_X,KEY_C,KEY_1,KEY_2,KEY_3,KEY_4,KEY_UP,KEY_DOWN,KEY_ENTER,KEY_KP_ENTER,KEY_BACKSPACE,KEY_DELETE,KEY_R]
 	if not keycode in commands:
@@ -341,4 +410,4 @@ func _on_contact() -> void:
 	panels[slot].ink.queue_redraw()
 
 func diagnostics() -> Dictionary:
-	return {"focus":focus_slot,"pages":pages.duplicate(),"rows":rows.duplicate(true),"detail":detail.duplicate(),"borrowed":borrowed,"loan_type":loan_type,"preview":preview,"id_held":id_held,"sight_id":sight_id(),"preview_age":preview_age,"pointer_active":pointer_active,"pending_touch":not pending_touch.is_empty(),"contact_count":contact_count,"last_touch_slot":last_touch_slot,"last_touch_uv":last_touch_uv,"assists_enabled":assists_enabled,"message":message if message_age>0 else ""}
+	return {"alerts":active_faults(),"alert_tones":alert_tones,"focus":focus_slot,"pages":pages.duplicate(),"rows":rows.duplicate(true),"detail":detail.duplicate(),"borrowed":borrowed,"loan_type":loan_type,"preview":preview,"id_held":id_held,"sight_id":sight_id(),"preview_age":preview_age,"pointer_active":pointer_active,"pending_touch":not pending_touch.is_empty(),"contact_count":contact_count,"last_touch_slot":last_touch_slot,"last_touch_uv":last_touch_uv,"assists_enabled":assists_enabled,"message":message if message_age>0 else ""}

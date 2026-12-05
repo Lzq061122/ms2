@@ -14,6 +14,7 @@ var image_index := 0
 var pending_shot := false
 var done := false
 var host
+var views := {}
 
 func start(game) -> void:
 	host=game
@@ -22,6 +23,18 @@ func start(game) -> void:
 		if arg=="--film":film=true
 	if folder=="":return
 	DirAccess.make_dir_recursive_absolute(folder)
+	if "--multiview" in OS.get_cmdline_user_args():
+		for view_name in ["head","full","arm"]:
+			var viewport := SubViewport.new()
+			viewport.size=Vector2i(960,540)
+			viewport.world_3d=host.sim.get_world_3d()
+			viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+			add_child(viewport)
+			var camera := Camera3D.new()
+			viewport.add_child(camera)
+			camera.make_current()
+			views[view_name]=camera
+			DirAccess.make_dir_recursive_absolute(folder.path_join(view_name))
 	events=FileAccess.open(folder.path_join("events.jsonl"),FileAccess.WRITE)
 	states=FileAccess.open(folder.path_join("states.jsonl"),FileAccess.WRITE)
 	timing=FileAccess.open(folder.path_join("frames-us.csv"),FileAccess.WRITE)
@@ -33,7 +46,7 @@ func start(game) -> void:
 		mixer.set_recording_active(true)
 	begin_us=Time.get_ticks_usec()
 	last_us=begin_us
-	event("start",{"engine":Engine.get_version_info().string,"gpu":RenderingServer.get_video_adapter_name(),"viewport":get_viewport().get_visible_rect().size,"render":RenderingServer.get_current_rendering_method()})
+	event("start",{"engine":Engine.get_version_info().string,"gpu":RenderingServer.get_video_adapter_name(),"viewport":get_viewport().get_visible_rect().size,"window_pixels":get_window().size,"views":views.keys(),"render":RenderingServer.get_current_rendering_method()})
 	RenderingServer.frame_post_draw.connect(after_draw)
 
 func seconds()->float:
@@ -63,6 +76,10 @@ func serial(value):
 
 func _process(_delta:float)->void:
 	if not states or done:return
+	if not views.is_empty():
+		host.optics.place_monitor(views.head,host.sim)
+		host.optics.place_full_body(views.full,host.sim)
+		host.optics.place_weapon_arm(views.arm,host.sim)
 	var now:=Time.get_ticks_usec()
 	timing.store_line(str(now-last_us))
 	last_us=now
@@ -80,6 +97,11 @@ func after_draw()->void:
 	if grab:
 		last_frame=t
 		pixels.save_jpg(folder.path_join("frames/%09d.jpg"%roundi(t*1000)),.87)
+	for view_name in views:
+		var view_pixels:Image=views[view_name].get_viewport().get_texture().get_image()
+		var view_dir:=folder.path_join(str(view_name))
+		if grab:view_pixels.save_jpg(view_dir.path_join("%09d.jpg"%roundi(t*1000)),.90)
+		if pending_shot:view_pixels.save_png(view_dir.path_join("mark-%03d.png"%(image_index+1)))
 	if pending_shot:
 		pending_shot=false
 		image_index+=1

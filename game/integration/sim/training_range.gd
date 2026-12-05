@@ -8,7 +8,8 @@ var beacons := {}
 func _ready() -> void:
 	super()
 	target.name = "SILT-2"
-	target.position = Vector3(0,2,-118)
+	# Keep the training disk within the initial aim cone and clear of the straight launch lane.
+	target.position = Vector3(9,2,-118)
 	target.set_meta("track_id", "SILT-2")
 	moving.name = "KITE-7"
 	moving.sync_to_physics = false

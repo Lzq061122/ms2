@@ -29,6 +29,9 @@ var next_servo := 0.0
 var flight_move := Vector3.ZERO
 var flight_turn := Vector3.ZERO
 var intent_brake := false
+var view_index := 0
+var last_mouse_delta := Vector2.ZERO
+const DIAGNOSTIC_VIEWS := ["","head","arm"]
 const INSPECTIONS := ["","side","hands","pedals","front","top"]
 const AIM_SCALE := 0.0017
 
@@ -85,10 +88,7 @@ func sim_event(kind:String,data:Dictionary) -> void:
 		"hit":
 			sound.event("impact")
 			hit_ids[data.id]=true
-		"lock","recovery":sound.event("confirm")
 		"mode":sound.event("mode")
-		"cancel":sound.event("tap")
-		"fault":sound.event("fault")
 	proof.event(kind,data)
 
 func device_event(kind:String) -> void:
@@ -96,20 +96,21 @@ func device_event(kind:String) -> void:
 		"touch","return","cancel":sound.event("tap")
 		"accept","borrow":sound.event("confirm")
 		"reject":sound.event("reject")
+		"fault":sound.event("fault")
 	proof.event("av_"+kind)
 
-func switch_view(external:bool,inspection:String="") -> void:
-	sim.cancel_trigger()
+func switch_view(external:bool,inspection:String="",diagnostic:String="") -> void:
 	av.cancel_modes()
 	look=false
 	wrist=Vector2.ZERO
-	optics.looking=Vector2.ZERO
 	optics.chasing=external
 	optics.inspection=inspection
-	av.set_cockpit_visible(not external and inspection=="")
+	optics.diagnostic=diagnostic
+	if diagnostic=="":view_index=0
+	av.set_cockpit_visible(not external and inspection=="" and diagnostic=="")
 	reset_pointer()
 	optics.step(sim,cabin,0.0)
-	proof.event("view",{"external":external,"inspection":inspection})
+	proof.event("view",{"external":external,"inspection":inspection,"diagnostic":diagnostic})
 
 func _input(event:InputEvent) -> void:
 	if not ready_for_input or exited:return
@@ -138,7 +139,7 @@ func _input(event:InputEvent) -> void:
 		if k==KEY_ESCAPE and event.pressed:
 			if not device_keys.is_empty() or av.pointer_active or av.borrowed or av.id_held or look:
 				clear_inputs()
-			elif optics.inspection!="":
+			elif optics.inspection!="" or optics.diagnostic!="":
 				inspection_index=0
 				switch_view(false)
 			else:
@@ -150,11 +151,16 @@ func _input(event:InputEvent) -> void:
 			inspection_index=0
 			switch_view(not optics.chasing)
 			return
+		if k==KEY_F2 and event.pressed:
+			inspection_index=0
+			view_index=(view_index+1)%DIAGNOSTIC_VIEWS.size()
+			switch_view(false,"",DIAGNOSTIC_VIEWS[view_index])
+			return
 		if k==KEY_F4 and event.pressed:
 			inspection_index=(inspection_index+1)%INSPECTIONS.size()
 			switch_view(false,INSPECTIONS[inspection_index])
 			return
-		var inside:bool=not optics.chasing and optics.inspection==""
+		var inside:bool=not optics.chasing and optics.inspection=="" and optics.diagnostic==""
 		if inside and event.pressed and (k==KEY_F or (av.assists_enabled and k in [KEY_G,KEY_V])):
 			device_keys[k]=true
 			sim.cancel_trigger()
@@ -165,6 +171,9 @@ func _input(event:InputEvent) -> void:
 			match k:
 				KEY_TAB:sim.toggle_coupled()
 				KEY_M:sim.cycle_weapon()
+				KEY_T:sim.weapon_raised=not sim.weapon_raised
+				KEY_P:sim.frame.mixed_pose=not sim.frame.mixed_pose
+				KEY_F10:sim.toggle_debug()
 				KEY_F5:sim.set_faults(not sim.thruster_fault,sim.arm_fault)
 				KEY_F6:sim.set_faults(sim.thruster_fault,not sim.arm_fault)
 				KEY_F7:sim.set_faults(false,false)
@@ -193,6 +202,8 @@ func _input(event:InputEvent) -> void:
 			discard_motion=false
 			return
 		var movement:Vector2=event.screen_relative
+		last_mouse_delta=movement
+		if proof.folder!="":proof.event("motion",{"relative":movement,"look":look,"captured":Input.mouse_mode==Input.MOUSE_MODE_CAPTURED})
 		if movement.length()>350 or optics.inspection!="":return
 		if look:
 			var change := -movement*0.003
@@ -230,10 +241,6 @@ func _physics_process(delta:float)->void:
 	if device_keys.is_empty() and not av.pointer_active and not look and not av.id_held and not guide.paused_card and not av.borrowed:
 		adjust_aim(Vector2(axis(KEY_J,KEY_L),axis(KEY_I,KEY_K))*delta*.46)
 	sim.set_controls(flight_move,flight_turn,intent_brake)
-	# When the hull catches up with an out-of-reach wrist demand the excess command unwinds.
-	var local_spin:Vector3=sim.body.global_basis.inverse()*sim.body.angular_velocity
-	if aim.length()>sim.aim_limit():
-		aim-=Vector2(local_spin.y,local_spin.x)*delta
 	sim.set_aim(aim.x,aim.y)
 	var state:Dictionary=sim.telemetry()
 	var stick_turn:=flight_turn+Vector3(wrist.y,wrist.x,0.)
@@ -249,11 +256,17 @@ func _process(delta:float)->void:
 	if not look:
 		optics.looking=optics.looking.lerp(Vector2.ZERO,1.-exp(-delta*9.))
 	optics.step(sim,cabin,delta)
+	av.sensor_in_cabin=optics.sensor_in_cabin
 	var task: String
 	if not hit_ids.has("SILT-2"):task="训练 1 / 2   命中固定靶 SILT-2"
 	elif not hit_ids.has("KITE-7"):task="训练 2 / 2   命中移动靶 KITE-7"
 	else:task="两靶已命中   /   自由机动"
 	guide.tag.text="H 操作卡   ·   F3 视角      "+task
+	if sim.vectors.visible:
+		var reading:Dictionary=sim.telemetry()
+		guide.tag.text+="\n青 航向　黄 期望速度　绿 实际速度　橙 加速度　紫 转速\n%.1f m/s　%.0f kN　%.1f°/s　平移/转动 %.0f%% / %.0f%%" % [
+			reading.speed,Vector3(reading.actual_force_world).length()*.001,
+			rad_to_deg(Vector3(reading.angular_velocity).length()),reading.translation_authority*100.,reading.rotation_authority*100.]
 
 func snapshot()->Dictionary:
 	var data:Dictionary=sim.telemetry().duplicate()
@@ -264,17 +277,25 @@ func snapshot()->Dictionary:
 	data.turn_input=flight_turn
 	data.brake_input=intent_brake
 	data.look=look
+	data.keys=held.keys()
+	data.focused=get_window().has_focus()
+	data.pointer_mode=Input.mouse_mode
+	data.last_pointer_delta=last_mouse_delta
+	data.diagnostic_view=optics.diagnostic
+	data.pose_strategy="mixed" if sim.frame.mixed_pose else "stable"
 	data.aim_input=aim
 	data.exterior=optics.chasing
 	data.inspection=optics.inspection
 	data.sensor=sim.get_sensor_pose()
 	data.world_camera=optics.sensor.global_transform
 	data.seat_camera=optics.eye.global_transform
+	data.sight_basis=Transform3D(optics.sensor.global_basis*optics.sensor_in_cabin.inverse()*optics.eye.global_basis,optics.sensor.global_position)
 	data.fov=optics.eye.fov
 	data.sound=sound.diagnostics()
 	data.task_hits=hit_ids.keys()
 	data.canvas_size=get_viewport().get_visible_rect().size
 	data.projection_size=optics.feed.size
+	data.window_pixels=get_window().size
 	data.panel_pixels=[]
 	for i in 3:
 		var plane:Transform3D=cabin.global_transform*cabin.get_screen_pose(i)

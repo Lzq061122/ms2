@@ -24,8 +24,9 @@ class Client:
         self.width=a.width
         self.marks=[]
         launch=[str(a.exe.resolve())] if a.exe else [ENGINE,"--path",str(ROOT/"game")]
-        launch+=["--resolution",f"{a.width}x{a.width*9//16}","--position","60,90","--max-fps","90","--log-file",str(self.out/"game.log"),"--","--proof="+str(self.out)]
+        launch+=["--resolution",f"{a.width}x{a.width*9//16}","--position","60,90","--max-fps",str(getattr(a,"fps",90)),"--log-file",str(self.out/"game.log"),"--","--proof="+str(self.out)]
         if a.tour:launch.append("--film")
+        launch.extend(getattr(a,"game_args",[]))
         self.proc=subprocess.Popen(launch,creationflags=subprocess.CREATE_NO_WINDOW)
         self.hwnd=None
         @ENUM
@@ -48,22 +49,24 @@ class Client:
             raise RuntimeError("Normal game did not start. Inspect "+str(self.out/"game.log"))
         assert self.hwnd and path.exists(),self.out
         time.sleep(.4)
+    def foreground(self):
+        caller=ctypes.windll.kernel32.GetCurrentThreadId()
+        for _ in range(6):
+            if USER.GetForegroundWindow()==self.hwnd:break
+            foreground=USER.GetWindowThreadProcessId(USER.GetForegroundWindow(),None)
+            joined=bool(foreground and foreground!=caller and USER.AttachThreadInput(caller,foreground,True))
+            try:
+                USER.BringWindowToTop(self.hwnd)
+                USER.SetForegroundWindow(self.hwnd)
+            finally:
+                if joined:USER.AttachThreadInput(caller,foreground,False)
+            time.sleep(.08)
+        if USER.GetForegroundWindow()!=self.hwnd:
+            raise RuntimeError("Windows did not grant foreground focus to the training window")
     def edge(self,key,pressed):
         if key=="Shift":
             if pressed:
-                caller=ctypes.windll.kernel32.GetCurrentThreadId()
-                for _ in range(6):
-                    if USER.GetForegroundWindow()==self.hwnd:break
-                    foreground=USER.GetWindowThreadProcessId(USER.GetForegroundWindow(),None)
-                    joined=bool(foreground and foreground!=caller and USER.AttachThreadInput(caller,foreground,True))
-                    try:
-                        USER.BringWindowToTop(self.hwnd)
-                        USER.SetForegroundWindow(self.hwnd)
-                    finally:
-                        if joined:USER.AttachThreadInput(caller,foreground,False)
-                    time.sleep(.08)
-                if USER.GetForegroundWindow()!=self.hwnd:
-                    raise RuntimeError("Flight client must have focus for the physical Shift key")
+                self.foreground()
             # Windows tracks the two Shift keys outside the window message queue.
             USER.keybd_event(0xA0,0x2A,0 if pressed else 2,0)
             time.sleep(.07)

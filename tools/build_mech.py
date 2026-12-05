@@ -319,18 +319,35 @@ def limbs():
 
 
 def build_hand(bone_name, wrist, side):
-    x, y, z = wrist
+    wx, wy, wz = wrist
+    x, y, z = wx - side*.39, wy + .60, wz - .56
+    cylinder(bone_name, "Offset wrist coupling", wrist, (x+side*.25,y-.15,z+.08),
+             .23, "frame", 10)
+    armor(bone_name, "Dorsal slide", (x+side*.34,y-.33,z+.20),
+          (.24,.47,.48), "slate", 1.0,.75, bevel=.025)
     armor(bone_name, "Armored metacarpals", (x + side * .24, y, z + .04), (.50, .54, .54),
           "graphite", .90, 1)
     armor(bone_name, "Palm impact cap", (x + side * .40, y, z + .04), (.18, .52, .50), "slate")
+    near = 1 if side > 0 else -1
     for row in range(4):
-        fy = y - .19 + row * .124
-        cylinder(bone_name, "Finger proximal", (x + side * .28, fy, z - .16),
-                 (x - side * .065, fy, z - .29), .088, "steel", 8)
-        cylinder(bone_name, "Finger distal", (x - side * .065, fy, z - .29),
-                 (x - side * .18, fy, z - .03), .082, "graphite", 8)
-    cylinder(bone_name, "Opposed thumb link", (x + side * .23, y + .18, z + .16),
-             (x - side * .16, y + .09, z + .19), .107, "steel", 8)
+        fy = y - .23 + row * .153
+        joint = (x + side * .28, fy, z + near*.16)
+        knuckle = (x - side * .06, fy, z + near*.29)
+        tip = (x - side * .205, fy, z + near*.035)
+        digit = bone_name
+        if side > 0 and row == 3:
+            digit = "TriggerFinger"
+            bone(digit, bone_name, joint)
+            tip = (x - .16, fy, z + .40)
+        cylinder(digit, "Finger proximal", joint, knuckle, .076, "steel", 8)
+        cylinder(digit, "Finger distal", knuckle, tip, .067, "graphite", 8)
+        cylinder(digit, "Knuckle bearing", (knuckle[0],fy-.048,knuckle[2]),
+                 (knuckle[0],fy+.048,knuckle[2]), .089, "steel", 10)
+        armor(digit, "Phalanx face", (x + side * .10, fy, z + near*.255),
+              (.24,.094,.105), "shell", bevel=.014)
+    cylinder(bone_name, "Opposed thumb link", (x + side * .23, y + .18, z - near*.16),
+             (x - side * .16, y + .09, z - near*.19), .107, "steel", 8)
+
 
 
 GUN_ORIGIN = (3.0, -1.0, -1.0)
@@ -354,14 +371,31 @@ def rifle():
     part("Isolated heat sink", (0, .21, -1.83), (.81, .58, 1.01), "shell")
     part("Emitter jacket", (0, .10, -2.39), (.69, .62, .97), "slate")
     part("Open support guard", (-.45, -.11, -.93), (.31, .66, .59), "frame")
+    # The raised split cooling rail exposes the long axis from above and behind the receiver.
+    for side in (-1,1):
+        part("Dorsal conduit rail", (side*.24,.58,-1.8), (.11,.21,2.60), "steel", .025)
+        for j in range(5):
+            part("Insulated conduit segment", (side*.24,.694,-.81-j*.43), (.085,.035,.28), "signal", .008)
+        part("Emitter sight ear", (side*.27,.62,-3.41), (.10,.33,.23), "slate", .015)
+    part("Front alignment bridge", (0,.45,-3.41), (.62,.08,.24), "steel")
+    part("Front alignment bead", (0,.56,-3.41), (.075,.17,.09), "brass", .01)
+    part("Crown witness stripe", (-.23,.55,-1.78), (.18,.04,.85), "brass", .01)
+    for index in range(4):
+        part("Dorsal emitter rib", (0,.45,-2.15-index*.17), (.56,.07,.07), "graphite", .01)
     part("Gun heat indicator", (.47, .22, -1.36), (.054, .15, .63), "signal", .012)
     part("Service stencil panel", (.54, .22, -.43), (.063, .29, .88), "frame")
     part("Rifle paint stripe", (.55, .20, -.81), (.064, .23, .12), "brass")
     part("Rifle paint stripe", (.55, .20, -.59), (.064, .23, .12), "brass")
     for index in range(6):
         part("Recessed emitter channel", (.411, .16, -1.55 - index * .131), (.079, .18, .056), "frame", .012)
-    cylinder("Emitter", "Rear grip", at((0, -.72, .49)), at((0, -.20, .35)), .16, "frame")
-    cylinder("Emitter", "Support grip", at((-.64, -.59, -.82)), at((-.64, -.10, -.82)), .16, "graphite")
+    # This machine grip stands above the carrier. Its thumb and four digits enclose a clear hand space.
+    part("Aft control socket", (.27,.53,.06), (.91,.25,.44), "slate")
+    cylinder("Emitter", "Rear grip", at((.60,.56,.09)), at((.60,1.28,-.02)), .151, "frame")
+    part("Grip upper stop", (.60,1.30,-.02), (.36,.075,.34), "graphite")
+    part("Pulse switch", (.44,1.13,.40), (.14,.12,.10), "brass", .013)
+    part("Switch boss", (.44,1.12,.29), (.14,.14,.19), "frame", .02)
+    part("Support yoke", (-.50,-.27,-.24), (.81,.17,.52), "slate")
+    cylinder("Emitter", "Support grip", at((-.84,-1.08,-.24)), at((-.84,-.29,-.24)), .15, "graphite")
     cylinder("Emitter", "Coil heat shield", at((0, .07, -2.77)), at((0, .07, -3.46)), .27, "steel", 12)
     cylinder("Emitter", "Emitter ring housing", at((0, .07, -3.44)), at((0, .07, -3.79)), .43, "frame", 12)
     cylinder("Emitter", "Focusing throat", at((0, .07, -3.73)), at((0, .07, -3.81)), .25, "graphite", 12)

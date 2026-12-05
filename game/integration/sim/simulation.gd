@@ -48,6 +48,23 @@ var last_hit_id := ""
 var last_shot_id := ""
 var recoil_pulse := 0.0
 var raise_weight := 0.0
+var weapon_raised := true
+var flight_reference := Basis.IDENTITY
+var attitude_goal := Basis.IDENTITY
+var speed_target_active := true
+var requested_velocity_world := Vector3.ZERO
+var requested_acceleration_world := Vector3.ZERO
+var requested_force_world := Vector3.ZERO
+var actual_force_world := Vector3.ZERO
+var requested_moment_local := Vector3.ZERO
+var actual_moment_local := Vector3.ZERO
+var desired_spin_local := Vector3.ZERO
+var authority := Vector2.ONE
+var allocation := preload("res://integration/sim/thruster_allocation.gd").new()
+var vectors := preload("res://integration/sim/flight_vectors.gd").new()
+
+func toggle_debug() -> void:
+	vectors.visible = not vectors.visible
 
 func _ready() -> void:
 	add_child(arena)
@@ -72,6 +89,9 @@ func _ready() -> void:
 	hull.shape = capsule
 	body.add_child(hull)
 	body.add_child(frame)
+	flight_reference = body.global_basis.orthonormalized()
+	allocation.configure(frame.engines, body.center_of_mass)
+	add_child(vectors)
 	add_child(pulse)
 	for ray in pulse.rays:
 		ray.visible = false
@@ -148,13 +168,28 @@ func _physics_process(delta: float) -> void:
 		next_scan = sim_time + SCAN_INTERVAL
 	refresh_contacts()
 	var axes := body.global_basis.orthonormalized()
-	var relative_aim := Vector3(-sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch))
-	desired_world = axes * relative_aim
+	var pilot_spin := turn * TURN_RATE
+	if not pilot_spin.is_zero_approx():
+		flight_reference = (flight_reference * Basis(pilot_spin.normalized(), pilot_spin.length() * delta)).orthonormalized()
+	var aim_in_reference := Vector3(-sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch))
+	desired_world = flight_reference * aim_in_reference
+	var relative_aim := axes.transposed() * desired_world
 	var limit := aim_limit()
-	var radial := Vector2(yaw,pitch)
-	var overflow := radial - radial.limit_length(limit)
-	follow_command = Vector3(overflow.y,overflow.x,0) * 3.4
-	follow_command = follow_command.limit_length(1)
+	var span := Vector3.FORWARD.angle_to(aim_in_reference)
+	var follow_angle := maxf(0.0, span - limit) if weapon_raised else 0.0
+	var follow := Quaternion.IDENTITY
+	if follow_angle > 0.0001:
+		follow = Quaternion(Vector3.FORWARD.cross(aim_in_reference).normalized(), follow_angle)
+	attitude_goal = flight_reference * Basis(follow)
+	# Absolute orientation error in hull coordinates. A stationary wrist demand has a finite end pose.
+	var error := (axes.transposed() * attitude_goal).get_rotation_quaternion().normalized()
+	if error.w < 0.0:
+		error = -error
+	var correction := Vector3.ZERO
+	if error.get_angle() > 0.0001:
+		correction = error.get_axis() * error.get_angle() * 2.6
+	follow_command = correction if follow_angle > 0.0 else Vector3.ZERO
+	desired_spin_local = (axes.transposed() * (flight_reference * pilot_spin) + correction).limit_length(1.45)
 	update_flight(axes,delta)
 	update_guidance(axes, relative_aim)
 	var live_aim := relative_aim
@@ -162,14 +197,15 @@ func _physics_process(delta: float) -> void:
 		live_aim = axes.inverse() * frame.muzzle.global_position.direction_to(assist_point)
 	if live_aim.angle_to(Vector3.FORWARD) > limit:
 		live_aim = Vector3.FORWARD.slerp(live_aim, limit/Vector3.FORWARD.angle_to(live_aim))
-	raise_weight = move_toward(raise_weight, 1, delta * 3.6)
+	raise_weight = move_toward(raise_weight, 1.0 if weapon_raised else 0.0, delta * (2.8 if weapon_raised else 2.0))
 	frame.rotation_load = (axes.inverse() * body.angular_velocity / TURN_RATE).limit_length()
 	frame.step(delta, axes.inverse()*acceleration, frame.rotation_load.y, live_aim, raise_weight, thrust, recoil_pulse)
 	frame.update_mounts()
+	vectors.update_vectors(self)
 	recoil_pulse = 0
 	if held_trigger:
 		held_trigger = false
-		if raise_weight >= 0.88:
+		if weapon_raised and raise_weight >= 0.88:
 			fire()
 
 func aim_limit() -> float:
@@ -178,46 +214,33 @@ func aim_limit() -> float:
 func update_flight(axes: Basis, delta: float) -> void:
 	acceleration = (body.linear_velocity - last_velocity) / delta
 	last_velocity = body.linear_velocity
-	var local_v := axes.inverse() * body.linear_velocity
-	auto_braking = coupled and command.is_zero_approx() and not brake_button and local_v.length() > 0.18
+	var velocity_in_reference := flight_reference.transposed() * body.linear_velocity
+	auto_braking = coupled and command.is_zero_approx() and not brake_button and body.linear_velocity.length() > 0.18
 	braking = brake_button or auto_braking
+	speed_target_active = coupled or brake_button
+	requested_velocity_world = flight_reference * (command * CRUISE) if coupled and not brake_button else Vector3.ZERO
 	var wanted := command * DRIVE_ACCEL
 	if coupled or brake_button:
-		var demand := Vector3.ZERO if brake_button else command * CRUISE
-		wanted = (demand - local_v) * 1.9
-	elif local_v.length() > 120 and wanted.dot(local_v) > 0:
-		wanted -= wanted.project(local_v)
-	var desired_force := wanted.clamp(-DRIVE_ACCEL, DRIVE_ACCEL) * body.mass
-	var target_spin := (turn + follow_command).limit_length() * TURN_RATE
-	var torque := (target_spin - axes.inverse() * body.angular_velocity) * body.inertia * 3.2
-	# Track the force and turning moment together as the backpack shifts with its skeleton.
-	# Dividing moments by a typical lever length gives both residuals comparable units.
-	var force_error := desired_force
-	var moment_error := torque / 2.0
-	for jet in frame.engines:
-		jet.power = 0.0
-		jet.lever = (Vector3(jet.mount) - body.center_of_mass).cross(Vector3(jet.force)) / 2.0
-	for pass_index in 9:
-		for i in frame.engines.size():
-			var index := i if pass_index % 2 == 0 else frame.engines.size() - 1 - i
-			var jet: Dictionary = frame.engines[index]
-			var direction: Vector3 = jet.force
-			var lever: Vector3 = jet.lever
-			var rating: float = jet.rated
-			var previous: float = jet.power * rating
-			var request := (force_error.dot(direction) + moment_error.dot(lever)) / (1.0 + lever.length_squared())
-			var amount := clampf(previous + request, 0, rating * float(jet.health))
-			force_error -= direction * (amount - previous)
-			moment_error -= lever * (amount - previous)
-			jet.power = amount / rating
+		wanted = flight_reference.transposed() * (requested_velocity_world - body.linear_velocity) * 1.9
+	elif velocity_in_reference.length() >= 120.0 and wanted.dot(velocity_in_reference) > 0.0:
+		wanted -= wanted.project(velocity_in_reference)
+	requested_acceleration_world = flight_reference * wanted.clamp(-DRIVE_ACCEL, DRIVE_ACCEL)
+	requested_force_world = requested_acceleration_world * body.mass
+	var local_spin := axes.transposed() * body.angular_velocity
+	requested_moment_local = (desired_spin_local - local_spin) * body.inertia * 6.0
+	authority = allocation.allocate(frame.engines, axes.transposed() * requested_force_world, requested_moment_local)
 	var net := Vector3.ZERO
+	actual_moment_local = Vector3.ZERO
 	for jet in frame.engines:
-		var direction: Vector3 = jet.force
-		var max_force := float(jet.rated)
-		var local_force: Vector3 = direction * max_force * float(jet.power)
+		var amount := float(jet.rated) * float(jet.power)
+		var local_force := Vector3(jet.force) * amount
+		jet.applied_mount = jet.mount
+		jet.applied_moment = Vector3(jet.unit_moment) * amount
+		actual_moment_local += Vector3(jet.applied_moment)
 		net += local_force
 		body.apply_force(axes * local_force, axes * Vector3(jet.mount))
-	thrust = ((net / body.mass) / DRIVE_ACCEL).clamp(Vector3.ONE*-1.0,Vector3.ONE)
+	actual_force_world = axes * net
+	thrust = ((net / body.mass) / DRIVE_ACCEL).clamp(-Vector3.ONE,Vector3.ONE)
 
 func cast_line(from: Vector3, to: Vector3) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(from,to,3)
@@ -294,6 +317,8 @@ func change_lock(id: String) -> void:
 		sim_event.emit("lock", {"id":id})
 
 func fire() -> void:
+	if not weapon_raised or raise_weight < 0.88:
+		return
 	next_shot = sim_time + 0.32
 	shots += 1
 	recoil_pulse = 1
@@ -319,7 +344,7 @@ func telemetry() -> Dictionary:
 	var axes := body.global_basis.orthonormalized()
 	var jets: Array[Dictionary] = []
 	for j in frame.engines:
-		jets.append({"id":j.id,"position":j.mount,"direction":j.force,"rated_force":j.rated,"actual_force":float(j.rated)*float(j.power),"health":j.health})
+		jets.append({"id":j.id,"position":j.mount,"applied_mount":j.get("applied_mount",j.mount),"moment_local":j.get("applied_moment",Vector3.ZERO),"direction":j.force,"rated_force":j.rated,"actual_force":float(j.rated)*float(j.power),"health":j.health})
 	var parts := [
 		{"id":"hull","name":"FT-01 hull","state":"OK","value":body.linear_velocity.length(),"unit":"m/s"},
 		{"id":"thruster","name":"Port main jet","state":"LIMIT" if thruster_fault else "OK","value":18 if thruster_fault else 100,"unit":"%"},
@@ -327,6 +352,12 @@ func telemetry() -> Dictionary:
 		{"id":"weapon","name":"Hand beam","state":"OK","value":shots,"unit":"shots"},
 		{"id":"sensor","name":"Range receiver","state":"OK" if feed_enabled else "OFFLINE","value":1 if feed_enabled else 0,"unit":"link"}]
 	return {"sim_time":sim_time,"position":body.global_position,"velocity":body.linear_velocity,"acceleration":acceleration,
+		"flight_debug":vectors.visible,"reference_forward":-flight_reference.z,"reference_up":flight_reference.y,"reference_right":flight_reference.x,
+		"attitude_goal_forward":-attitude_goal.z,"attitude_goal_up":attitude_goal.y,"hull_forward":-axes.z,"hull_up":axes.y,
+		"speed_target_active":speed_target_active,"requested_velocity_world":requested_velocity_world,"requested_acceleration_world":requested_acceleration_world,
+		"requested_force_world":requested_force_world,"actual_force_world":actual_force_world,
+		"requested_moment_local":requested_moment_local,"actual_moment_local":actual_moment_local,"desired_spin_local":desired_spin_local,
+		"rotation_authority":authority.y,"translation_authority":authority.x,"weapon_raised":weapon_raised,"raise_weight":raise_weight,
 		"speed":body.linear_velocity.length(),"attitude":axes.get_euler(),"angular_velocity":axes.inverse()*body.angular_velocity,
 		"local_velocity":axes.inverse()*body.linear_velocity,"local_acceleration":axes.inverse()*acceleration,
 		"thrust":thrust,"coupled":coupled,"braking":braking,"auto_braking":auto_braking,"thruster_fault":thruster_fault,"arm_fault":arm_fault,

@@ -6,8 +6,10 @@ extends Node3D
 const MODEL = preload("res://content/mech.glb")
 const POSE_NAMES = ["Idle", "Boost", "Brake", "StrafeLeft", "StrafeRight", "TurnLeft", "TurnRight", "Aim"]
 const MUZZLE = Vector3(0, 0.07, -3.835)
-const PRIMARY_GRIP = Vector3(0, -0.49, 0.43)
-const SUPPORT_GRIP = Vector3(-0.64, -0.34, -0.82)
+const PRIMARY_GRIP = Vector3(0.60, 0.93, 0.035)
+const SUPPORT_GRIP = Vector3(-0.84, -0.68, -0.24)
+const PRIMARY_PALM = Vector3(-0.39,0.60,-0.56)
+const SUPPORT_PALM = Vector3(0.39,0.60,-0.56)
 const AIM_LIMIT := 0.46
 
 var muzzle: Marker3D
@@ -97,6 +99,25 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 	# The caller already times the raise. Use that same progress for the grip
 	# and barrel so fire readiness and the visible pose agree on the first shot.
 	var lift := smoothstep(0.02, 0.94, aim_weight)
+	recoil = maxf(clampf(shot_pulse, 0.0, 1.0), recoil * exp(-10.0 * delta))
+	var gun := weapon_pose(lift)
+	var gun_basis := gun.basis
+	gun = limit_grip_reach(arms[1], gun, PRIMARY_GRIP - PRIMARY_PALM)
+	# The hand arrives before the end of the raise so it can brace the barrel
+	# through the last part of the motion and through recoil.
+	var support_reach := smoothstep(0.19, 0.74, lift)
+	support_weight = smoothstep(0.70, 0.94, lift)
+	if support_reach > 0.05:
+		gun = limit_grip_reach(arms[0], gun, SUPPORT_GRIP - SUPPORT_PALM, support_reach)
+	write_global_pose(emitter_id, gun)
+	primary_error = solve_arm(arms[1], gun * (PRIMARY_GRIP - PRIMARY_PALM), gun_basis, 1.0, 1.0)
+	support_error = solve_arm(arms[0], gun * (SUPPORT_GRIP - SUPPORT_PALM), gun_basis, support_reach, -1.0)
+
+	muzzle.global_transform = skeleton.global_transform * gun * Transform3D(Basis.IDENTITY, MUZZLE)
+	update_nozzles(active_thrust, clampf(turn, -1.0, 1.0))
+
+
+func weapon_pose(lift: float) -> Transform3D:
 	var carry_direction := Vector3(0.16 - blend[3] * 0.18, -0.74 + blend[2] * 0.32, -1.0).normalized()
 	var barrel_direction := carry_direction.lerp(aim_direction, lift).normalized()
 	var gun_basis := Basis.looking_at(barrel_direction, Vector3.UP)
@@ -105,23 +126,9 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 	carrier.y += (blend[2] * 0.76 - blend[1] * 0.10) * (1.0 - lift)
 	carrier.z += blend[1] * (1.0 - lift) * 0.43
 	carrier.y += sin(clock * 2.9) * 0.036
-	recoil = maxf(clampf(shot_pulse, 0.0, 1.0), recoil * exp(-10.0 * delta))
 	carrier += gun_basis.z * recoil * 0.43
 	gun_basis = gun_basis.rotated(gun_basis.x, recoil * 0.069)
-	var gun := Transform3D(gun_basis, carrier)
-	gun = limit_grip_reach(arms[1], gun, PRIMARY_GRIP)
-	# The hand arrives before the end of the raise so it can brace the barrel
-	# through the last part of the motion and through recoil.
-	var support_reach := smoothstep(0.19, 0.74, lift)
-	support_weight = smoothstep(0.70, 0.94, lift)
-	if support_reach > 0.05:
-		gun = limit_grip_reach(arms[0], gun, SUPPORT_GRIP, support_reach)
-	write_global_pose(emitter_id, gun)
-	primary_error = solve_arm(arms[1], gun * PRIMARY_GRIP, gun_basis, 1.0, 1.0)
-	support_error = solve_arm(arms[0], gun * SUPPORT_GRIP, gun_basis, support_reach, -1.0)
-
-	muzzle.global_transform = skeleton.global_transform * gun * Transform3D(Basis.IDENTITY, MUZZLE)
-	update_nozzles(active_thrust, clampf(turn, -1.0, 1.0))
+	return Transform3D(gun_basis, carrier)
 
 
 func blend_poses() -> void:
@@ -168,7 +175,7 @@ func solve_arm(arm: Dictionary, goal: Vector3, grip_basis: Basis, weight: float,
 	var upper_length := upper_axis.length()
 	var lower_length := lower_axis.length()
 	var distance := clampf(reach.length(), 0.25, upper_length + lower_length - 0.035)
-	var bend_hint := Vector3(side, -0.40, 0.22)
+	var bend_hint := Vector3(side * 0.52, -1.05, 0.27)
 	var perpendicular := (bend_hint - direction * bend_hint.dot(direction)).normalized()
 	var along := (upper_length * upper_length - lower_length * lower_length + distance * distance) / (2.0 * distance)
 	var height := sqrt(maxf(0.0, upper_length * upper_length - along * along))

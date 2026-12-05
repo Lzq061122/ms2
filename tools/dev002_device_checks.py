@@ -40,7 +40,7 @@ def align_view(game, target_id):
         s = game.state()
         track = next(t for t in s["contacts"] if t["id"] == target_id)
         assert track["state"] == "LIVE"
-        cam = s["world_camera"]
+        cam = s.get("sight_basis",s["world_camera"])
         diff = [a-b for a, b in zip(track["position"], cam["origin"])]
         x, y, back = [sum(a*b for a, b in zip(axis, diff)) for axis in cam["basis"]]
         yaw, pitch = math.atan2(x, -back), math.atan2(y, math.hypot(x, back))
@@ -59,7 +59,7 @@ def lose_focus(game):
     other.title("Regz input focus check")
     other.geometry("140x38+45+45")
     other.update()
-    USER.SetForegroundWindow(game.hwnd)
+    game.foreground()
     time.sleep(.14)
     before = USER.GetForegroundWindow()
     if before != game.hwnd:

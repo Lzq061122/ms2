@@ -3,11 +3,18 @@ extends "res://mech.gd"
 var lens := Marker3D.new()
 var wrist_alarm := MeshInstance3D.new()
 var port_alarm := MeshInstance3D.new()
-var lens_rest := Transform3D(Basis.IDENTITY, Vector3(0, 6.55, -0.80))
+# The crown bearing points the actual optical glass twelve degrees below the skull reference.
+var lens_rest := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-12.0)), Vector3(0, 6.65, -1.08))
+var view_request := Vector2.ZERO
+var head_angles := Vector2.ZERO
+var mixed_pose := true
+var vertical_load := 0.0
+var finger_id := -1
 var rotation_load := Vector3.ZERO
 
 func _ready() -> void:
 	super()
+	finger_id = skeleton.find_bone("TriggerFinger")
 	for engine in engines:
 		engine.assembly.queue_free()
 	engines.clear()
@@ -69,6 +76,11 @@ func make_crown() -> void:
 	housing.reparent(lens, false)
 	housing.visible = true
 	housing.position.z = 0.49
+	var foot := MeshInstance3D.new()
+	make_marker(foot,Vector3(.58,.43,1.14),solid(Color("#48505a")))
+	foot.reparent(lens,false)
+	foot.position = Vector3(0,-.30,.82)
+	foot.visible = true
 	lens_disk(lens, 0.12, 0.27, 0.24, solid(Color("#263538")))
 	lens_disk(lens, 0.025, 0.185, 0.08, solid(Color("#8af1e5"),1.25))
 
@@ -95,17 +107,57 @@ func add_jet(id: String, point: Vector3, axis: Vector3, rated: float, opening: f
 	jet.assembly.position = point
 	jet.assembly.basis = collar.basis
 
+func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_weight: float, thrust: Vector3, shot_pulse: float) -> void:
+	var amount := 1.0 - exp(-delta * 6.5)
+	vertical_load = lerpf(vertical_load, thrust.y, amount)
+	head_angles = head_angles.lerp(view_request.clamp(Vector2(-1.257,-0.593),Vector2(1.257,0.733)), 1.0-exp(-delta*12.0))
+	super(delta, local_accel, turn, aim, aim_weight, thrust, shot_pulse)
+	if finger_id >= 0:
+		# The control phalanx parks alongside the housing. Only a pulse closes the final travel.
+		var rest := skeleton.get_bone_rest(finger_id).basis.get_rotation_quaternion()
+		var travel := lerpf(-0.32, -0.11, aim_weight) + recoil * 0.24
+		skeleton.set_bone_pose_rotation(finger_id, Quaternion(Vector3.UP, travel) * rest)
+
 func blend_poses() -> void:
-	var raised := blend[7]
+	var saved: Array[float] = blend.duplicate()
 	var maneuver := maxf(maxf(blend[1],blend[2]),maxf(blend[3],blend[4]))
-	blend[7] *= 1.0 - 0.83 * maneuver
+	blend[7] *= 1.0 - 0.60 * maneuver
+	for i in range(1,7):
+		blend[i] *= 0.56 if mixed_pose else 0.12
 	super()
-	blend[7] = raised
+	blend.assign(saved)
 	for i in [-1,1]:
 		var thigh := skeleton.find_bone("Thigh_L" if i < 0 else "Thigh_R")
-		var q := Quaternion(Vector3.RIGHT, rotation_load.x * (0.22 + i * 0.10))
-		q *= Quaternion(Vector3.FORWARD, rotation_load.z * (0.16 + i * 0.09))
+		var shin := skeleton.find_bone("Shin_L" if i < 0 else "Shin_R")
+		var knee := (0.28 if i > 0 else 0.41)*absf(vertical_load)
+		var q := Quaternion(Vector3.RIGHT, rotation_load.x * (0.22 + i * 0.10) + knee)
+		q *= Quaternion(Vector3.FORWARD, rotation_load.z * (0.16 + i * 0.09) + vertical_load*i*.10)
 		skeleton.set_bone_pose_rotation(thigh, skeleton.get_bone_pose_rotation(thigh) * q)
+		skeleton.set_bone_pose_rotation(shin,skeleton.get_bone_pose_rotation(shin)*Quaternion(Vector3.RIGHT,-1.45*knee))
+	# Neck servos remove most torso roll and pitch while retaining the moving neck pivot.
+	var visor := skeleton.get_bone_global_pose(visor_id)
+	var pose_delta := (visor.basis*skeleton.get_bone_global_rest(visor_id).basis.inverse()).orthonormalized()
+	var stabilized := Basis.IDENTITY.slerp(pose_delta,0.10)
+	var look_axis := Basis(Vector3.UP,head_angles.x)*Basis(Vector3.RIGHT,head_angles.y)
+	visor.basis = stabilized * look_axis * skeleton.get_bone_global_rest(visor_id).basis
+	write_global_pose(visor_id,visor)
+
+func weapon_pose(lift: float) -> Transform3D:
+	var lateral := blend[4] - blend[3]
+	var fore_aft := blend[1] - blend[2]
+	var neck := skeleton.get_bone_global_pose(visor_id).origin
+	var low := Vector3(2.96,-0.76,-1.48)
+	# The machine raises the outboard control grip alongside the crown, preserving an open sightline down the centre.
+	var high := neck + Vector3(1.33,0.62,-4.66)
+	high += Vector3(-lateral*.17 + rotation_load.y*.14,-absf(lateral)*.09 - vertical_load*.10,fore_aft*.17)
+	high.x += aim_direction.x*.46
+	high.y += aim_direction.y*.41
+	var direction := Vector3(.17,-.68,-1.0).normalized().slerp(aim_direction,lift)
+	var weapon_axes := Basis.looking_at(direction,Vector3.UP)
+	var cant := lerpf(-0.08,0.09,lift) + lateral*.065 - rotation_load.z*.04
+	weapon_axes = weapon_axes * Basis(Vector3.BACK,cant)
+	var anchor := low.lerp(high,lift) + weapon_axes.z * recoil * 0.13
+	return Transform3D(weapon_axes,anchor)
 
 func update_mounts() -> void:
 	var head_delta := skeleton.get_bone_global_pose(visor_id) * skeleton.get_bone_global_rest(visor_id).affine_inverse()
