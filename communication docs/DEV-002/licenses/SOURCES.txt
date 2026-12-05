@@ -1,0 +1,11 @@
+FT-01, DEV-002 — third-party notices
+
+Godot Engine 4.7.2 supplies the executable runtime, physics and rendering. Godot-LICENSE.txt contains the MIT license, Godot-AUTHORS.md lists contributors, and Godot-COPYRIGHT.txt contains notices and license texts for bundled dependencies. These files come from the Godot 4.7.2 editor distribution. See https://godotengine.org/license/ . The Godot logo credit is in Godot-LOGO_LICENSE.txt; CC-BY-4.0.txt reproduces its full license.
+
+Barlow Condensed SemiBold, copyright 2017 The Barlow Project Authors, appears in the instrument displays. OFL-BarlowCondensed.txt is the original font notice and SIL Open Font License 1.1. Source: https://github.com/jpt/barlow .
+
+Kenney's Sci-Fi Sounds 1.0 supplies eight original recordings mixed into the propulsion, servo, beam, impact and cockpit sounds. Kenney-Sci-Fi-Sounds.txt is the notice supplied with the originals. CC0-1.0.txt reproduces the Creative Commons CC0 1.0 Universal dedication. Source: https://kenney.nl/assets/sci-fi-sounds . The repository lists each source and its derived files in assets/manifests/audio.md.
+
+The FT-01 model, its training beam, its poses, the range props, the cockpit, pilot and panel artwork are project assets. The repository includes their editable sources. Japanese animation reference images and third-party RX-93 models are not distributed in this player. Chinese system font fallback uses fonts present on the player's Windows installation.
+
+Creative Commons legal code source: https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt and https://creativecommons.org/licenses/by/4.0/legalcode.txt .

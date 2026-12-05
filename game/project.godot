@@ -2,8 +2,9 @@
 config_version=5
 
 [application]
-config/name="Regz V2 · Systems Bench"
-run/main_scene="res://main.tscn"
+config/name="Regz V2 - Orbital Flight School"
+run/main_scene="res://integration/boot.tscn"
+run/max_fps=90
 config/features=PackedStringArray("4.7", "Mobile")
 
 [display]
