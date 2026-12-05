@@ -1,0 +1,1883 @@
+{
+  "normal": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "A",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      1.74247622489929
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 0.726031428571427,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "limited": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "B",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      2.33759379386902
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      91.0,
+      85.0,
+      57.0
+    ],
+    "right_arm_pct": 62.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 0.973996666666665,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "split-fault": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      2.90248370170593
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.20936766666667,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "fault-proof": {
+    "assigned": "",
+    "assist": true,
+    "borrow": true,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      3.3733344078064
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.40555555555555,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "driving-again": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      3.8516857624054
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.60486866666666,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "restored": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      4.43459320068359
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.84774666666666,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "identity-preview": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      5.59563541412354
+    ],
+    "preview": "KITE-7",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 2.331512,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "identity-confirmed": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      6.06311655044556
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 2.526296,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "prediction": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "COAST",
+      "SILT-2": "COAST"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      6.64529418945313
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   COAST",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 2.76887,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "track-lost": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LOST",
+      "SILT-2": "LOST"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      13.6670064926147
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LOST",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 5.6945994444445,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "feed-returned": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      14.2311820983887
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 5.92967133333338,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "single-coast": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "COAST",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      14.794548034668
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   COAST",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 6.16440700000005,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "single-loss": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LOST",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      21.7712955474854
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LOST",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 9.07140566666678,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "stale-row-rejected": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LOST",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      23.093469619751
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LOST",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 9.62231009523824,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "reassignment-ready": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LOST",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      23.6621837615967
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LOST",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 9.85927500000015,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "manual-reassignment": {
+    "assigned": "SILT-2",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LOST",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      24.245922088623
+    ],
+    "preview": "",
+    "reference_text": "SILT-2   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 10.1024960000002,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "no-auto-swap": {
+    "assigned": "SILT-2",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      24.8278827667236
+    ],
+    "preview": "",
+    "reference_text": "SILT-2   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 10.3449770000002,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "central-context": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      26.2796649932861
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 10.9498750000001,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "central-preserved": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      27.5294075012207
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 11.4706047777779,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "borrow-cancelled": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      28.9790363311768
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 12.0746142222224,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "lost-input-rejected": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "COAST",
+      "SILT-2": "COAST"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      30.1732902526855
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   COAST",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 12.5722222222224,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "fault-cleared": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      30.9899387359619
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 12.9124913333335,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "short-tap-rejected": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      31.7999668121338
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 13.2500000000001,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "left-gate-rejected": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.195112884044647,
+      33.6545448303223
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 14.0301526666668,
+    "yaw": 13.6221213333333,
+    "zoom": false
+  },
+  "drive-input": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.338731557130814,
+      34.2471961975098
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 14.2559456666668,
+    "yaw": 13.6221213333333,
+    "zoom": false
+  },
+  "left-context-before": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      true,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      0,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.794522404670715,
+      36.128116607666
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 14.8607197777779,
+    "yaw": 13.6221213333333,
+    "zoom": false
+  },
+  "steer-during-loan": {
+    "assigned": "",
+    "assist": true,
+    "borrow": true,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      true,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      0,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.10207748413086,
+      37.8446960449219
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 15.4066063333335,
+    "yaw": 4.8563791111111,
+    "zoom": false
+  },
+  "left-context-returned": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      true,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      0,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.15770101547241,
+      38.499382019043
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 15.6119303333335,
+    "yaw": 4.8563791111111,
+    "zoom": false
+  },
+  "wrong-live-object": {
+    "assigned": "SILT-2",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.3077849149704,
+      40.2659225463867
+    ],
+    "preview": "",
+    "reference_text": "SILT-2   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 16.1659423333334,
+    "yaw": 4.8563791111111,
+    "zoom": false
+  },
+  "corrected-live-object": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "ok",
+    "fixture": "D",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      1,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.39632785320282,
+      41.3080673217773
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 16.4927820000001,
+    "yaw": 4.8563791111111,
+    "zoom": false
+  },
+  "instrument-close": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.53855109214783,
+      42.9820861816406
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 17.0177783333334,
+    "yaw": 4.8563791111111,
+    "zoom": true
+  },
+  "pale-layout": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": true,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.61552739143372,
+      43.8880882263184
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 17.3019206666667,
+    "yaw": 4.8563791111111,
+    "zoom": false
+  },
+  "operating-card": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 40,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": true,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      1.68261933326721,
+      44.6777496337891
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 17.549577,
+    "yaw": 4.8563791111111,
+    "zoom": false
+  }
+}

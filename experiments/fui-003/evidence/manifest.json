@@ -1,0 +1,91 @@
+{
+  "engine": "Godot 4.7.2 stable ed1daf0bf, Windows x86_64",
+  "executable_sha256": "976a9e86324dbf4fbc9f57481568cae91cc7acb1116b89389ea1813fddc515b7",
+  "movies": {
+    "flight.mp4": {
+      "source_frames": 1104,
+      "viewport": [
+        1280,
+        800
+      ],
+      "first_frame_ms": 66,
+      "last_frame_ms": 42448,
+      "mixer_seconds": 43.019,
+      "sha256": "325c6793eaf5d36d2815a690867bd2f4979fdd95fa5d059bed712a68a3e2e18a",
+      "checkpoints_seconds": {
+        "normal": 0.98,
+        "limited": 1.88,
+        "split-fault": 2.77,
+        "fault-proof": 3.56,
+        "driving-again": 4.35,
+        "restored": 5.24,
+        "identity-preview": 6.33,
+        "identity-confirmed": 7.1,
+        "prediction": 8.0,
+        "track-lost": 11.78,
+        "feed-returned": 12.67,
+        "single-coast": 13.57,
+        "single-loss": 16.99,
+        "stale-row-rejected": 18.46,
+        "reassignment-ready": 19.37,
+        "manual-reassignment": 20.25,
+        "no-auto-swap": 21.15,
+        "central-context": 22.92,
+        "central-preserved": 24.49,
+        "borrow-cancelled": 26.27,
+        "lost-input-rejected": 27.82,
+        "fault-cleared": 28.93,
+        "short-tap-rejected": 30.05,
+        "left-gate-rejected": 31.69,
+        "drive-input": 32.59,
+        "left-context-before": 34.37,
+        "steer-during-loan": 35.65,
+        "left-context-returned": 36.43,
+        "wrong-live-object": 37.88,
+        "corrected-live-object": 39.0,
+        "instrument-close": 40.5,
+        "pale-layout": 41.62,
+        "operating-card": 42.45
+      }
+    },
+    "direct.mp4": {
+      "source_frames": 905,
+      "viewport": [
+        1280,
+        800
+      ],
+      "first_frame_ms": 77,
+      "last_frame_ms": 34410,
+      "mixer_seconds": 34.112,
+      "sha256": "0cc42dae6ae757c4aab55275072c058d1e7dc3c0433f9e7c23b0947475ead0ed",
+      "checkpoints_seconds": {
+        "normal": 1.02,
+        "limited": 1.91,
+        "split-fault": 2.81,
+        "arm-proof": 3.7,
+        "remote-proof": 5.04,
+        "driving-again": 6.15,
+        "restored": 7.05,
+        "identity-confirmed": 8.06,
+        "prediction": 8.96,
+        "track-lost": 12.38,
+        "feed-returned": 13.27,
+        "single-coast": 14.16,
+        "single-loss": 17.58,
+        "stale-row-rejected": 19.05,
+        "reassignment-ready": 19.94,
+        "manual-reassignment": 20.83,
+        "no-auto-swap": 21.73,
+        "central-context": 23.5,
+        "central-preserved": 25.06,
+        "lost-input-rejected": 26.4,
+        "fault-cleared": 27.51,
+        "wrong-live-object": 28.98,
+        "corrected-live-object": 30.08,
+        "instrument-close": 31.59,
+        "pale-layout": 32.7,
+        "operating-card": 33.54
+      }
+    }
+  }
+}

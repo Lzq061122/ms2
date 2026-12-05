@@ -19,6 +19,8 @@ const PAGES = ["SYS", "PLOT", "STORES"]
 var deck
 var slot := 0
 
+func accepts_keyboard():
+	return deck.focus_slot==slot and not deck.borrowed and deck.preview=="" and not deck.cursor and not deck.help_open
 func box(x,y,w,h,c):
 	draw_rect(Rect2(x,y,w,h),c)
 func rule(x,y,xx,yy,c,w=1.0):
@@ -49,7 +51,7 @@ func draw_system():
 		label(201,172,"DRIVE OUTPUT" if arm else "LINK STATE",18,MUTED)
 		label(201,210,"CAUSE   UNKNOWN" if ((arm and power < 100) or (not arm and down)) else "NO ACTIVE FAULT",19)
 		if not arm: label(201,236,"REMOTE DATA   —" if down else "LINK VERIFIED",17,MUTED)
-		label(19,286,"BACKSPACE   Return to overview",20,CYAN)
+		if accepts_keyboard():label(19,286,"BACKSPACE   Return to overview",20,CYAN)
 		return
 	if deck.ledger:
 		preload("res://ledger.gd").draw(self,s,selected)
@@ -72,7 +74,7 @@ func draw_system():
 		var readout=("%d%%" % int(power)) if i==0 else ("OFFLINE" if down else "LINK OK")
 		label(296,yy+58,readout,33,RED if abnormal else PAPER)
 	label(18,296,"THROTTLE   %d%%" % deck.throttle,19,CYAN)
-	label(287,274,"↑ ↓  Row  /  ↵  Inspect",19,MUTED)
+	if accepts_keyboard():label(287,274,"↑ ↓  Row  /  ↵  Inspect",19,CYAN)
 
 func draw_slip():
 	var s=deck.telemetry()
@@ -107,7 +109,7 @@ func draw_plot():
 		var status=deck.validity(t)
 		var c=CYAN if status=="LIVE" else OCHRE
 		var pos=deck.estimate(t)
-		if status!="LOST":
+		if status!="LOST" and pos.length()<=1000.:
 			var point=origin+Vector2(pos.x,-pos.y).rotated(-deg_to_rad(deck.yaw))*0.10
 			draw_arc(point,6,0,TAU if status=="LIVE" else PI,18,c,2,true)
 			label(point.x+8,point.y+5,"%02d" % (i+1),15,c)
@@ -120,7 +122,7 @@ func draw_plot():
 		if deck.assigned==t.id:
 			box(401,yy+6,60,25,CYAN)
 			label(404,yy+25,"◆ REF",18,INK)
-	label(250,277,"↑ ↓  Row  /  ↵  Assign",18,CYAN)
+	if accepts_keyboard():label(250,277,"↑ ↓  Row  /  ↵  Assign",18,CYAN)
 	label(250,298,"REF   "+deck.ref_label(),15,MUTED)
 
 func draw_stores():
@@ -145,7 +147,7 @@ func _draw():
 	if deck == null:return
 	var pg=deck.pages[slot]
 	var slip=deck.borrowed and slot==0
-	var active=deck.focus_slot==slot
+	var active=accepts_keyboard()
 	box(-8,-9,496,378,Color("#252b2a"))
 	box(-4,-5,488,370,Color("#090f10"))
 	box(0,0,480,360,INK)
@@ -156,6 +158,11 @@ func _draw():
 	label(67,33,title,29)
 	label(339,30,"BORROWED" if slip else ("FOCUS" if active else "MONITOR"),17,OCHRE if slip else MUTED)
 	rule(15,57,465,57,GRID)
+	if active and not slip:
+		rule(0,49,0,75,CYAN,4)
+		rule(0,49,48,49,CYAN,4)
+		rule(430,49,480,49,CYAN,4)
+		rule(479,49,479,75,CYAN,4)
 	if slip:draw_slip()
 	elif pg==0:draw_system()
 	elif pg==1:draw_plot()

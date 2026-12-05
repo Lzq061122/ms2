@@ -30,7 +30,9 @@ var cursor := false
 var zoom := false
 var receiving := true
 var yaw := 0.0
-var throttle := 0
+var throttle := 30
+var preview_at := 0.0
+const READBACK_HOLD_S := 0.25
 var pilot := Vector2.ZERO
 var left := false
 var right := false
@@ -44,6 +46,7 @@ var next_frame := 0.0
 var number := 0
 var log_file: FileAccess
 var help_open := false
+var feedback=preload("res://feedback.gd").new()
 
 func _ready():
 	cases=JSON.parse_string(FileAccess.get_file_as_string("res://fixture.json")).states
@@ -67,7 +70,11 @@ func _ready():
 	if dest!="":
 		DirAccess.make_dir_recursive_absolute(dest)
 		log_file=FileAccess.open(dest.path_join("inputs.jsonl"),FileAccess.WRITE)
-	if frame_dir!="":DirAccess.make_dir_recursive_absolute(frame_dir)
+	add_child(feedback)
+	if frame_dir!="":
+		DirAccess.make_dir_recursive_absolute(frame_dir)
+		feedback.start_capture(dest.path_join("mixer.wav"))
+	get_window().focus_exited.connect(on_focus_out)
 	resample()
 	Input.mouse_mode=Input.MOUSE_MODE_HIDDEN
 
@@ -111,23 +118,26 @@ func ref_label():
 func say(s):
 	note=s
 	until=clock+2.3
+	if s.begins_with("REFERENCE ACCEPTED"):feedback.play_cue("accept")
+	elif s.begins_with("CANCELLED") or s.begins_with("REFERENCE REJECTED"):feedback.play_cue("reject")
 func cancel_modes():
 	borrowed=false
 	preview=""
 	cursor=false
 	Input.mouse_mode=Input.MOUSE_MODE_HIDDEN
-func _notification(what):
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-		cancel_modes()
-		left=false
-		right=false
-		if log_file:record("focus out")
+func on_focus_out():
+	cancel_modes()
+	left=false
+	right=false
+	if log_file:record("focus out")
 func page(slot,p):
 	focus_slot=slot
 	pages[slot]=p
 	detail[slot]=false
 	layout()
 func select_row(i):
+	if row(focus_slot)!=i and note.begins_with("REFERENCE REJECTED"):
+		note=""
 	rows[focus_slot][pages[focus_slot]]=i
 func activate():
 	var p=pages[focus_slot]
@@ -137,7 +147,7 @@ func activate():
 		if validity(t)=="LIVE":
 			assigned=t.id
 			say("REFERENCE ACCEPTED   /   "+assigned)
-		else:say("REFERENCE REJECTED   /   "+validity(t))
+		else:say("REFERENCE REJECTED   /   "+t.id+"   "+validity(t))
 func reset_case(c):
 	scenario=c
 	if c=="D":
@@ -167,6 +177,9 @@ func _input(event):
 		return
 	if not event is InputEventKey or event.echo:return
 	var k=event.keycode
+	if k==KEY_F11 and event.pressed and frame_dir!="":
+		feedback.finish_capture()
+		return
 	if k==KEY_F12 and event.pressed:
 		if dest!="":capture.call_deferred()
 		return
@@ -176,9 +189,11 @@ func _input(event):
 		if k==KEY_F:
 			cursor=false
 			Input.mouse_mode=Input.MOUSE_MODE_HIDDEN
-		if k==KEY_V:borrowed=false
+		if k==KEY_V and borrowed:
+			borrowed=false
+			feedback.play_cue("return")
 		if k==KEY_G and preview!="":
-			if gated()==preview:
+			if gated()==preview and clock-preview_at>=READBACK_HOLD_S and get_window().has_focus():
 				assigned=preview
 				say("REFERENCE ACCEPTED   /   "+assigned)
 			else:say("CANCELLED   /   REFERENCE KEPT")
@@ -219,9 +234,12 @@ func _input(event):
 		cursor=true
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 	elif borrowed or preview!="" or cursor:pass
-	elif k==KEY_V and assisted and not zoom:borrowed=true
+	elif k==KEY_V and assisted and not zoom:
+		borrowed=true
+		feedback.play_cue("borrow")
 	elif k==KEY_G and assisted and not zoom:
 		preview=gated()
+		preview_at=clock
 		if preview=="":say("NO LIVE CONTACT IN GATE")
 	elif k in [KEY_Z,KEY_X,KEY_C]:
 		focus_slot=[KEY_Z,KEY_X,KEY_C].find(k)
@@ -253,6 +271,11 @@ func capture():
 	var file=FileAccess.open(basename+".json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(snapshot()))
 func _process(delta):
+	if (borrowed or preview!="" or cursor or left or right) and get_window().mode==Window.MODE_MINIMIZED:
+		cancel_modes()
+		left=false
+		right=false
+		if log_file:record("window minimized")
 	clock+=delta
 	yaw=clampf(yaw+(int(right)-int(left))*delta*28.,-32.,32.)
 	pilot+=Vector2(sin(deg_to_rad(yaw)),cos(deg_to_rad(yaw)))*throttle*0.08*delta
@@ -261,9 +284,10 @@ func _process(delta):
 		preview=""
 		say("CANCELLED   /   REFERENCE KEPT")
 	queue_redraw()
-	for child in get_children():child.queue_redraw()
+	for child in get_children():
+		if child is CanvasItem:child.queue_redraw()
 	if frame_dir!="" and clock>=next_frame:
-		next_frame=clock+.08
+		next_frame=clock+1./30.
 		save_frame.call_deferred(clock)
 func save_frame(at):
 	await RenderingServer.frame_post_draw
@@ -306,8 +330,11 @@ func _draw():
 	line(696,205,708,205,HUD,2)
 	line(732,205,744,205,HUD,2)
 	line(720,210,720,216,HUD,2)
-	if preview!="":chip(552,261,"RELEASE G   /   ASSIGN "+preview,323,AMBER)
-	elif assisted and gated()!="":chip(650,260,"G   ID CHECK",139)
+	if preview!="":
+		var ready=clock-preview_at>=READBACK_HOLD_S
+		chip(550,261,("RELEASE G   /   ASSIGN " if ready else "HOLD G   /   PREVIEW ")+preview,316,AMBER)
+		line(550,270,550+316*minf(1.,(clock-preview_at)/READBACK_HOLD_S),270,AMBER,2)
+	elif assisted and not borrowed and not cursor and not zoom and not help_open and gated()!="" and assigned!=gated():chip(613,260,"HOLD G   /   PREVIEW ID",214)
 	if assigned!="":
 		var lost=validity(chosen(assigned))=="LOST"
 		chip(65,112,"◆ REF   "+ref_label(),228,AMBER if lost else HUD)
@@ -315,15 +342,25 @@ func _draw():
 			var available=false
 			for t in tracks:
 				if validity(t)=="LIVE":available=true
-			chip(65,146,"Z  →  2   /   ASSIGN LIVE ROW" if available else "WAITING FOR LIVE SAMPLE",258,AMBER)
+			var instruction="WAITING FOR LIVE SAMPLE"
+			if available:
+				if pages[focus_slot]==1:
+					var current=tracks[row(focus_slot)]
+					instruction="ENTER   ASSIGN "+current.id if validity(current)=="LIVE" else "↑ ↓   SELECT A LIVE ROW"
+				elif pages[0]==1:instruction="Z   FOCUS LEFT PLOT"
+				else:instruction="2   OPEN TRACK PLOT"
+			chip(65,146,instruction,243,AMBER)
 	if scenario in ["B","C"]:chip(63,183,"!   %d ACTIVE" % (2 if scenario=="C" else 1),137,AMBER)
-	if clock<until and note!="" and preview=="":chip(539,317,note,373)
+	var old_accept=note.begins_with("REFERENCE ACCEPTED") and (assigned=="" or validity(chosen(assigned))!="LIVE")
+	if clock<until and note!="" and preview=="" and not old_accept:chip(539,317,note,373)
 	draw_texture(CAST,Vector2.ZERO)
 	txt(510,422,"REGZ    /    SIGNAL DECK",23,Color("#d7d3b7"))
 	txt(839,422,"FT–01   •   03",19,Color("#b6b69b"))
 	draw_rect(Rect2(433,849,574,35),DARK)
 	var hint="HOLD V   ◀   FAULTS ON LEFT" if assisted else "DIRECT     /     PANEL CONTROL"
 	if borrowed:hint="RELEASE V   /   RESTORE LEFT"
+	elif preview!="":hint="G    /    ID CHECK IN PROGRESS"
+	elif cursor:hint="POINTER   /   RELEASE F TO FLY"
 	txt(448,873,hint,21)
 	txt(787,873,"H   KEYS      F5   A/B",18,MUTE)
 

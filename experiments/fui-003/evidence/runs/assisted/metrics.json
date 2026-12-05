@@ -1,0 +1,115 @@
+[
+  {
+    "task": "01 normal read",
+    "actions": 0,
+    "edges": [],
+    "page_transitions": 0,
+    "borrow_transitions": 0,
+    "script_wall_s": 0.154
+  },
+  {
+    "task": "02 read both causes and restore",
+    "actions": 1,
+    "edges": [
+      "V+",
+      "V-"
+    ],
+    "page_transitions": 0,
+    "borrow_transitions": 2,
+    "script_wall_s": 0.396
+  },
+  {
+    "task": "03a select visible beacon",
+    "actions": 1,
+    "edges": [
+      "G+",
+      "G-"
+    ],
+    "page_transitions": 0,
+    "borrow_transitions": 0,
+    "script_wall_s": 0.698
+  },
+  {
+    "task": "03b interrupt and restore feed",
+    "actions": 2,
+    "edges": [
+      "U+",
+      "U-",
+      "U+",
+      "U-"
+    ],
+    "page_transitions": 0,
+    "borrow_transitions": 0,
+    "script_wall_s": 3.392
+  },
+  {
+    "task": "03c only selected contact lost; recover by reassigning",
+    "actions": 8,
+    "edges": [
+      "L+",
+      "L-",
+      "Z+",
+      "Z-",
+      "2+",
+      "2-",
+      "F+",
+      "click",
+      "F-",
+      "Up+",
+      "Up-",
+      "Enter+",
+      "Enter-",
+      "L+",
+      "L-"
+    ],
+    "page_transitions": 0,
+    "borrow_transitions": 0,
+    "script_wall_s": 4.424
+  },
+  {
+    "task": "04 side page round trip",
+    "actions": 4,
+    "edges": [
+      "C+",
+      "C-",
+      "1+",
+      "1-",
+      "3+",
+      "3-",
+      "X+",
+      "X-"
+    ],
+    "page_transitions": 2,
+    "borrow_transitions": 0,
+    "script_wall_s": 0.517
+  },
+  {
+    "task": "05 conflicts and recovery",
+    "actions": 10,
+    "edges": [
+      "V+",
+      "G+",
+      "G-",
+      "2+",
+      "2-",
+      "Esc+",
+      "Esc-",
+      "V-",
+      "G+",
+      "Esc+",
+      "Esc-",
+      "G-",
+      "G+",
+      "U+",
+      "U-",
+      "G-",
+      "8+",
+      "8-",
+      "U+",
+      "U-"
+    ],
+    "page_transitions": 0,
+    "borrow_transitions": 2,
+    "script_wall_s": 1.368
+  }
+]

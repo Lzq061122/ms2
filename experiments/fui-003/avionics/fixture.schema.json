@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "states": {
+      "type": "object",
+      "required": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "A": {
+          "$ref": "#/$defs/state"
+        },
+        "B": {
+          "$ref": "#/$defs/state"
+        },
+        "C": {
+          "$ref": "#/$defs/state"
+        },
+        "D": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    }
+  },
+  "required": [
+    "states"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "type": "object",
+      "required": [
+        "energy",
+        "temp",
+        "propellant",
+        "parts"
+      ],
+      "properties": {
+        "energy": {
+          "$ref": "#/$defs/percent"
+        },
+        "temp": {
+          "type": "number",
+          "description": "fixture sensor reading, degrees Celsius"
+        },
+        "propellant": {
+          "$ref": "#/$defs/percent"
+        },
+        "parts": {
+          "type": "object",
+          "required": [
+            "head",
+            "torso",
+            "pelvis",
+            "r_arm",
+            "l_arm",
+            "r_leg",
+            "l_leg",
+            "pack",
+            "rifle",
+            "launcher",
+            "shield",
+            "fin1",
+            "fin2",
+            "fin3",
+            "fin4",
+            "fin5",
+            "fin6"
+          ],
+          "properties": {
+            "head": {
+              "$ref": "#/$defs/part"
+            },
+            "torso": {
+              "$ref": "#/$defs/part"
+            },
+            "pelvis": {
+              "$ref": "#/$defs/part"
+            },
+            "r_arm": {
+              "$ref": "#/$defs/part"
+            },
+            "l_arm": {
+              "$ref": "#/$defs/part"
+            },
+            "r_leg": {
+              "$ref": "#/$defs/part"
+            },
+            "l_leg": {
+              "$ref": "#/$defs/part"
+            },
+            "pack": {
+              "$ref": "#/$defs/part"
+            },
+            "rifle": {
+              "$ref": "#/$defs/part"
+            },
+            "launcher": {
+              "$ref": "#/$defs/part"
+            },
+            "shield": {
+              "$ref": "#/$defs/part"
+            },
+            "fin1": {
+              "$ref": "#/$defs/part"
+            },
+            "fin2": {
+              "$ref": "#/$defs/part"
+            },
+            "fin3": {
+              "$ref": "#/$defs/part"
+            },
+            "fin4": {
+              "$ref": "#/$defs/part"
+            },
+            "fin5": {
+              "$ref": "#/$defs/part"
+            },
+            "fin6": {
+              "$ref": "#/$defs/part"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "value",
+        "status",
+        "effect"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/percent"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "limited",
+            "failed"
+          ]
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

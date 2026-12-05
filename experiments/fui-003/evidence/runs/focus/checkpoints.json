@@ -1,0 +1,116 @@
+{
+  "armed-0": {
+    "assigned": "",
+    "assist": true,
+    "borrow": true,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "A",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      1.8962574005127
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 0.790107333333333,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "focus-return-0": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "A",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      3.90362501144409
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.62651,
+    "yaw": 0.0,
+    "zoom": false
+  }
+}

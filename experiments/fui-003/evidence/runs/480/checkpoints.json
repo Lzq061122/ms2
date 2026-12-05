@@ -1,0 +1,287 @@
+{
+  "normal": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "ok",
+    "fixture": "A",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      1.84823536872864
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      96.0,
+      88.0,
+      43.0
+    ],
+    "right_arm_pct": 100.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 0.770098523809523,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "split-fault": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      2.1640465259552
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 0.901686555555554,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "fault-proof": {
+    "assigned": "",
+    "assist": true,
+    "borrow": true,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      2.41255187988281
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.00523044444444,
+    "yaw": 0.0,
+    "zoom": false
+  },
+  "instrument-close": {
+    "assigned": "",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 1,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      2.84799957275391
+    ],
+    "preview": "",
+    "reference_text": "UNASSIGNED",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.18666666666666,
+    "yaw": 0.0,
+    "zoom": true
+  },
+  "scaled-click": {
+    "assigned": "KITE-7",
+    "assist": true,
+    "borrow": false,
+    "contacts": {
+      "KITE-7": "LIVE",
+      "SILT-2": "LIVE"
+    },
+    "detail": [
+      false,
+      false,
+      false
+    ],
+    "drive": 30,
+    "fin04": "failed",
+    "fixture": "C",
+    "focus": 0,
+    "ledger": false,
+    "pages": [
+      1,
+      0,
+      2
+    ],
+    "pointer": false,
+    "position_m": [
+      0.0,
+      3.627286195755
+    ],
+    "preview": "",
+    "reference_text": "KITE-7   LIVE",
+    "resources": [
+      84.0,
+      80.0,
+      68.0
+    ],
+    "right_arm_pct": 0.0,
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "t": 1.51136944444444,
+    "yaw": 0.0,
+    "zoom": false
+  }
+}

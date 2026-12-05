@@ -21,5 +21,5 @@ static func draw(f,s,selected):
 		if selected==i:f.box(278,y,5,67,ink)
 		f.label(294,y+21,"RIGHT ARM OUTPUT" if i==0 else "04 / REMOTE LINK",18,muted)
 		f.label(294,y+55,("%d%%"%int(s.parts.r_arm.value)) if i==0 else ("OFFLINE" if bad else "ONLINE"),33,Color("#7f3423") if bad else ink)
-	f.label(282,276,"↑ ↓  Row  /  ↵  Inspect",18,ink)
+	if f.accepts_keyboard():f.label(282,276,"↑ ↓  Row  /  ↵  Inspect",18,ink)
 

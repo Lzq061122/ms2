@@ -13,20 +13,22 @@ ROOT = Path(__file__).resolve().parents[1]
 ENGINE = os.getenv("REGZ_V2_GODOT", "E:/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe")
 U = ctypes.windll.user32
 U.SetProcessDPIAware()
+U.SetWindowPos.argtypes=[wintypes.HWND,wintypes.HWND,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int,wintypes.UINT]
 ENUM = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
-VK = {"F5":116, "F12":123, "Esc":27, "Enter":13, "Down":40, "Up":38, "Back":8, "Tab":9, "Right":39, "Left":37, "Del":46}
+VK = {"F5":116, "F6":117, "F11":122, "F12":123, "Esc":27, "Enter":13, "Down":40, "Up":38, "Back":8, "Tab":9, "Right":39, "Left":37, "Del":46}
 def keycode(k):
     return VK[k] if k in VK else ord(k)
 
 class Flight:
-    def __init__(self, out, width, movie):
+    def __init__(self, out, width, movie, executable=None):
         self.out=out
         out.mkdir(exist_ok=False,parents=True)
         self.n=0
         self.metrics=[]
         self.strokes=[]
         self.hwnd=None
-        argv=[ENGINE,"--path",str(ROOT),"--resolution",f"{width}x{width*5//8}","--position","10,25","--log-file",str(out/"runtime.log"),"--","--proof="+str(out)]
+        program=[str(executable.resolve())] if executable else [ENGINE,"--path",str(ROOT)]
+        argv=program+["--resolution",f"{width}x{width*5//8}","--position","10,25","--log-file",str(out/"runtime.log"),"--","--proof="+str(out)]
         if movie:argv.append("--frames="+str(out/"frames"))
         self.p=subprocess.Popen(argv,creationflags=subprocess.CREATE_NO_WINDOW)
         @ENUM
@@ -48,6 +50,37 @@ class Flight:
             raise RuntimeError("Interactive client did not start; inspect runtime.log")
         self.slow=movie
         time.sleep(.4)
+    def foreground(self):
+        # Verify actual foreground ownership before testing its loss.
+        own=ctypes.windll.kernel32.GetCurrentThreadId()
+        other=U.GetWindowThreadProcessId(U.GetForegroundWindow(),None)
+        joined=other!=own and U.AttachThreadInput(own,other,True)
+        try:
+            U.ShowWindow(self.hwnd,9)
+            U.SetForegroundWindow(self.hwnd)
+        finally:
+            if joined:U.AttachThreadInput(own,other,False)
+        if U.GetForegroundWindow()==self.hwnd:return
+        # Click the bench's non-interactive canopy only after verifying its window handle.
+        previous=wintypes.POINT()
+        U.GetCursorPos(ctypes.byref(previous))
+        canopy=wintypes.POINT(35,45)
+        U.ClientToScreen(self.hwnd,ctypes.byref(canopy))
+        U.WindowFromPoint.argtypes=[wintypes.POINT]
+        flags=0x0001|0x0002|0x0010
+        if not U.SetWindowPos(self.hwnd,-1,0,0,0,0,flags):raise RuntimeError("Could not raise bench window")
+        try:
+            time.sleep(.10)
+            if U.WindowFromPoint(canopy)!=self.hwnd:
+                raise RuntimeError("Bench canopy is not visible; no click issued")
+            U.SetCursorPos(canopy.x,canopy.y)
+            U.mouse_event(2,0,0,0,0)
+            U.mouse_event(4,0,0,0,0)
+            time.sleep(.08)
+        finally:
+            U.SetWindowPos(self.hwnd,-2,0,0,0,0,flags)
+            U.SetCursorPos(previous.x,previous.y)
+        if U.GetForegroundWindow()!=self.hwnd:raise RuntimeError("Bench did not obtain foreground focus")
     def edge(self,k,down):
         v=keycode(k)
         flags=1|(U.MapVirtualKeyW(v,0)<<16)
@@ -102,6 +135,9 @@ class Flight:
         self.metrics.append(dict(task=name,actions=sum(s.endswith("+") or s=="click" for s in self.strokes),edges=self.strokes.copy(),page_transitions=switches,borrow_transitions=overlays,script_wall_s=round(time.perf_counter()-self.t0,3)))
     def close(self):
         (self.out/"metrics.json").write_text(json.dumps(self.metrics,indent=2))
+        if self.slow:
+            self.key("F11")
+            assert (self.out/"mixer.wav").stat().st_size>10000
         U.PostMessageW(self.hwnd,0x10,0,0)
         try:self.p.wait(5)
         except subprocess.TimeoutExpired:self.p.terminate();self.p.wait()
@@ -111,7 +147,8 @@ class Flight:
 def tour(f,assist):
     if not assist:f.key("F5")
     f.begin()
-    f.snap("normal",fixture="A",resources=[96,88,43],assist=assist,drive=0)
+    first=f.snap("normal",fixture="A",resources=[96,88,43],assist=assist,drive=30)
+    assert first["position_m"][1]>0
     f.end("01 normal read")
     f.key("6")
     f.snap("limited",right_arm_pct=62,fin04="ok")
@@ -136,6 +173,7 @@ def tour(f,assist):
     f.begin()
     if assist:
         f.edge("G",True)
+        time.sleep(.30)
         f.snap("identity-preview",preview="KITE-7",assigned="")
         f.edge("G",False)
     else:
@@ -160,9 +198,11 @@ def tour(f,assist):
     f.key("Z","2")
     f.edge("F",True)
     f.panel(0,310,205)
-    f.snap("stale-row-rejected",assigned="KITE-7")
-    f.panel(0,310,115)
     f.edge("F",False)
+    f.snap("stale-row-rejected",assigned="KITE-7")
+    f.key("Up")
+    f.snap("reassignment-ready",assigned="KITE-7")
+    f.key("Enter")
     f.snap("manual-reassignment",assigned="SILT-2")
     f.key("L")
     f.snap("no-auto-swap",assigned="SILT-2",contacts={"SILT-2":"LIVE","KITE-7":"LIVE"})
@@ -196,6 +236,8 @@ def tour(f,assist):
     f.end("05 conflicts and recovery")
     if assist:
         f.key("Del")
+        f.key("G")
+        f.snap("short-tap-rejected",assigned="",preview="")
         f.edge("G",True)
         f.edge("Right",True)
         time.sleep(.45)
@@ -203,19 +245,12 @@ def tour(f,assist):
         f.edge("G",False)
         s=f.snap("left-gate-rejected",assigned="",preview="")
         assert s["yaw"]>4
-        f.edge("V",True)
-        U.ShowWindow(f.hwnd,6)  # Real minimize/restore, not a posted focus notification.
-        time.sleep(.35)
-        U.ShowWindow(f.hwnd,9)
-        time.sleep(.32)
-        f.snap("focus-loss-before-release",borrow=False,preview="",pointer=False)
-        assert any(json.loads(l)["input"]=="focus out" for l in (f.out/"inputs.jsonl").read_text().splitlines())
-        f.edge("V",False)
+        # Actual OS focus transfer is exercised separately, without interrupting the video.
         f.key("W")
-        s=f.snap("drive-input",drive=10)
+        s=f.snap("drive-input",drive=40)
         assert s["position_m"][1]>0
     if assist:
-        f.key("Z","2","Down","X")
+        f.key("Z","1","Down","Enter","X")
         original=f.snap("left-context-before")
         f.edge("V",True)
         f.edge("Left",True)
@@ -226,8 +261,39 @@ def tour(f,assist):
         f.edge("V",False)
         recovered=f.snap("left-context-returned",borrow=False)
         assert all(original[k]==recovered[k] for k in ["pages","rows","focus","detail","assigned"])
+    f.key("Z","2")
+    f.edge("F",True)
+    f.panel(0,310,115)
+    f.edge("F",False)
+    f.snap("wrong-live-object",assigned="SILT-2")
+    f.key("Down","Enter")
+    f.snap("corrected-live-object",assigned="KITE-7")
     f.key("X","1","7","Tab")
     f.snap("instrument-close",zoom=True)
+    f.key("Tab","F6")
+    f.snap("pale-layout",ledger=True)
+    f.key("H")
+    f.snap("operating-card")
+
+def focus_check(f):
+    # No key release is sent between arming the loan and taking the decisive snapshot.
+    for attempt in range(4):
+        f.foreground()
+        offset=(f.out/"inputs.jsonl").stat().st_size
+        f.edge("V",True)
+        f.snap("armed-%d"%attempt)
+        U.ShowWindow(f.hwnd,6)
+        if not U.IsIconic(f.hwnd):raise RuntimeError("OS did not minimize the bench")
+        time.sleep(.50)
+        f.foreground()
+        time.sleep(.12)
+        state=f.snap("focus-return-%d"%attempt)
+        rows=[json.loads(l) for l in (f.out/"inputs.jsonl").read_bytes()[offset:].splitlines()]
+        armed=next((i for i,r in enumerate(rows) if r["input"]=="V down" and r["borrow"]),None)
+        cleared=armed is not None and any(r["input"] in ["focus out","window minimized"] and not r["borrow"] for r in rows[armed+1:])
+        f.edge("V",False)
+        if cleared and not state["borrow"]:return
+    raise RuntimeError("No measured focus exit while the loan was armed")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
@@ -235,8 +301,27 @@ if __name__=="__main__":
     p.add_argument("--width",type=int,default=1440)
     p.add_argument("--direct",action="store_true")
     p.add_argument("--movie",action="store_true")
+    p.add_argument("--exe",type=Path,help="Run the exported standalone executable")
+    p.add_argument("--sizes-only",action="store_true",help="Native small-window and click checks")
+    p.add_argument("--focus-only",action="store_true")
     a=p.parse_args()
-    flight=Flight(a.directory.resolve(),a.width,a.movie)
-    try:tour(flight,not a.direct)
+    flight=Flight(a.directory.resolve(),a.width,a.movie,a.exe)
+    try:
+        flight.foreground()
+        if a.focus_only:focus_check(flight)
+        elif a.sizes_only:
+            flight.snap("normal",fixture="A")
+            flight.key("7")
+            flight.snap("split-fault",fixture="C")
+            flight.edge("V",True)
+            flight.snap("fault-proof",borrow=True)
+            flight.edge("V",False)
+            flight.key("Tab")
+            flight.snap("instrument-close",zoom=True)
+            flight.key("Tab")
+            flight.edge("F",True)
+            flight.panel(0,325,203)
+            flight.edge("F",False)
+            flight.snap("scaled-click",assigned="KITE-7",focus=0)
+        else:tour(flight,not a.direct)
     finally:flight.close()
-

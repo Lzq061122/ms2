@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "sample_interval_s",
+    "coast_limit_s",
+    "field_of_view_deg",
+    "gate_deg",
+    "tracks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sample_interval_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "coast_limit_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "field_of_view_deg": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 180
+    },
+    "gate_deg": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "x_m",
+          "z_m",
+          "vx_mps"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x_m": {
+            "type": "number"
+          },
+          "z_m": {
+            "type": "number"
+          },
+          "vx_mps": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
