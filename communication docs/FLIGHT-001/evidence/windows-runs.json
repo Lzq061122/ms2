@@ -1,0 +1,182 @@
+{
+  "baseline": {
+    "wall_seconds": 9.509518,
+    "game_frame_ms_median": 11.115,
+    "game_frame_ms_p95": 18.2424,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1280,
+      720
+    ],
+    "shots": 0,
+    "hits": [],
+    "first_frame": 0.045,
+    "last_frame": 9.462,
+    "unique_frames": 205,
+    "sample_rate": 21.66294998407136,
+    "largest_interval": 0.132,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 9.504,
+    "peak_dbfs": -7.94,
+    "rms_dbfs": -25.37
+  },
+  "ship-forward": {
+    "wall_seconds": 9.418609,
+    "game_frame_ms_median": 11.121,
+    "game_frame_ms_p95": 11.797,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": [],
+    "first_frame": 0.034,
+    "last_frame": 9.409,
+    "unique_frames": 282,
+    "sample_rate": 29.973333333333333,
+    "largest_interval": 0.041999999999999996,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 9.418666666666667,
+    "peak_dbfs": -12.29,
+    "rms_dbfs": -28.16
+  },
+  "ship-maneuvers-repeat": {
+    "wall_seconds": 18.863897,
+    "game_frame_ms_median": 11.709,
+    "game_frame_ms_p95": 13.04505,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 3,
+    "hits": [
+      "SILT-2"
+    ],
+    "first_frame": 0.042,
+    "last_frame": 18.845,
+    "unique_frames": 563,
+    "sample_rate": 29.88884752433123,
+    "largest_interval": 0.11099999999999977,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 18.858666666666668,
+    "peak_dbfs": -6.23,
+    "rms_dbfs": -25.94
+  },
+  "ship-tour": {
+    "wall_seconds": 39.896048,
+    "game_frame_ms_median": 11.052,
+    "game_frame_ms_p95": 11.83565,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 4,
+    "hits": [
+      "SILT-2",
+      "KITE-7"
+    ],
+    "first_frame": 0.034,
+    "last_frame": 39.876,
+    "unique_frames": 1193,
+    "sample_rate": 29.918176798353496,
+    "largest_interval": 0.10000000000000142,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 39.89333333333333,
+    "peak_dbfs": -3.11,
+    "rms_dbfs": -25.27
+  },
+  "ship-views": {
+    "wall_seconds": 3.385744,
+    "game_frame_ms_median": 11.106,
+    "game_frame_ms_p95": 11.898599999999998,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": []
+  },
+  "ship-focus": {
+    "wall_seconds": 3.723234,
+    "game_frame_ms_median": 11.095,
+    "game_frame_ms_p95": 11.8644,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": []
+  },
+  "ship-flight": {
+    "wall_seconds": 16.577818,
+    "game_frame_ms_median": 33.335,
+    "game_frame_ms_p95": 33.703500000000005,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": []
+  },
+  "ship-flight120": {
+    "wall_seconds": 16.386599,
+    "game_frame_ms_median": 8.27,
+    "game_frame_ms_p95": 9.059,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": []
+  },
+  "ship-devices": {
+    "wall_seconds": 16.669412,
+    "game_frame_ms_median": 11.1035,
+    "game_frame_ms_p95": 11.8513,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": []
+  }
+}

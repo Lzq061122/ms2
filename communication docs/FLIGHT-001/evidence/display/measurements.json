@@ -1,0 +1,183 @@
+{
+  "DEV-002": {
+    "seconds": 0.91,
+    "peak_dbfs": -5.0,
+    "45_to_250_hz_rms_dbfs": -37.01,
+    "2500_to_6500_hz_rms_dbfs": -29.87
+  },
+  "FLIGHT-001": {
+    "seconds": 1.06,
+    "peak_dbfs": -6.3,
+    "45_to_250_hz_rms_dbfs": -26.8,
+    "2500_to_6500_hz_rms_dbfs": -47.18
+  },
+  "baseline_device_noise": {
+    "causal_edges": [
+      [
+        0.067,
+        "lock"
+      ],
+      [
+        1.357,
+        "cancel"
+      ],
+      [
+        3.789,
+        "lock"
+      ],
+      [
+        3.892,
+        "cancel"
+      ],
+      [
+        7.649,
+        "lock"
+      ],
+      [
+        7.904,
+        "cancel"
+      ]
+    ],
+    "master_counter": {
+      "aim": 0,
+      "brake": 1,
+      "confirm": 3,
+      "fault": 0,
+      "fire": 0,
+      "ignition": 2,
+      "impact": 0,
+      "mode": 0,
+      "reject": 0,
+      "tap": 3
+    }
+  },
+  "display": [
+    1920,
+    1080
+  ],
+  "alert_regression": {
+    "errors": [],
+    "multi_fault_peak": 2,
+    "normal_seconds": 120,
+    "tones": 4
+  },
+  "avionics_regression": {
+    "basic_contact": {
+      "count": 1,
+      "hand": "{ \"skeleton_bones\": 45, \"left_stick_m\": (0.0, 0.0, 0.0), \"right_stick_m\": (0.0, 0.0, 0.0), \"left_pedal_m\": (0.0, 0.0, 0.0), \"right_pedal_m\": (0.0, 0.0, 0.0), \"torso_offset_m\": (0.0, 0.0, 0.0), \"left_wrist\": (-0.32, 0.985, -0.071), \"right_wrist\": (0.32, 0.985, -0.071), \"left_tip\": (-0.287444, 0.972109, -0.208259), \"right_tip\": (0.287444, 0.972109, -0.208259), \"grip_error_m\": 0.00000007300049, \"pedal_error_m\": 0.00000004214685, \"touch_error_m\": 0.00000002980232, \"reach\": 0.0, \"touches\": 1, \"returns\": 1, \"busy\": false }",
+      "message": "RIGHT ARM DRIVE   /   RESTORED",
+      "page": 1
+    },
+    "contact_count": 2,
+    "contact_uv": "(0.625, 0.92)",
+    "context": [
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        false,
+        false,
+        false
+      ],
+      0
+    ],
+    "errors": [],
+    "events": [
+      "reject",
+      "borrow",
+      "return",
+      "fault",
+      "borrow",
+      "return",
+      "touch",
+      "touch",
+      "accept",
+      "fault",
+      "reject",
+      "accept",
+      "cancel",
+      "cancel",
+      "accept"
+    ],
+    "look_KITE-7": {
+      "command": "(-0.173491, 0.292284)",
+      "held": true,
+      "look": "(-0.173491, 0.292284)",
+      "preview": "",
+      "sight": "KITE-7"
+    },
+    "look_SILT-2": {
+      "command": "(-0.074878, 0.272487)",
+      "held": false,
+      "look": "(-0.074878, 0.272487)",
+      "preview": "",
+      "sight": "SILT-2"
+    },
+    "sight_on_console": "LOOK ABOVE CONSOLE   /   RETRY G"
+  },
+  "baseline_resolution": {
+    "actual_image": [
+      1920,
+      1080
+    ],
+    "logical_canvas": [
+      1280.0,
+      720.0
+    ],
+    "optical_buffer": [
+      1280,
+      720
+    ],
+    "panel_top_px": [
+      457,
+      465,
+      457
+    ]
+  },
+  "new_resolution": {
+    "actual_image": [
+      1920,
+      1080
+    ],
+    "logical_canvas": [
+      1280.0,
+      720.0
+    ],
+    "optical_buffer": [
+      1920,
+      1080
+    ],
+    "panel_top_px": [
+      457,
+      465,
+      457
+    ]
+  },
+  "devices_run_ms": {
+    "median": 11.099,
+    "p95": 11.873,
+    "number_of_frames": 1502
+  }
+}

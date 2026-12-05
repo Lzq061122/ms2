@@ -48,11 +48,12 @@ func exercise() -> void:
 		views[key] = camera
 	await ticks(50)
 	await sample("ready")
+	await sample("alternative-narrow",65.0)
 	var fitted: Transform3D = sim.frame.lens_rest
 	sim.frame.lens_rest.basis = Basis.IDENTITY
 	sim.frame.update_mounts()
 	optics.step(sim,cabin,0.0)
-	await sample("alternative-optic",65.0)
+	await sample("alternative-level")
 	sim.frame.lens_rest = fitted
 	sim.frame.update_mounts()
 	optics.step(sim,cabin,0.0)
