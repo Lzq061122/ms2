@@ -1,0 +1,787 @@
+{
+  "bounds": {
+    "min": [
+      -4.2008891105651855,
+      -3.234999656677246,
+      -8.244998931884766
+    ],
+    "max": [
+      4.2008891105651855,
+      4.8249993324279785,
+      6.6262712478637695
+    ],
+    "size": [
+      8.401778221130371,
+      8.059999465942383,
+      14.871270179748535
+    ]
+  },
+  "meshes": [
+    {
+      "name": "Pelvis rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 1104,
+      "triangles": 2156,
+      "uv_layers": [],
+      "materials": [
+        "frame",
+        "steel",
+        "slate",
+        "brass"
+      ],
+      "vertex_groups": [
+        "Pelvis"
+      ],
+      "object_origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Chassis rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 8320,
+      "triangles": 15744,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "graphite",
+        "slate",
+        "letter",
+        "signal",
+        "shell",
+        "lip",
+        "brass",
+        "steel",
+        "hot"
+      ],
+      "vertex_groups": [
+        "Chassis"
+      ],
+      "object_origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Visor rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 1136,
+      "triangles": 2216,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "slate",
+        "frame",
+        "glass",
+        "signal",
+        "graphite",
+        "shell",
+        "steel",
+        "brass"
+      ],
+      "vertex_groups": [
+        "Visor"
+      ],
+      "object_origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "UpperArm_L rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 1520,
+      "triangles": 2580,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "shell",
+        "slate",
+        "graphite",
+        "letter",
+        "brass",
+        "glass",
+        "steel"
+      ],
+      "vertex_groups": [
+        "UpperArm_L"
+      ],
+      "object_origin": [
+        -3.005000114440918,
+        -0.05999999865889549,
+        3.619999885559082
+      ]
+    },
+    {
+      "name": "ForeArm_L rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 996,
+      "triangles": 1948,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "brass",
+        "shell",
+        "slate",
+        "graphite",
+        "steel"
+      ],
+      "vertex_groups": [
+        "ForeArm_L"
+      ],
+      "object_origin": [
+        -3.375,
+        -0.03999999910593033,
+        1.0700000524520874
+      ]
+    },
+    {
+      "name": "Hand_L rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 2300,
+      "triangles": 4516,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "slate",
+        "graphite",
+        "steel",
+        "shell"
+      ],
+      "vertex_groups": [
+        "Hand_L"
+      ],
+      "object_origin": [
+        -3.4800000190734863,
+        0.3700000047683716,
+        -1.2649999856948853
+      ]
+    },
+    {
+      "name": "Thigh_L rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 576,
+      "triangles": 1128,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "slate",
+        "shell",
+        "brass",
+        "steel"
+      ],
+      "vertex_groups": [
+        "Thigh_L"
+      ],
+      "object_origin": [
+        -1.2200000286102295,
+        0.14000000059604645,
+        -2.115000009536743
+      ]
+    },
+    {
+      "name": "Shin_L rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 1120,
+      "triangles": 2192,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "steel",
+        "slate",
+        "shell",
+        "graphite",
+        "signal"
+      ],
+      "vertex_groups": [
+        "Shin_L"
+      ],
+      "object_origin": [
+        -1.2899999618530273,
+        0.4000000059604645,
+        -3.880000114440918
+      ]
+    },
+    {
+      "name": "Foot_L rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 512,
+      "triangles": 1004,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "steel",
+        "graphite",
+        "slate",
+        "brass",
+        "frame"
+      ],
+      "vertex_groups": [
+        "Foot_L"
+      ],
+      "object_origin": [
+        -1.4700000286102295,
+        -0.10999999940395355,
+        -7.210000038146973
+      ]
+    },
+    {
+      "name": "UpperArm_R rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 2104,
+      "triangles": 3024,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "shell",
+        "slate",
+        "graphite",
+        "letter",
+        "brass",
+        "steel"
+      ],
+      "vertex_groups": [
+        "UpperArm_R"
+      ],
+      "object_origin": [
+        3.005000114440918,
+        -0.05999999865889549,
+        3.619999885559082
+      ]
+    },
+    {
+      "name": "ForeArm_R rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 996,
+      "triangles": 1948,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "brass",
+        "shell",
+        "slate",
+        "graphite",
+        "steel"
+      ],
+      "vertex_groups": [
+        "ForeArm_R"
+      ],
+      "object_origin": [
+        3.375,
+        -0.03999999910593033,
+        1.0700000524520874
+      ]
+    },
+    {
+      "name": "Hand_R rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 1856,
+      "triangles": 3644,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "slate",
+        "graphite",
+        "steel",
+        "shell"
+      ],
+      "vertex_groups": [
+        "Hand_R"
+      ],
+      "object_origin": [
+        3.4800000190734863,
+        0.3700000047683716,
+        -1.2649999856948853
+      ]
+    },
+    {
+      "name": "TriggerFinger rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 444,
+      "triangles": 872,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "steel",
+        "graphite",
+        "shell"
+      ],
+      "vertex_groups": [
+        "TriggerFinger"
+      ],
+      "object_origin": [
+        3.2699999809265137,
+        0.4649999737739563,
+        -0.6610000133514404
+      ]
+    },
+    {
+      "name": "Thigh_R rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 576,
+      "triangles": 1128,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "slate",
+        "shell",
+        "brass",
+        "steel"
+      ],
+      "vertex_groups": [
+        "Thigh_R"
+      ],
+      "object_origin": [
+        1.2200000286102295,
+        0.14000000059604645,
+        -2.115000009536743
+      ]
+    },
+    {
+      "name": "Shin_R rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 1120,
+      "triangles": 2192,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "frame",
+        "steel",
+        "slate",
+        "shell",
+        "graphite",
+        "signal"
+      ],
+      "vertex_groups": [
+        "Shin_R"
+      ],
+      "object_origin": [
+        1.2899999618530273,
+        0.4000000059604645,
+        -3.880000114440918
+      ]
+    },
+    {
+      "name": "Foot_R rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 512,
+      "triangles": 1004,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "steel",
+        "graphite",
+        "slate",
+        "brass",
+        "frame"
+      ],
+      "vertex_groups": [
+        "Foot_R"
+      ],
+      "object_origin": [
+        1.4700000286102295,
+        -0.10999999940395355,
+        -7.210000038146973
+      ]
+    },
+    {
+      "name": "Emitter rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 4376,
+      "triangles": 8552,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "graphite",
+        "slate",
+        "frame",
+        "steel",
+        "shell",
+        "signal",
+        "brass",
+        "hot"
+      ],
+      "vertex_groups": [
+        "Emitter"
+      ],
+      "object_origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PulseSwitch rigid shell",
+      "parent": "Flight test rigid skeleton",
+      "parent_bone": null,
+      "vertices": 224,
+      "triangles": 440,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "graphite",
+        "brass"
+      ],
+      "vertex_groups": [
+        "PulseSwitch"
+      ],
+      "object_origin": [
+        3.683500051498413,
+        0.6349999904632568,
+        0.2549999952316284
+      ]
+    }
+  ],
+  "triangles": 56288,
+  "materials": [
+    "brass",
+    "frame",
+    "glass",
+    "graphite",
+    "hot",
+    "letter",
+    "lip",
+    "shell",
+    "signal",
+    "slate",
+    "steel"
+  ],
+  "armatures": {
+    "Flight test rigid skeleton": {
+      "bones": [
+        {
+          "name": "Pelvis",
+          "parent": null,
+          "head": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.8399999737739563
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Chassis",
+          "parent": "Pelvis",
+          "head": [
+            0.0,
+            0.0,
+            0.75
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.590000033378601
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Visor",
+          "parent": "Chassis",
+          "head": [
+            0.0,
+            -0.10999999940395355,
+            4.800000190734863
+          ],
+          "tail": [
+            0.0,
+            -0.10999999940395355,
+            5.639999866485596
+          ],
+          "constraints": []
+        },
+        {
+          "name": "UpperArm_L",
+          "parent": "Chassis",
+          "head": [
+            -2.6700000762939453,
+            -0.05000000074505806,
+            3.6500000953674316
+          ],
+          "tail": [
+            -2.6700000762939453,
+            -0.05000000074505806,
+            4.489999771118164
+          ],
+          "constraints": []
+        },
+        {
+          "name": "ForeArm_L",
+          "parent": "UpperArm_L",
+          "head": [
+            -3.3399999141693115,
+            -0.03999999910593033,
+            1.0800000429153442
+          ],
+          "tail": [
+            -3.3399999141693115,
+            -0.03999999910593033,
+            1.9199999570846558
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Hand_L",
+          "parent": "ForeArm_L",
+          "head": [
+            -3.549999952316284,
+            0.12999999523162842,
+            -1.4900000095367432
+          ],
+          "tail": [
+            -3.549999952316284,
+            0.12999999523162842,
+            -0.6499999761581421
+          ],
+          "constraints": []
+        },
+        {
+          "name": "UpperArm_R",
+          "parent": "Chassis",
+          "head": [
+            2.6700000762939453,
+            -0.05000000074505806,
+            3.6500000953674316
+          ],
+          "tail": [
+            2.6700000762939453,
+            -0.05000000074505806,
+            4.489999771118164
+          ],
+          "constraints": []
+        },
+        {
+          "name": "ForeArm_R",
+          "parent": "UpperArm_R",
+          "head": [
+            3.3399999141693115,
+            -0.03999999910593033,
+            1.0800000429153442
+          ],
+          "tail": [
+            3.3399999141693115,
+            -0.03999999910593033,
+            1.9199999570846558
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Hand_R",
+          "parent": "ForeArm_R",
+          "head": [
+            3.549999952316284,
+            0.12999999523162842,
+            -1.4900000095367432
+          ],
+          "tail": [
+            3.549999952316284,
+            0.12999999523162842,
+            -0.6499999761581421
+          ],
+          "constraints": []
+        },
+        {
+          "name": "TriggerFinger",
+          "parent": "Hand_R",
+          "head": [
+            3.440000057220459,
+            0.5299999713897705,
+            -0.6610000133514404
+          ],
+          "tail": [
+            3.440000057220459,
+            0.5299999713897705,
+            0.17900000512599945
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Emitter",
+          "parent": "Chassis",
+          "head": [
+            3.0,
+            1.0,
+            -1.0
+          ],
+          "tail": [
+            3.0,
+            1.0,
+            -0.1599999964237213
+          ],
+          "constraints": []
+        },
+        {
+          "name": "PulseSwitch",
+          "parent": "Emitter",
+          "head": [
+            3.880000114440918,
+            0.8050000071525574,
+            0.1589999943971634
+          ],
+          "tail": [
+            3.880000114440918,
+            0.8050000071525574,
+            0.9990000128746033
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Thigh_L",
+          "parent": "Pelvis",
+          "head": [
+            -1.149999976158142,
+            -0.11999999731779099,
+            -0.3499999940395355
+          ],
+          "tail": [
+            -1.149999976158142,
+            -0.11999999731779099,
+            0.49000000953674316
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Shin_L",
+          "parent": "Thigh_L",
+          "head": [
+            -1.2899999618530273,
+            0.4000000059604645,
+            -3.880000114440918
+          ],
+          "tail": [
+            -1.2899999618530273,
+            0.4000000059604645,
+            -3.0399999618530273
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Foot_L",
+          "parent": "Shin_L",
+          "head": [
+            -1.4299999475479126,
+            -0.07000000029802322,
+            -7.21999979019165
+          ],
+          "tail": [
+            -1.4299999475479126,
+            -0.07000000029802322,
+            -6.380000114440918
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Thigh_R",
+          "parent": "Pelvis",
+          "head": [
+            1.149999976158142,
+            -0.11999999731779099,
+            -0.3499999940395355
+          ],
+          "tail": [
+            1.149999976158142,
+            -0.11999999731779099,
+            0.49000000953674316
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Shin_R",
+          "parent": "Thigh_R",
+          "head": [
+            1.2899999618530273,
+            0.4000000059604645,
+            -3.880000114440918
+          ],
+          "tail": [
+            1.2899999618530273,
+            0.4000000059604645,
+            -3.0399999618530273
+          ],
+          "constraints": []
+        },
+        {
+          "name": "Foot_R",
+          "parent": "Shin_R",
+          "head": [
+            1.4299999475479126,
+            -0.07000000029802322,
+            -7.21999979019165
+          ],
+          "tail": [
+            1.4299999475479126,
+            -0.07000000029802322,
+            -6.380000114440918
+          ],
+          "constraints": []
+        }
+      ]
+    }
+  },
+  "actions": [
+    "Aim",
+    "Boost",
+    "Brake",
+    "Idle",
+    "StrafeLeft",
+    "StrafeRight",
+    "TurnLeft",
+    "TurnRight"
+  ],
+  "images": [],
+  "source": "mech.blend",
+  "sha256": "bc4cd5acce2b90e7a258c5387ab7bdfd419704a837470a8c05417b734b0e4a57",
+  "unit_scale": 1.0
+}
