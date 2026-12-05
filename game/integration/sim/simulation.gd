@@ -4,6 +4,8 @@ signal sim_event(kind: String, data: Dictionary)
 
 const Ft01 = preload("res://ft01_spec.gd")
 const Airframe = preload("res://integration/sim/airframe.gd")
+const Rx93 = preload("res://integration/sim/rx93_airframe.gd")
+const RxAllocator = preload("res://integration/sim/rx93_allocation.gd")
 const TrainingRange = preload("res://integration/sim/training_range.gd")
 const Pulse = preload("res://beam.gd")
 const DRIVE_ACCEL := Vector3(20.69, 21.38, 35.17)
@@ -13,7 +15,12 @@ const AREA_ANGLE := 0.115
 const SCAN_INTERVAL := 0.10
 
 var body := RigidBody3D.new()
-var frame := Airframe.new()
+var frame: Airframe
+var airframe_name := "FT-01"
+var camera_scale := 1.0
+var drive_accel := DRIVE_ACCEL
+var cruise_speed := CRUISE
+var turn_rate := TURN_RATE
 var arena := TrainingRange.new()
 var pulse := Pulse.new()
 var command := Vector3.ZERO
@@ -76,10 +83,12 @@ func toggle_debug() -> void:
 
 func _ready() -> void:
 	add_child(arena)
-	body.name = "FT01"
+	var use_rx93 := Rx93.available()
+	frame = Rx93.new() if use_rx93 else Airframe.new()
+	body.name = "RX93" if use_rx93 else "FT01"
+	body.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	body.mass = Ft01.MASS
 	body.inertia = Ft01.INERTIA
-	body.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	body.center_of_mass = Ft01.CENTER_OF_MASS
 	body.gravity_scale = 0
 	body.can_sleep = false
@@ -92,11 +101,24 @@ func _ready() -> void:
 	add_child(body)
 	var hull := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
-	capsule.height = Ft01.COLLISION_HEIGHT
-	capsule.radius = Ft01.COLLISION_RADIUS
+	capsule.height = 21.0 if use_rx93 else Ft01.COLLISION_HEIGHT
+	capsule.radius = 2.85 if use_rx93 else Ft01.COLLISION_RADIUS
 	hull.shape = capsule
 	body.add_child(hull)
 	body.add_child(frame)
+	if use_rx93:
+		var data: Dictionary = frame.profile
+		var rx_allocation := RxAllocator.new()
+		rx_allocation.load_profile(data)
+		allocation = rx_allocation
+		body.mass = data.mass
+		body.inertia = RxAllocator.vector(data.inertia)
+		body.center_of_mass = RxAllocator.vector(data.center)
+		airframe_name = "RX-93"
+		camera_scale = 1.65
+		drive_accel = Vector3(2.4, 1.35, 5.0)
+		cruise_speed = Vector3(18, 12, 42)
+		turn_rate = Vector3(.32, .43, .42)
 	flight_reference = body.global_basis.orthonormalized()
 	allocation.configure(frame.engines, body.center_of_mass)
 	add_child(vectors)
@@ -237,7 +259,7 @@ func _physics_process(delta: float) -> void:
 		next_scan = sim_time + SCAN_INTERVAL
 	refresh_contacts()
 	var axes := body.global_basis.orthonormalized()
-	var pilot_spin := turn * TURN_RATE
+	var pilot_spin := turn * turn_rate
 	if not pilot_spin.is_zero_approx():
 		flight_reference = (flight_reference * Basis(pilot_spin.normalized(), pilot_spin.length() * delta)).orthonormalized()
 	var limit := aim_limit()
@@ -278,7 +300,7 @@ func _physics_process(delta: float) -> void:
 	if live_aim.angle_to(Vector3.FORWARD) > limit:
 		live_aim = Vector3.FORWARD.slerp(live_aim, limit/Vector3.FORWARD.angle_to(live_aim))
 	raise_weight = move_toward(raise_weight, 1.0 if weapon_raised else 0.0, delta * (2.8 if weapon_raised else 2.0))
-	frame.rotation_load = (axes.inverse() * body.angular_velocity / TURN_RATE).limit_length()
+	frame.rotation_load = (axes.inverse() * body.angular_velocity / turn_rate).limit_length()
 	frame.steer_request = view_lead
 	frame.step(delta, axes.inverse()*acceleration, frame.rotation_load.y, live_aim, raise_weight, thrust, recoil_pulse)
 	frame.update_mounts()
@@ -304,13 +326,13 @@ func update_flight(axes: Basis, delta: float) -> void:
 	auto_braking = coupled and command.is_zero_approx() and not brake_button and body.linear_velocity.length() > 0.18
 	braking = brake_button or auto_braking
 	speed_target_active = coupled or brake_button
-	requested_velocity_world = flight_reference * (command * CRUISE) if coupled and not brake_button else Vector3.ZERO
-	var wanted := command * DRIVE_ACCEL
+	requested_velocity_world = flight_reference * (command * cruise_speed) if coupled and not brake_button else Vector3.ZERO
+	var wanted := command * drive_accel
 	if coupled or brake_button:
 		wanted = flight_reference.transposed() * (requested_velocity_world - body.linear_velocity) * 1.9
 	elif velocity_in_reference.length() >= 120.0 and wanted.dot(velocity_in_reference) > 0.0:
 		wanted -= wanted.project(velocity_in_reference)
-	requested_acceleration_world = flight_reference * wanted.clamp(-DRIVE_ACCEL, DRIVE_ACCEL)
+	requested_acceleration_world = flight_reference * wanted.clamp(-drive_accel, drive_accel)
 	requested_force_world = requested_acceleration_world * body.mass
 	var local_spin := axes.transposed() * body.angular_velocity
 	requested_moment_local = (desired_spin_local - local_spin) * body.inertia * 6.0
@@ -326,7 +348,7 @@ func update_flight(axes: Basis, delta: float) -> void:
 		net += local_force
 		body.apply_force(axes * local_force, axes * Vector3(jet.mount))
 	actual_force_world = axes * net
-	thrust = ((net / body.mass) / DRIVE_ACCEL).clamp(-Vector3.ONE,Vector3.ONE)
+	thrust = ((net / body.mass) / drive_accel).clamp(-Vector3.ONE,Vector3.ONE)
 
 func cast_line(from: Vector3, to: Vector3) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(from,to,3)
@@ -431,12 +453,12 @@ func telemetry() -> Dictionary:
 	for j in frame.engines:
 		jets.append({"id":j.id,"position":j.mount,"applied_mount":j.get("applied_mount",j.mount),"moment_local":j.get("applied_moment",Vector3.ZERO),"direction":j.force,"rated_force":j.rated,"actual_force":float(j.rated)*float(j.power),"health":j.health})
 	var parts := [
-		{"id":"hull","name":"FT-01 hull","state":"OK","value":body.linear_velocity.length(),"unit":"m/s"},
+		{"id":"hull","name":airframe_name + " hull","state":"OK","value":body.linear_velocity.length(),"unit":"m/s"},
 		{"id":"thruster","name":"Port main jet","state":"LIMIT" if thruster_fault else "OK","value":18 if thruster_fault else 100,"unit":"%"},
 		{"id":"arm","name":"Right arm drive","state":"LIMIT" if arm_fault else "OK","value":rad_to_deg(aim_limit()),"unit":"deg"},
-		{"id":"weapon","name":"Hand beam","state":"OK","value":shots,"unit":"shots"},
+		{"id":"weapon","name":"Beam rifle" if airframe_name == "RX-93" else "Hand beam","state":"OK","value":shots,"unit":"shots"},
 		{"id":"sensor","name":"Range receiver","state":"OK" if feed_enabled else "OFFLINE","value":1 if feed_enabled else 0,"unit":"link"}]
-	return {"sim_time":sim_time,"position":body.global_position,"velocity":body.linear_velocity,"acceleration":acceleration,
+	return {"airframe":airframe_name,"sim_time":sim_time,"position":body.global_position,"velocity":body.linear_velocity,"acceleration":acceleration,
 		"flight_debug":vectors.visible,"reference_forward":-flight_reference.z,"reference_up":flight_reference.y,"reference_right":flight_reference.x,
 		"attitude_goal_forward":-attitude_goal.z,"attitude_goal_up":attitude_goal.y,"hull_forward":-axes.z,"hull_up":axes.y,
 		"speed_target_active":speed_target_active,"requested_velocity_world":requested_velocity_world,"requested_acceleration_world":requested_acceleration_world,

@@ -6,3 +6,4 @@ evidence/*
 !evidence/README.md
 assets/source/quarantine/
 *.tmp
+/game/private_rx93/

@@ -75,7 +75,7 @@ func place_monitor(camera: Camera3D,sim) -> void:
 func place_full_body(camera: Camera3D,sim) -> void:
 	var basis: Basis = sim.body.global_basis.orthonormalized()
 	var pivot: Vector3 = sim.body.to_global(Vector3(0,0.2,0))
-	camera.global_position = pivot + basis * Vector3(15,6,-22)
+	camera.global_position = pivot + basis * Vector3(15,6,-22) * sim.camera_scale
 	camera.look_at(pivot,basis.y)
 	camera.fov = 48.0
 	camera.near = 0.14
@@ -88,7 +88,7 @@ func place_weapon_arm(camera: Camera3D,sim) -> void:
 	var wrist: Vector3 = rig.to_global(rig.get_bone_global_pose(sim.frame.arms[1].hand).origin)
 	var basis: Basis = sim.body.global_basis.orthonormalized()
 	var pivot := shoulder.lerp(wrist,0.63)
-	camera.global_position = pivot + basis * Vector3(5.5,4.8,-6.4)
+	camera.global_position = pivot + basis * Vector3(5.5,4.8,-6.4) * sim.camera_scale
 	camera.look_at(pivot,basis.y)
 	camera.fov = 48.0
 	camera.near = 0.14
@@ -116,7 +116,7 @@ func step(sim,cabin,delta:float) -> void:
 		var basis: Basis = sim.body.global_basis.orthonormalized()
 		var yaw_pitch := Basis(Vector3.UP,chase_orbit.x)*Basis(Vector3.RIGHT,-chase_orbit.y)
 		var pivot: Vector3 = sim.body.global_position + basis * Vector3(0,0.8,0)
-		var offset: Vector3 = basis*yaw_pitch*Vector3(0,0,26)
+		var offset: Vector3 = basis*yaw_pitch*Vector3(0,0,26 * sim.camera_scale)
 		var goal := pivot+offset
 		sensor.global_position = goal if first_chase else sensor.global_position.lerp(goal,1.-exp(-delta*9.))
 		# Use hull up to avoid a singular horizon when the player rolls beyond 90 degrees.

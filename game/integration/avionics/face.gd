@@ -1,6 +1,9 @@
 extends Node2D
 
 const TYPE = preload("res://integration/avionics/art/BarlowCondensed-SemiBold.ttf")
+const RX93_PLATE_PATH := "res://private_rx93/service_plate.png"
+var rx93_plate: Texture2D
+var rx93_rifle: Texture2D
 const PLATE = preload("res://integration/avionics/art/service_plate.png")
 const RIFLE = preload("res://integration/avionics/art/rifle.png")
 const INK := Color("#101d22")
@@ -92,15 +95,23 @@ func draw_airframe() -> void:
 	var rear: bool = part.id == "thruster"
 	var cue := key_color(part.state)
 	var rect := Rect2(13,62,178,236)
-	draw_texture_rect_region(PLATE,rect,Rect2(0,360 if rear else 0,272,360),Color("#96bebb"))
+	var airframe: String = deck.sim.airframe_name
+	var plate := PLATE
+	if airframe == "RX-93":
+		if rx93_plate == null and ResourceLoader.exists(RX93_PLATE_PATH):
+			rx93_plate = load(RX93_PLATE_PATH)
+		plate = rx93_plate
+	if plate:
+		draw_texture_rect_region(plate,rect,Rect2(0,360 if rear else 0,272,360),Color("#96bebb"))
 	for column in range(1,4):
 		var id: String = ["thruster","arm","weapon"][column-1]
 		var entry: Dictionary = deck.alert_book.get(id,{})
 		if entry.is_empty() and part.id != id:
 			continue
 		var tint := GREEN if entry.is_empty() else HOT
-		draw_texture_rect_region(PLATE,rect,Rect2(column*272,360 if rear else 0,272,360),tint)
-	label(15,317,"AFT   /   FT-01" if rear else "FRONT   /   FT-01",18,QUIET)
+		if plate:
+			draw_texture_rect_region(plate,rect,Rect2(column*272,360 if rear else 0,272,360),tint)
+	label(15,317,("AFT   /   " if rear else "FRONT   /   ") + airframe,18,QUIET)
 	if deck.detail[slot]:
 		label(219,95,str(part.name).to_upper(),36,TEXT,370)
 		label(219,151,part_value(part),50,cue,364)
@@ -124,7 +135,8 @@ func draw_airframe() -> void:
 			if deck.focus_slot==slot and not deck.borrowed:
 				fill(207,y,376,COMPONENT_H-3,BAR)
 			fill(207,y,4,COMPONENT_H-3,GREEN if deck.focus_slot==slot and not deck.borrowed else HAIR)
-		var names := {"hull":"CHASSIS","thruster":"PORT JET","arm":"RIGHT ARM","weapon":"HAND BEAM","sensor":"RECEIVER"}
+		var names := {"hull":"CHASSIS","thruster":"PORT JET","arm":"RIGHT ARM",
+			"weapon":"BEAM RIFLE" if airframe == "RX-93" else "HAND BEAM","sensor":"RECEIVER"}
 		label(220,y+31,names.get(p.id,str(p.name).to_upper()),27,TEXT,211)
 		var status: String = p.state
 		if p.state=="LIMIT":
@@ -178,8 +190,15 @@ func draw_plot() -> void:
 
 func draw_beam() -> void:
 	var s: Dictionary = deck.state
-	portrait(RIFLE,Rect2(13,61,251,95))
-	label(17,179,"HAND BEAM",27)
+	var rx93: bool = deck.sim.airframe_name == "RX-93"
+	if rx93:
+		if rx93_rifle == null and ResourceLoader.exists("res://private_rx93/rifle.png"):
+			rx93_rifle = load("res://private_rx93/rifle.png")
+		if rx93_rifle:
+			portrait(rx93_rifle,Rect2(13,61,251,95))
+	else:
+		portrait(RIFLE,Rect2(13,61,251,95))
+	label(17,179,"BEAM RIFLE" if rx93 else "HAND BEAM",27)
 	label(19,228,"%d  SHOTS" % int(s.get("shots",0)),28,QUIET)
 	label(19,268,"%d  HITS" % int(s.get("hits",0)),28,GREEN)
 	line(Vector2(268,70),Vector2(268,296),HAIR)

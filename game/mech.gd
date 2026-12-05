@@ -13,6 +13,10 @@ const PRIMARY_PALM = Ft01.PRIMARY_PALM
 const SUPPORT_PALM = Ft01.SUPPORT_PALM
 const AIM_LIMIT := 0.46
 
+var primary_grip_offset := PRIMARY_GRIP - PRIMARY_PALM
+var support_grip_offset := SUPPORT_GRIP - SUPPORT_PALM
+var muzzle_local := MUZZLE
+var two_handed := true
 var muzzle: Marker3D
 var skeleton: Skeleton3D
 var clips: Dictionary = {}
@@ -103,19 +107,27 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 	recoil = maxf(clampf(shot_pulse, 0.0, 1.0), recoil * exp(-10.0 * delta))
 	var gun := weapon_pose(lift)
 	var gun_basis := gun.basis
-	gun = limit_grip_reach(arms[1], gun, PRIMARY_GRIP - PRIMARY_PALM)
+	gun = limit_grip_reach(arms[1], gun, primary_grip_offset)
 	# The hand arrives before the end of the raise so it can brace the barrel
 	# through the last part of the motion and through recoil.
-	var support_reach := smoothstep(0.19, 0.74, lift)
-	support_weight = smoothstep(0.70, 0.94, lift)
+	var support_reach := smoothstep(0.19, 0.74, lift) if two_handed else 0.0
+	support_weight = smoothstep(0.70, 0.94, lift) if two_handed else 0.0
 	if support_reach > 0.05:
-		gun = limit_grip_reach(arms[0], gun, SUPPORT_GRIP - SUPPORT_PALM, support_reach)
-	write_global_pose(emitter_id, gun)
-	primary_error = solve_arm(arms[1], gun * (PRIMARY_GRIP - PRIMARY_PALM), gun_basis, 1.0, 1.0)
-	support_error = solve_arm(arms[0], gun * (SUPPORT_GRIP - SUPPORT_PALM), gun_basis, support_reach, -1.0)
+		gun = limit_grip_reach(arms[0], gun, support_grip_offset, support_reach)
+	pose_weapon(gun)
+	primary_error = solve_arm(arms[1], gun * primary_grip_offset, primary_hand_basis(gun_basis), 1.0, 1.0)
+	support_error = solve_arm(arms[0], gun * support_grip_offset, gun_basis, support_reach, -1.0) if two_handed else 0.0
 
-	muzzle.global_transform = skeleton.global_transform * gun * Transform3D(Basis.IDENTITY, MUZZLE)
+	muzzle.global_transform = skeleton.global_transform * gun * Transform3D(Basis.IDENTITY, muzzle_local)
 	update_nozzles(active_thrust, clampf(turn, -1.0, 1.0))
+
+
+func pose_weapon(gun: Transform3D) -> void:
+	write_global_pose(emitter_id, gun)
+
+
+func primary_hand_basis(weapon_basis: Basis) -> Basis:
+	return weapon_basis
 
 
 func weapon_pose(lift: float) -> Transform3D:

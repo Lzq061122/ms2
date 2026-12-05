@@ -44,12 +44,22 @@ def read_shells():
     return BVHTree.FromPolygons(vertices, polygons), tags, materials
 
 
-def plate(bvh, tags, materials, position):
+def ft01_part(tag, point):
+    if tag.startswith(("UpperArm_R","ForeArm_R","Hand_R","Thumb_R","Finger_R")):
+        return 3
+    if tag == "Emitter":
+        return 4
+    if tag == "Chassis" and -2.55 < point.x < -.88 and point.y < -1.55 and .62 < point.z < 3.8:
+        return 2
+    return 1
+
+
+def plate(bvh, tags, materials, position, *, center=(0,0,-.75), height=16.8, classifier=ft01_part):
     eye = Vector(position)
-    axis = (Vector((0,0,-.75)) - eye).normalized()
+    axis = (Vector(center) - eye).normalized()
     right = axis.cross(Vector((0,0,1))).normalized()
     up = right.cross(axis).normalized()
-    pitch = 16.8 / H
+    pitch = height / H
     group = np.zeros((H,W), np.uint8)
     stamp = np.zeros((H,W), np.int32)
     facing = np.zeros((H,W,3), np.float32)
@@ -61,13 +71,7 @@ def plate(bvh, tags, materials, position):
             if index is None:
                 continue
             tag = tags[index]
-            group[y,x] = 1
-            if tag.startswith(("UpperArm_R","ForeArm_R","Hand_R","Thumb_R","Finger_R")):
-                group[y,x] = 3
-            elif tag == "Emitter":
-                group[y,x] = 4
-            elif tag == "Chassis" and -2.55<p.x<-.88 and p.y < -1.55 and .62<p.z<3.8:
-                group[y,x] = 2
+            group[y,x] = classifier(tag, p)
             stamp[y,x] = materials[index]+1
             facing[y,x] = tuple(normal)
             distance[y,x] = depth
@@ -88,10 +92,11 @@ def plate(bvh, tags, materials, position):
     return cells
 
 
-bpy.ops.wm.open_mainfile(filepath=str(ROOT / "assets/source/mech.blend"))
-for obj in bpy.context.scene.objects:
-    if obj.type == "ARMATURE":
-        obj.data.pose_position = "REST"
-bpy.context.view_layer.update()
-tree, names, indices = read_shells()
-png(OUT, np.concatenate([plate(tree,names,indices,p) for p in [(6,35,4),(-6,-35,6)]],axis=0))
+if __name__ == "__main__":
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT / "assets/source/mech.blend"))
+    for obj in bpy.context.scene.objects:
+        if obj.type == "ARMATURE":
+            obj.data.pose_position = "REST"
+    bpy.context.view_layer.update()
+    tree, names, indices = read_shells()
+    png(OUT, np.concatenate([plate(tree,names,indices,p) for p in [(6,35,4),(-6,-35,6)]],axis=0))
