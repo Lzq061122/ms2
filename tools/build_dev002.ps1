@@ -1,3 +1,5 @@
+# Run from a clean checkout with Godot 4.7.2 stable and its Windows export templates.
+# Optional: -SourceRevision <commit> writes the source identity into the extracted BUILD.txt.
 [CmdletBinding()]
 param(
     [string]$OutputPath,

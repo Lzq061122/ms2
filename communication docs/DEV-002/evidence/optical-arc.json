@@ -1,0 +1,37 @@
+{
+  "forward_right_handed_camera_yaw_deg": 2.929105323254798,
+  "aft_camera_yaw_deg": 178.6546652178861,
+  "past_aft_camera_yaw_deg": -133.33707762497346,
+  "return_error_deg": 0.0,
+  "aim_input": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "chosen": [
+    "SILT-2",
+    "SILT-2",
+    "SILT-2",
+    "SILT-2"
+  ],
+  "shots": 0,
+  "crown_location_errors_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

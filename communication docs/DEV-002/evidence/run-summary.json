@@ -1,0 +1,358 @@
+{
+  "continuous": {
+    "game_frame_ms": {
+      "frames": 11546,
+      "elapsed_s": 130.462971,
+      "mean_ms": 11.299408539754028,
+      "p50_ms": 11.095,
+      "p95_ms": 17.475,
+      "p99_ms": 18.049399999999995,
+      "max_ms": 159.587
+    },
+    "image_size": [
+      1920,
+      1080
+    ],
+    "start": {
+      "engine": "4.7.2-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "wall": 2.1e-05
+    },
+    "mfd_top_edge_px": [
+      457.1,
+      464.6,
+      457.1
+    ]
+  },
+  "flight-1080": {
+    "game_frame_ms": {
+      "frames": 847,
+      "elapsed_s": 10.157932999999991,
+      "mean_ms": 11.992837072018892,
+      "p50_ms": 11.074,
+      "p95_ms": 11.796,
+      "p99_ms": 62.62025999999805,
+      "max_ms": 122.281
+    },
+    "image_size": [
+      1920,
+      1080
+    ],
+    "start": {
+      "engine": "4.7.2-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "wall": 2.1e-05
+    },
+    "mfd_top_edge_px": [
+      457.1,
+      464.6,
+      457.1
+    ]
+  },
+  "flight-720": {
+    "game_frame_ms": {
+      "frames": 867,
+      "elapsed_s": 9.909832000000018,
+      "mean_ms": 11.430025374855823,
+      "p50_ms": 11.078,
+      "p95_ms": 11.787700000000001,
+      "p99_ms": 38.86230000000017,
+      "max_ms": 67.436
+    },
+    "image_size": [
+      1280,
+      720
+    ],
+    "start": {
+      "engine": "4.7.2-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "wall": 2.1e-05
+    },
+    "mfd_top_edge_px": [
+      304.7,
+      309.7,
+      304.7
+    ]
+  },
+  "device-1080": {
+    "game_frame_ms": {
+      "frames": 1586,
+      "elapsed_s": 18.212189999999953,
+      "mean_ms": 11.483095838587642,
+      "p50_ms": 11.090499999999999,
+      "p95_ms": 11.8795,
+      "p99_ms": 13.604850000000013,
+      "max_ms": 102.294
+    },
+    "image_size": [
+      1920,
+      1080
+    ],
+    "start": {
+      "engine": "4.7.2-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "wall": 1.8e-05
+    },
+    "mfd_top_edge_px": [
+      457.1,
+      464.6,
+      457.1
+    ]
+  },
+  "audio": {
+    "channels": 2,
+    "rate_Hz": 48000,
+    "seconds": 130.464,
+    "peak_dBFS": -2.379083655243025,
+    "at_16bit_limit": 0
+  },
+  "video_capture": {
+    "gpu_readbacks": 2891,
+    "first_s": 0.03,
+    "last_s": 130.464,
+    "max_readback_interval_ms": 160,
+    "p95_readback_interval_ms": 46.0
+  },
+  "simulated_drift": [
+    {
+      "wall": 4.664699,
+      "speed": 20.0238990783691,
+      "brake_input": false
+    },
+    {
+      "wall": 5.278026,
+      "speed": 20.0238990783691,
+      "brake_input": false
+    },
+    {
+      "wall": 7.961855,
+      "speed": 0.182179495692253,
+      "brake_input": false
+    }
+  ],
+  "gun_events": [
+    {
+      "event": "hit",
+      "id": "SILT-2",
+      "index": 1,
+      "position": [
+        0.00823819637298584,
+        2.00838685035706,
+        -117.300003051758
+      ],
+      "wall": 10.484402
+    },
+    {
+      "event": "hit",
+      "id": "KITE-7",
+      "index": 2,
+      "position": [
+        10.9524402618408,
+        8.64464282989502,
+        -164.125
+      ],
+      "wall": 12.107852
+    },
+    {
+      "event": "miss",
+      "obstructed": false,
+      "position": [
+        233.760986328125,
+        -224.742065429688,
+        -836.678894042969
+      ],
+      "wall": 83.272204
+    },
+    {
+      "event": "hit",
+      "id": "KITE-7",
+      "index": 3,
+      "position": [
+        29.8698081970215,
+        7.26883220672607,
+        -164.125
+      ],
+      "wall": 87.272057
+    }
+  ],
+  "source": "78c8fbf1b0890e31211a3617315e9cc2f9d28d82",
+  "zip_sha256": "e94a613f0b329558a42f2c26b9f1e944d5baeafa53b391a20c75241fa9e048f4",
+  "exe_sha256": "4a6c5a3ee789a3de2cb75af976ca5927b325783bc2d0f27631836264375c3fbe",
+  "normal_exe_devices": {
+    "inspect_two_faults_and_restore": {
+      "normal_press_count": 8,
+      "hold_press_count": 1,
+      "context": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        1
+      ]
+    },
+    "loan_conflict_and_focus_loss": {
+      "left_game_window": true,
+      "observed_focus_lost": true
+    },
+    "early_F_release_cancels_before_contact": true,
+    "real_right_screen_touch_uv": [
+      0.891172349452972,
+      0.920248210430145
+    ],
+    "F_focus_loss": {
+      "left_game_window": true,
+      "observed_focus_lost": true
+    },
+    "short_G_does_not_replace_reference": true,
+    "G_accept_selects_without_shooting": "SILT-2",
+    "turning_away_cancels_identity": true,
+    "feed_loss_rejects_G_and_stale_list_with_identity_preserved": "SILT-2",
+    "G_focus_loss": {
+      "left_game_window": true,
+      "observed_focus_lost": true
+    },
+    "optional_shortcuts_off_and_no_unintended_shots": {
+      "shots_before": 0,
+      "shots_after": 0
+    }
+  },
+  "pose_19": {
+    "left_stick_m": [
+      0.0,
+      -0.00167042016983032,
+      -0.0614658296108246
+    ],
+    "right_stick_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "left_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pose_20": {
+    "left_stick_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_stick_m": [
+      0.0,
+      -0.0272340774536133,
+      -0.0272407233715057
+    ],
+    "left_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pose_21": {
+    "left_stick_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_stick_m": [
+      0.02597576379776,
+      -0.00272870063781738,
+      0.0
+    ],
+    "left_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_pedal_m": [
+      0.0,
+      -0.0079745352268219,
+      -0.0139554440975189
+    ]
+  },
+  "pose_22": {
+    "left_stick_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_stick_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "left_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_pedal_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "end_brake_input": false
+}

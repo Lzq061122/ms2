@@ -71,6 +71,11 @@ func run() -> void:
 	av.device_event.connect(func(kind:String): emitted.append(kind))
 	await wait_ticks(45)
 	await capture("normal")
+	if not av.sight_clear():
+		key(KEY_G)
+		check(av.preview=="" and av.message=="LOOK ABOVE CONSOLE   /   RETRY G","Sight behind a console returns the physical obstruction prompt")
+		samples["sight_on_console"]=av.message
+		key(KEY_G,false)
 	key(KEY_Z)
 	key(KEY_1)
 	key(KEY_DOWN)

@@ -1,0 +1,311 @@
+{
+  "automatic_deceleration": {
+    "busy": false,
+    "grip_error_m": 0.0000000596046447753906,
+    "left_pedal_m": "(0.0, 0.0, 0.0)",
+    "left_stick_m": "(0.0, 0.0, 0.0)",
+    "left_tip": "(-0.287444, 0.972109, -0.208259)",
+    "left_wrist": "(-0.32, 0.985, -0.071)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 0,
+    "right_pedal_m": "(0.0, 0.0, 0.0)",
+    "right_stick_m": "(0.0, 0.0, 0.0)",
+    "right_tip": "(0.287444, 0.972109, -0.208259)",
+    "right_wrist": "(0.32, 0.985, -0.071)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(0.0, 0.0, -0.01045)",
+    "touch_error_m": -1.0,
+    "touches": 0
+  },
+  "braking_boot_to_pedal_cleats_m": [
+    -0.00150004076957705,
+    -0.00150004076957705
+  ],
+  "contact_under_load": [
+    {
+      "accel_m_s2": "(-22.0, 19.0, -24.0)",
+      "accepted": true,
+      "mesh_error_m": 0.00192612956743687,
+      "screen": 0
+    },
+    {
+      "accel_m_s2": "(22.0, -19.0, 24.0)",
+      "accepted": true,
+      "mesh_error_m": 0.00192612956743687,
+      "screen": 0
+    },
+    {
+      "accel_m_s2": "(-22.0, 19.0, -24.0)",
+      "accepted": true,
+      "mesh_error_m": 0.00192605098709464,
+      "screen": 1
+    },
+    {
+      "accel_m_s2": "(22.0, -19.0, 24.0)",
+      "accepted": true,
+      "mesh_error_m": 0.00192603620234877,
+      "screen": 1
+    },
+    {
+      "accel_m_s2": "(-22.0, 19.0, -24.0)",
+      "accepted": true,
+      "mesh_error_m": 0.00192607089411467,
+      "screen": 2
+    },
+    {
+      "accel_m_s2": "(22.0, -19.0, 24.0)",
+      "accepted": true,
+      "mesh_error_m": 0.00192612956743687,
+      "screen": 2
+    }
+  ],
+  "failures": 0,
+  "final": {
+    "busy": false,
+    "grip_error_m": 0.0000000730004856563937,
+    "left_pedal_m": "(0.0, 0.0, 0.0)",
+    "left_stick_m": "(0.0, 0.0, 0.0)",
+    "left_tip": "(-0.287444, 0.972109, -0.208259)",
+    "left_wrist": "(-0.32, 0.985, -0.071)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 23,
+    "right_pedal_m": "(0.0, 0.0, 0.0)",
+    "right_stick_m": "(0.0, 0.0, 0.0)",
+    "right_tip": "(0.287444, 0.972109, -0.208259)",
+    "right_wrist": "(0.32, 0.985, -0.071)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(-0.0, 0.0, -0.0)",
+    "touch_error_m": 0.0000000298023223876953,
+    "touches": 22
+  },
+  "left_roll": {
+    "busy": false,
+    "grip_error_m": 0.0000000802452078119131,
+    "left_pedal_m": "(0.0, -0.0072, -0.0126)",
+    "left_stick_m": "(0.0, 0.0, 0.0)",
+    "left_tip": "(-0.287444, 0.972109, -0.208259)",
+    "left_wrist": "(-0.32, 0.985, -0.071)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 0,
+    "right_pedal_m": "(0.0, 0.0, 0.0)",
+    "right_stick_m": "(-0.023485, -0.002226, 0.0)",
+    "right_tip": "(0.265245, 0.966108, -0.208259)",
+    "right_wrist": "(0.294799, 0.984886, -0.071)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(0.0, 0.0, 0.0)",
+    "touch_error_m": -1.0,
+    "touches": 0
+  },
+  "manual_brake": {
+    "busy": false,
+    "grip_error_m": 0.0000000596046447753906,
+    "left_pedal_m": "(0.0, -0.008, -0.014)",
+    "left_stick_m": "(0.0, 0.0, 0.0)",
+    "left_tip": "(-0.287444, 0.972109, -0.208259)",
+    "left_wrist": "(-0.32, 0.985, -0.071)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 0,
+    "right_pedal_m": "(0.0, -0.008, -0.014)",
+    "right_stick_m": "(0.0, 0.0, 0.0)",
+    "right_tip": "(0.287444, 0.972109, -0.208259)",
+    "right_wrist": "(0.32, 0.985, -0.071)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(0.0, 0.0, -0.01045)",
+    "touch_error_m": -1.0,
+    "touches": 0
+  },
+  "multi_bone_vertices_per_material_surface": [
+    264,
+    108,
+    0,
+    0,
+    240,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rest": {
+    "busy": false,
+    "grip_error_m": 0.0000000730004856563937,
+    "left_pedal_m": "(0.0, 0.0, 0.0)",
+    "left_stick_m": "(0.0, 0.0, 0.0)",
+    "left_tip": "(-0.287444, 0.972109, -0.208259)",
+    "left_wrist": "(-0.32, 0.985, -0.071)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 0,
+    "right_pedal_m": "(0.0, 0.0, 0.0)",
+    "right_stick_m": "(0.0, 0.0, 0.0)",
+    "right_tip": "(0.287444, 0.972109, -0.208259)",
+    "right_wrist": "(0.32, 0.985, -0.071)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(0.0, 0.0, 0.0)",
+    "touch_error_m": -1.0,
+    "touches": 0
+  },
+  "rotation": {
+    "busy": false,
+    "grip_error_m": 0.0000000730004856563937,
+    "left_pedal_m": "(0.0, 0.0, 0.0)",
+    "left_stick_m": "(0.0, 0.0, 0.0)",
+    "left_tip": "(-0.287444, 0.972109, -0.208259)",
+    "left_wrist": "(-0.32, 0.985, -0.071)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 0,
+    "right_pedal_m": "(0.0, -0.0068, -0.0119)",
+    "right_stick_m": "(0.009203, 0.010502, 0.017323)",
+    "right_tip": "(0.30228, 0.992534, -0.192836)",
+    "right_wrist": "(0.320174, 0.982822, -0.052652)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(0.0, 0.0, 0.0)",
+    "touch_error_m": -1.0,
+    "touches": 0
+  },
+  "screen_contact_tests": [
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192609091755003,
+      "emissions": 1,
+      "relative": "(0.0, 0.0)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 0
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192601210437715,
+      "emissions": 1,
+      "relative": "(-0.49, -0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 0
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192610966041684,
+      "emissions": 1,
+      "relative": "(-0.49, 0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 0
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192605622578412,
+      "emissions": 1,
+      "relative": "(0.49, -0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 0
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192607624921948,
+      "emissions": 1,
+      "relative": "(0.49, 0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 0
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192605622578412,
+      "emissions": 1,
+      "relative": "(0.0, 0.0)",
+      "residual_m": 0.0000000298218516547877,
+      "screen": 1
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192608556244522,
+      "emissions": 1,
+      "relative": "(-0.49, -0.49)",
+      "residual_m": 0.0,
+      "screen": 1
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192607089411467,
+      "emissions": 1,
+      "relative": "(-0.49, 0.49)",
+      "residual_m": 0.0,
+      "screen": 1
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192608556244522,
+      "emissions": 1,
+      "relative": "(0.49, -0.49)",
+      "residual_m": 0.0,
+      "screen": 1
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192607089411467,
+      "emissions": 1,
+      "relative": "(0.49, 0.49)",
+      "residual_m": 0.0,
+      "screen": 1
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192609091755003,
+      "emissions": 1,
+      "relative": "(0.0, 0.0)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 2
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192605622578412,
+      "emissions": 1,
+      "relative": "(-0.49, -0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 2
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192607624921948,
+      "emissions": 1,
+      "relative": "(-0.49, 0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 2
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192601210437715,
+      "emissions": 1,
+      "relative": "(0.49, -0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 2
+    },
+    {
+      "accepted": true,
+      "actual_skinned_fingertip_vertex_m": 0.00192610966041684,
+      "emissions": 1,
+      "relative": "(0.49, 0.49)",
+      "residual_m": 0.0000000298023223876953,
+      "screen": 2
+    }
+  ],
+  "translation": {
+    "busy": false,
+    "grip_error_m": 0.0000000730004856563937,
+    "left_pedal_m": "(0.0, 0.0, 0.0)",
+    "left_stick_m": "(0.014876, 0.021648, -0.056094)",
+    "left_tip": "(-0.272884, 0.983854, -0.262545)",
+    "left_wrist": "(-0.304644, 1.021992, -0.129869)",
+    "pedal_error_m": 0.0000000421468477895814,
+    "reach": 0.0,
+    "returns": 0,
+    "right_pedal_m": "(0.0, 0.0, 0.0)",
+    "right_stick_m": "(0.0, 0.0, 0.0)",
+    "right_tip": "(0.287444, 0.972109, -0.208259)",
+    "right_wrist": "(0.32, 0.985, -0.071)",
+    "skeleton_bones": 45,
+    "torso_offset_m": "(0.0, 0.0, 0.009897)",
+    "touch_error_m": -1.0,
+    "touches": 0
+  }
+}

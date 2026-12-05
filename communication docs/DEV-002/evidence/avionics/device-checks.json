@@ -1,0 +1,67 @@
+{
+  "evidence": "normal client; Win32 key and mouse messages; real OS focus transitions",
+  "cases": {
+    "inspect_two_faults_and_restore": {
+      "normal_press_count": 8,
+      "hold_press_count": 1,
+      "context": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        1
+      ]
+    },
+    "loan_conflict_and_focus_loss": {
+      "left_game_window": true,
+      "observed_focus_lost": true
+    },
+    "early_F_release_cancels_before_contact": true,
+    "real_right_screen_touch_uv": [
+      0.891172349452972,
+      0.920248210430145
+    ],
+    "F_focus_loss": {
+      "left_game_window": true,
+      "observed_focus_lost": true
+    },
+    "short_G_does_not_replace_reference": true,
+    "G_accept_selects_without_shooting": "SILT-2",
+    "turning_away_cancels_identity": true,
+    "feed_loss_rejects_G_and_stale_list_with_identity_preserved": "SILT-2",
+    "G_focus_loss": {
+      "left_game_window": true,
+      "observed_focus_lost": true
+    },
+    "optional_shortcuts_off_and_no_unintended_shots": {
+      "shots_before": 0,
+      "shots_after": 0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "normal",
+    "image": "001.png",
+    "wall": 0.603722
+  },
+  {
+    "name": "port-jet-detail",
+    "image": "002.png",
+    "wall": 1.60982
+  },
+  {
+    "name": "arm-detail",
+    "image": "003.png",
+    "wall": 2.015331
+  },
+  {
+    "name": "dual-fault-receipt",
+    "image": "004.png",
+    "wall": 2.617411
+  },
+  {
+    "name": "duplicate-plot-focus",
+    "image": "005.png",
+    "wall": 5.321129
+  },
+  {
+    "name": "right-screen-touch",
+    "image": "006.png",
+    "wall": 7.734148
+  },
+  {
+    "name": "G-ready",
+    "image": "007.png",
+    "wall": 10.665703
+  },
+  {
+    "name": "expired-row-rejected",
+    "image": "008.png",
+    "wall": 14.323554
+  }
+]

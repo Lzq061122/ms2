@@ -49,6 +49,25 @@ class Client:
         assert self.hwnd and path.exists(),self.out
         time.sleep(.4)
     def edge(self,key,pressed):
+        if key=="Shift":
+            if pressed:
+                caller=ctypes.windll.kernel32.GetCurrentThreadId()
+                for _ in range(6):
+                    if USER.GetForegroundWindow()==self.hwnd:break
+                    foreground=USER.GetWindowThreadProcessId(USER.GetForegroundWindow(),None)
+                    joined=bool(foreground and foreground!=caller and USER.AttachThreadInput(caller,foreground,True))
+                    try:
+                        USER.BringWindowToTop(self.hwnd)
+                        USER.SetForegroundWindow(self.hwnd)
+                    finally:
+                        if joined:USER.AttachThreadInput(caller,foreground,False)
+                    time.sleep(.08)
+                if USER.GetForegroundWindow()!=self.hwnd:
+                    raise RuntimeError("Flight client must have focus for the physical Shift key")
+            # Windows tracks the two Shift keys outside the window message queue.
+            USER.keybd_event(0xA0,0x2A,0 if pressed else 2,0)
+            time.sleep(.07)
+            return
         v=KEYS.get(key)
         if v is None:v=ord(key)
         scan=USER.MapVirtualKeyW(v,0)
@@ -150,7 +169,7 @@ def check(g):
     time.sleep(.48);last=g.shot("drift-end")
     assert first["speed"]>2 and abs(last["speed"]-first["speed"])<.2
     g.hold(["Shift"],1.45);g.key("Tab")
-    time.sleep(.85);g.shot("braked")
+    time.sleep(.85);assert not g.shot("braked")["brake_input"]
     for key in ["PgUp","Right","Q"]:
         g.edge(key,True);time.sleep(.29);g.shot(key);g.edge(key,False)
     g.key("F5","F6");g.edge("V",True);g.shot("fault-loan");g.edge("V",False)
@@ -182,7 +201,7 @@ def tour(g):
     at(59);g.edge("V",False)
     at(61);g.key("Tab");g.hold(["W"],.75);g.shot("free-drift")
     at(65);g.edge("Shift",True);time.sleep(.26);g.shot("manual-brake");g.edge("Shift",False)
-    g.key("Tab")
+    g.key("Tab");time.sleep(.3);assert not g.state()["brake_input"]
     at(70);g.key("F3");g.shot("exterior")
     at(73);g.mouse("right",True);g.hold(["J"],2.25);g.mouse("right",False)
     at(78);g.edge("D",True);time.sleep(.39);g.shot("lateral");g.edge("D",False)
@@ -193,8 +212,9 @@ def tour(g):
     at(98);g.key("F3","F4");g.shot("side")
     at(101);g.key("F4");g.edge("W",True);time.sleep(.32);g.shot("left-controller");g.edge("W",False)
     at(104);g.edge("PgDn",True);time.sleep(.30);g.shot("right-controller");g.edge("PgDn",False)
-    at(107);g.key("F4");g.edge("Space",True);time.sleep(.32);g.shot("pedals");g.edge("Space",False)
-    at(110);g.shot("pedals-rest");g.key("F4");g.shot("front")
+    at(107);g.key("F4");g.edge("Q",True);time.sleep(.32);pedal=g.shot("pedals");g.edge("Q",False)
+    assert math.dist(pedal["cabin"]["left_pedal_m"],pedal["cabin"]["right_pedal_m"])>.01
+    at(110);rest=g.shot("pedals-rest");assert max(map(abs,rest["cabin"]["right_pedal_m"]))<.001 and not rest["brake_input"];g.key("F4");g.shot("front")
     at(114);g.key("F4");g.shot("overhead")
     at(117);g.key("F4","X","1");g.shot("cockpit-return")
     at(120);g.hold(["Ctrl","A"],.48)

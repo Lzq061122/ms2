@@ -1,0 +1,74 @@
+{
+  "basic_contact": {
+    "count": 1,
+    "hand": "{ \"skeleton_bones\": 45, \"left_stick_m\": (0.0, 0.0, 0.0), \"right_stick_m\": (0.0, 0.0, 0.0), \"left_pedal_m\": (0.0, 0.0, 0.0), \"right_pedal_m\": (0.0, 0.0, 0.0), \"torso_offset_m\": (0.0, 0.0, 0.0), \"left_wrist\": (-0.32, 0.985, -0.071), \"right_wrist\": (0.32, 0.985, -0.071), \"left_tip\": (-0.287444, 0.972109, -0.208259), \"right_tip\": (0.287444, 0.972109, -0.208259), \"grip_error_m\": 0.00000007300049, \"pedal_error_m\": 0.00000004214685, \"touch_error_m\": 0.00000002980232, \"reach\": 0.0, \"touches\": 1, \"returns\": 1, \"busy\": false }",
+    "message": "V / G SHORTCUTS   ON",
+    "page": 1
+  },
+  "contact_count": 2,
+  "contact_uv": "(0.625, 0.92)",
+  "context": [
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    0
+  ],
+  "errors": [],
+  "events": [
+    "reject",
+    "borrow",
+    "return",
+    "borrow",
+    "return",
+    "touch",
+    "touch",
+    "accept",
+    "reject",
+    "accept",
+    "cancel",
+    "cancel",
+    "accept"
+  ],
+  "look_KITE-7": {
+    "command": "(-0.21665, 0.304835)",
+    "held": true,
+    "look": "(-0.21665, 0.304835)",
+    "preview": "",
+    "sight": "KITE-7"
+  },
+  "look_SILT-2": {
+    "command": "(-0.042176, 0.283916)",
+    "held": false,
+    "look": "(-0.042176, 0.283916)",
+    "preview": "",
+    "sight": "SILT-2"
+  },
+  "sight_on_console": "LOOK ABOVE CONSOLE   /   RETRY G"
+}
