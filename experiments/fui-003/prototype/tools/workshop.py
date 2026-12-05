@@ -97,3 +97,12 @@ for _ in range(4000):
 base=Image.alpha_composite(base,wear)
 base.save(ART/"casting.png")
 
+# Each colour in the frozen ID pass identifies one visible mesh, including occlusion.
+import json
+ids = np.array(Image.open(ART/"front_id.png").convert("RGB"), dtype=float)
+key = json.loads((ART/"regions.json").read_text())["r_arm"]
+selected = np.sum((ids-key)**2, axis=2) < 160
+rgba = np.zeros((*selected.shape,4),dtype="uint8")
+rgba[selected] = [255,145,79,157]
+Image.fromarray(rgba).save(ART/"arm-lit.png")
+

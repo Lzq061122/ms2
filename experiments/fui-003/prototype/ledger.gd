@@ -13,13 +13,13 @@ static func draw(f,s,selected):
 		f.rule(18,y+14,238,y+14,muted)
 		f.box(18,y+11,2.2*float(value),5,ink)
 		for j in 11:f.rule(18+j*22,y+17,18+j*22,y+21,muted)
-	f.label(18,291,"DRIVE   %d%%"%f.deck.throttle,20,ink)
+	f.label(18,291,"THROTTLE   %d%%"%f.deck.throttle,20,ink)
 	f.rule(259,66,259,297,muted)
 	for i in 2:
 		var y=84+i*89
 		var bad=(s.parts.r_arm.value<100 if i==0 else s.parts.fin4.status!="ok")
 		if selected==i:f.box(278,y,5,67,ink)
-		f.label(294,y+21,"R / DRIVE OUTPUT" if i==0 else "04 / REMOTE LINK",18,muted)
+		f.label(294,y+21,"RIGHT ARM OUTPUT" if i==0 else "04 / REMOTE LINK",18,muted)
 		f.label(294,y+55,("%d%%"%int(s.parts.r_arm.value)) if i==0 else ("OFFLINE" if bad else "ONLINE"),33,Color("#7f3423") if bad else ink)
-	f.label(286,276,"ENTER   Inspect",19,ink)
+	f.label(282,276,"↑ ↓  Row  /  ↵  Inspect",18,ink)
 

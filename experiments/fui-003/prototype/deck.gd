@@ -21,6 +21,8 @@ var focus_slot := 1
 var faces := []
 var transforms := []
 var assisted := true
+var ledger := false
+var kite_feed := true
 var borrowed := false
 var preview := ""
 var assigned := ""
@@ -77,11 +79,12 @@ func telemetry():return cases[scenario]
 func row(i):return rows[i][pages[i]]
 func resample():
 	for t in tracks:
+		if t.id=="KITE-7" and not kite_feed:continue
 		samples[t.id]={"point":Vector2(t.x_m+t.vx_mps*clock,t.z_m),"velocity":Vector2(t.vx_mps,0),"time":clock}
 	last_sample=clock
 func validity(t):
 	var age=clock-samples[t.id].time
-	if receiving and age<=float(config.sample_interval_s)+0.02:return "LIVE"
+	if receiving and (t.id!="KITE-7" or kite_feed) and age<=float(config.sample_interval_s)+0.02:return "LIVE"
 	return "COAST" if age<float(config.coast_limit_s) else "LOST"
 func estimate(t):
 	var s=samples[t.id]
@@ -139,7 +142,7 @@ func reset_case(c):
 	scenario=c
 	if c=="D":
 		cancel_modes()
-		say("TELEMETRY RESTORED")
+		note=""
 func pointer(pos):
 	for i in 3:
 		if not faces[i].visible:continue
@@ -198,6 +201,13 @@ func _input(event):
 		receiving=not receiving
 		if receiving:resample()
 		elif preview!="":preview="";say("CANCELLED   /   SIGNAL INTERRUPTED")
+	elif k==KEY_L:
+		kite_feed=not kite_feed
+		if receiving:resample()
+		if preview=="KITE-7" and not kite_feed:
+			preview=""
+			say("CANCELLED   /   SIGNAL INTERRUPTED")
+	elif k==KEY_F6:ledger=not ledger
 	elif k==KEY_F5:
 		cancel_modes()
 		assisted=not assisted
@@ -228,7 +238,7 @@ func _input(event):
 func snapshot():
 	var contact_states={}
 	for t in tracks:contact_states[t.id]=validity(t)
-	return {"fixture":scenario,"pages":pages,"rows":rows,"detail":detail,"focus":focus_slot,"borrow":borrowed,"preview":preview,"assigned":assigned,"contacts":contact_states,"assist":assisted,"pointer":cursor,"zoom":zoom,"yaw":yaw,"drive":throttle,"position_m":[pilot.x,pilot.y],"right_arm_pct":telemetry().parts.r_arm.value,"fin04":telemetry().parts.fin4.status,"resources":[telemetry().energy,telemetry().propellant,telemetry().temp],"t":clock}
+	return {"fixture":scenario,"pages":pages,"rows":rows,"detail":detail,"focus":focus_slot,"borrow":borrowed,"preview":preview,"assigned":assigned,"contacts":contact_states,"reference_text":ref_label(),"ledger":ledger,"assist":assisted,"pointer":cursor,"zoom":zoom,"yaw":yaw,"drive":throttle,"position_m":[pilot.x,pilot.y],"right_arm_pct":telemetry().parts.r_arm.value,"fin04":telemetry().parts.fin4.status,"resources":[telemetry().energy,telemetry().propellant,telemetry().temp],"t":clock}
 func record(action):
 	if log_file:
 		var data=snapshot()
@@ -291,21 +301,31 @@ func _draw():
 			line(fx+side*a,fy-12,fx+side*a,fy+12,color,2)
 			line(fx+side*a,fy-12,fx+side*(a-5),fy-12,color,2)
 			if state=="LIVE":line(fx+side*a,fy+12,fx+side*(a-5),fy+12,color,2)
-		if selected:draw_circle(Vector2(fx,fy-22),3,color)
+		if selected:draw_colored_polygon(PackedVector2Array([Vector2(fx,fy-30),Vector2(fx+6,fy-24),Vector2(fx,fy-18),Vector2(fx-6,fy-24)]),color)
 		chip(fx+24,fy-11,t.id+("  /  EST" if state=="COAST" else ""),118 if state=="COAST" else 80,color)
 	line(696,205,708,205,HUD,2)
 	line(732,205,744,205,HUD,2)
 	line(720,210,720,216,HUD,2)
-	if preview!="":chip(609,261,"RELEASE   /   "+preview,228,AMBER)
+	if preview!="":chip(552,261,"RELEASE G   /   ASSIGN "+preview,323,AMBER)
 	elif assisted and gated()!="":chip(650,260,"G   ID CHECK",139)
-	if assigned!="":chip(65,112,"REF   "+ref_label(),228)
-	if scenario in ["B","C"]:chip(63,151,"!   %d ACTIVE" % (2 if scenario=="C" else 1),137,AMBER)
-	if clock<until:chip(539,317,note,373)
+	if assigned!="":
+		var lost=validity(chosen(assigned))=="LOST"
+		chip(65,112,"◆ REF   "+ref_label(),228,AMBER if lost else HUD)
+		if lost:
+			var available=false
+			for t in tracks:
+				if validity(t)=="LIVE":available=true
+			chip(65,146,"Z  →  2   /   ASSIGN LIVE ROW" if available else "WAITING FOR LIVE SAMPLE",258,AMBER)
+	if scenario in ["B","C"]:chip(63,183,"!   %d ACTIVE" % (2 if scenario=="C" else 1),137,AMBER)
+	if clock<until and note!="" and preview=="":chip(539,317,note,373)
 	draw_texture(CAST,Vector2.ZERO)
 	txt(510,422,"REGZ    /    SIGNAL DECK",23,Color("#d7d3b7"))
 	txt(839,422,"FT–01   •   03",19,Color("#b6b69b"))
 	draw_rect(Rect2(433,849,574,35),DARK)
-	txt(448,873,"V   BORROW         G   ID CHECK" if assisted else "DIRECT     /     PANEL CONTROL",21)
+	var hint="HOLD V   ◀   FAULTS ON LEFT" if assisted else "DIRECT     /     PANEL CONTROL"
+	if borrowed:hint="RELEASE V   /   RESTORE LEFT"
+	txt(448,873,hint,21)
 	txt(787,873,"H   KEYS      F5   A/B",18,MUTE)
+
 
 

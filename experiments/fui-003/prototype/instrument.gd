@@ -3,6 +3,8 @@ extends Node2D
 const BOLD = preload("res://art/BarlowCondensed-SemiBold.ttf")
 const LIGHT = preload("res://art/Barlow-Regular.ttf")
 const FRONT = preload("res://art/front.png")
+const ARM_MASK = preload("res://art/arm-lit.png")
+const FIXED = preload("res://art/launcher.png")
 const ARM = preload("res://art/arm.png")
 const FIN = preload("res://art/fin.png")
 const RIFLE = preload("res://art/rifle.png")
@@ -49,7 +51,7 @@ func draw_system():
 		if not arm: label(201,236,"REMOTE DATA   —" if down else "LINK VERIFIED",17,MUTED)
 		label(19,286,"BACKSPACE   Return to overview",20,CYAN)
 		return
-	if not deck.assisted:
+	if deck.ledger:
 		preload("res://ledger.gd").draw(self,s,selected)
 		return
 	gauge(18,85,"ENERGY",int(s.energy),"%",s.energy/100.)
@@ -57,18 +59,20 @@ func draw_system():
 	label(18,236,"THERMAL",16,MUTED)
 	label(18,264,"%d°C" % int(s.temp),30)
 	plate(FRONT,130,68,157,203)
-	rule(194,129,226,111,OCHRE if power<100 else CYAN,2)
-	rule(226,111,283,111,OCHRE if power<100 else CYAN,2)
+	if power<100:
+		plate(ARM_MASK,130,68,157,203)
+		rule(166,154,147,140,RED,2)
+		label(136,135,"R",18,RED)
 	for i in 2:
 		var yy=84+i*89
 		var abnormal=(power<100 if i==0 else down)
 		box(285,yy,178,76,Color("#2f3330") if abnormal else Color("#192b2a"))
 		if selected==i: box(285,yy,4,76,CYAN)
-		label(296,yy+21,"R  /  ARM" if i==0 else "04  /  REMOTE",19,MUTED)
+		label(296,yy+21,"RIGHT ARM" if i==0 else "04  /  REMOTE",19,MUTED)
 		var readout=("%d%%" % int(power)) if i==0 else ("OFFLINE" if down else "LINK OK")
 		label(296,yy+58,readout,33,RED if abnormal else PAPER)
-	label(18,296,"DRIVE   %d%%" % deck.throttle,19,CYAN)
-	label(287,274,"ENTER   Inspect row",17,MUTED)
+	label(18,296,"THROTTLE   %d%%" % deck.throttle,19,CYAN)
+	label(287,274,"↑ ↓  Row  /  ↵  Inspect",19,MUTED)
 
 func draw_slip():
 	var s=deck.telemetry()
@@ -84,7 +88,7 @@ func draw_slip():
 		label(99,y+59,value,33,RED if bad else PAPER)
 		label(272,y+33,"CAUSE UNKNOWN" if bad else "WITHIN LIMIT",20)
 		label(272,y+55,"REMOTE DATA  —" if i==1 and bad else ("DRIVE SENSOR" if i==0 else "LINK VERIFIED"),16,MUTED)
-	label(18,291,"RELEASE V   Return left display",23,CYAN)
+	label(18,291,"RELEASE V   /   BACK TO "+PAGES[deck.pages[0]],24,CYAN)
 
 func draw_plot():
 	var origin=Vector2(131,195)
@@ -110,19 +114,23 @@ func draw_plot():
 		var yy=92+i*81
 		box(249,yy,214,72,Color("#233432") if deck.row(slot)==i else INK)
 		if deck.row(slot)==i:box(249,yy,4,72,CYAN)
-		label(260,yy+29,t.id,29)
+		label(260,yy+29,"%02d  %s" % [i+1,t.id],26)
 		label(260,yy+55,status,19,c)
 		label(345,yy+55,"—" if status=="LOST" else ("%d m" % roundi(pos.length())),18,MUTED)
-		if deck.assigned==t.id:label(432,yy+27,"◆",16,CYAN)
-	label(250,277,"ENTER   Assign row",18,CYAN)
+		if deck.assigned==t.id:
+			box(401,yy+6,60,25,CYAN)
+			label(404,yy+25,"◆ REF",18,INK)
+	label(250,277,"↑ ↓  Row  /  ↵  Assign",18,CYAN)
 	label(250,298,"REF   "+deck.ref_label(),15,MUTED)
 
 func draw_stores():
 	var s=deck.telemetry()
-	label(18,86,"HAND  /  RIFLE",21)
-	plate(RIFLE,18,95,236,93)
-	label(259,119,"FIXTURE OUTPUT",16,MUTED)
-	label(259,151,"%d%%" % int(s.parts.rifle.value),33)
+	label(18,83,"HAND  /  RIFLE",19)
+	label(260,83,"MOUNT  /  LAUNCHER",19)
+	plate(RIFLE,18,87,203,51)
+	plate(FIXED,264,87,163,51)
+	label(18,160,"OUTPUT   %d%%" % int(s.parts.rifle.value),20,MUTED)
+	label(260,160,"OUTPUT   %d%%" % int(s.parts.launcher.value),20,MUTED)
 	rule(18,173,462,173,GRID)
 	label(18,200,"REMOTE ARRAY",19,MUTED)
 	for i in 6:
@@ -130,7 +138,7 @@ func draw_stores():
 		box(19+i*73,210,65,42,Color("#253935") if good else Color("#45342c"))
 		label(26+i*73,239,"%02d"%(i+1),24,CYAN if good else RED)
 		if not good:rule(54+i*73,221,74+i*73,242,RED,2)
-	label(18,284,"REF   "+deck.ref_label(),23,CYAN if deck.assigned!="" else MUTED)
+	label(18,284,"◆ REF   "+deck.ref_label(),23,OCHRE if deck.assigned!="" and deck.validity(deck.chosen(deck.assigned))!="LIVE" else CYAN if deck.assigned!="" else MUTED)
 	label(19,304,"DISPLAY LINK  /  NO FIRE COMMAND",15,MUTED)
 
 func _draw():
@@ -152,6 +160,10 @@ func _draw():
 	elif pg==0:draw_system()
 	elif pg==1:draw_plot()
 	else:draw_stores()
+	if slip:
+		box(2,316,476,42,Color("#373c2f"))
+		label(17,344,"HELD   /   L–"+PAGES[pg]+"    •    ORIGINAL PAGE SAVED",20,OCHRE)
+		return
 	for i in 3:
 		var x=i*160
 		var on=pg==i

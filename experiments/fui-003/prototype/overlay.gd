@@ -26,10 +26,11 @@ func _draw():
 		["HOLD G","Preview sighted ID. Release to accept if live"],
 		["ESC    /    TAB","Cancel temporary action   /   enlarge focused glass"],
 		["5    6    7    8","Load normal, limited, failed or restored fixture"],
-		["U    /    F5","Cut or restore sensor feed   /   toggle comparison"]
+		["U   /   L","Cut all samples   /   cut only KITE-7"],
+		["F5   /   F6","Compare controls   /   compare systems artwork"]
 	]
 	for i in entries.size():
-		var y=222+i*45
+		var y=222+i*41
 		text_at(365,y,entries[i][0],22,AQUA)
 		text_at(629,y,entries[i][1],21)
 	text_at(365,755,"H   /   CLOSE CARD",22,AQUA)
