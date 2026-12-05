@@ -1,0 +1,1102 @@
+{
+  "elevation": {
+    "size": [
+      704,
+      1176
+    ],
+    "anchors": {
+      "body_link": [
+        430,
+        372
+      ],
+      "head_pan_link": [
+        422,
+        208
+      ],
+      "head_tilt_link": [
+        374,
+        57
+      ],
+      "l_sho_pitch_link": [
+        541,
+        291
+      ],
+      "l_sho_roll_link": [
+        617,
+        376
+      ],
+      "l_el_link": [
+        663,
+        597
+      ],
+      "l_hip_yaw_link": [
+        458,
+        545
+      ],
+      "l_hip_roll_link": [
+        459,
+        627
+      ],
+      "l_hip_pitch_link": [
+        459,
+        766
+      ],
+      "l_knee_link": [
+        433,
+        958
+      ],
+      "l_ank_pitch_link": [
+        459,
+        1040
+      ],
+      "l_ank_roll_link": [
+        459,
+        1125
+      ],
+      "r_sho_pitch_link": [
+        225,
+        302
+      ],
+      "r_sho_roll_link": [
+        122,
+        346
+      ],
+      "r_el_link": [
+        52,
+        516
+      ],
+      "r_hip_yaw_link": [
+        301,
+        545
+      ],
+      "r_hip_roll_link": [
+        302,
+        626
+      ],
+      "r_hip_pitch_link": [
+        302,
+        763
+      ],
+      "r_knee_link": [
+        278,
+        956
+      ],
+      "r_ank_pitch_link": [
+        302,
+        1015
+      ],
+      "r_ank_roll_link": [
+        302,
+        1139
+      ]
+    }
+  },
+  "oblique": {
+    "size": [
+      672,
+      1176
+    ],
+    "anchors": {
+      "body_link": [
+        449,
+        341
+      ],
+      "head_pan_link": [
+        383,
+        200
+      ],
+      "head_tilt_link": [
+        427,
+        62
+      ],
+      "l_sho_pitch_link": [
+        590,
+        262
+      ],
+      "l_sho_roll_link": [
+        631,
+        404
+      ],
+      "l_el_link": [
+        611,
+        538
+      ],
+      "l_hip_yaw_link": [
+        511,
+        530
+      ],
+      "l_hip_roll_link": [
+        497,
+        605
+      ],
+      "l_hip_pitch_link": [
+        487,
+        752
+      ],
+      "l_knee_link": [
+        481,
+        911
+      ],
+      "l_ank_pitch_link": [
+        498,
+        981
+      ],
+      "l_ank_roll_link": [
+        521,
+        1089
+      ],
+      "r_sho_pitch_link": [
+        291,
+        258
+      ],
+      "r_sho_roll_link": [
+        230,
+        335
+      ],
+      "r_el_link": [
+        57,
+        503
+      ],
+      "r_hip_yaw_link": [
+        385,
+        535
+      ],
+      "r_hip_roll_link": [
+        373,
+        626
+      ],
+      "r_hip_pitch_link": [
+        369,
+        777
+      ],
+      "r_knee_link": [
+        367,
+        932
+      ],
+      "r_ank_pitch_link": [
+        382,
+        998
+      ],
+      "r_ank_roll_link": [
+        381,
+        1124
+      ]
+    }
+  },
+  "structure": {
+    "size": [
+      760,
+      1176
+    ],
+    "anchors": {
+      "head_pan_link": [
+        433,
+        72
+      ],
+      "l_sho_pitch_link": [
+        626,
+        144
+      ],
+      "l_sho_roll_link": [
+        678,
+        238
+      ],
+      "l_el_link": [
+        694,
+        452
+      ],
+      "l_hip_yaw_link": [
+        515,
+        419
+      ],
+      "l_hip_roll_link": [
+        563,
+        529
+      ],
+      "l_hip_pitch_link": [
+        551,
+        696
+      ],
+      "l_knee_link": [
+        545,
+        876
+      ],
+      "l_ank_pitch_link": [
+        564,
+        955
+      ],
+      "l_ank_roll_link": [
+        590,
+        1078
+      ],
+      "r_sho_pitch_link": [
+        329,
+        136
+      ],
+      "r_sho_roll_link": [
+        259,
+        223
+      ],
+      "r_el_link": [
+        63,
+        414
+      ],
+      "r_hip_yaw_link": [
+        374,
+        442
+      ],
+      "r_hip_roll_link": [
+        423,
+        554
+      ],
+      "r_hip_pitch_link": [
+        417,
+        725
+      ],
+      "r_knee_link": [
+        416,
+        900
+      ],
+      "r_ank_pitch_link": [
+        432,
+        975
+      ],
+      "r_ank_roll_link": [
+        431,
+        1118
+      ]
+    }
+  },
+  "arm": {
+    "size": [
+      916,
+      1176
+    ],
+    "anchors": {
+      "r_sho_pitch_link": [
+        764,
+        57
+      ],
+      "r_sho_roll_link": [
+        611,
+        277
+      ],
+      "r_el_link": [
+        156,
+        696
+      ]
+    }
+  },
+  "exploded": {
+    "size": [
+      1056,
+      1176
+    ],
+    "anchors": {
+      "r_sho_pitch_link": [
+        995,
+        161
+      ],
+      "r_sho_roll_link": [
+        657,
+        328
+      ],
+      "r_el_link": [
+        132,
+        774
+      ]
+    }
+  },
+  "cutaway": {
+    "size": [
+      672,
+      1176
+    ],
+    "anchors": {
+      "body_link-island-02": [
+        424,
+        250
+      ],
+      "body_link-island-03": [
+        509,
+        247
+      ],
+      "body_link-island-04": [
+        359,
+        268
+      ],
+      "body_link-island-05": [
+        334,
+        472
+      ],
+      "body_link-island-06": [
+        459,
+        413
+      ],
+      "body_link-island-07": [
+        457,
+        509
+      ],
+      "body_link-island-08": [
+        206,
+        267
+      ],
+      "body_link-island-09": [
+        389,
+        342
+      ],
+      "body_link-island-10": [
+        406,
+        424
+      ],
+      "body_link-island-11": [
+        593,
+        394
+      ],
+      "body_link-island-16": [
+        478,
+        309
+      ],
+      "body_link-island-17": [
+        434,
+        289
+      ],
+      "body_link-island-18": [
+        388,
+        273
+      ],
+      "body_link-island-19": [
+        479,
+        261
+      ],
+      "body_link-island-20": [
+        372,
+        445
+      ],
+      "head_pan_link": [
+        383,
+        200
+      ],
+      "head_tilt_link": [
+        427,
+        62
+      ],
+      "l_sho_pitch_link": [
+        552,
+        256
+      ],
+      "l_sho_roll_link": [
+        631,
+        404
+      ],
+      "l_el_link": [
+        611,
+        538
+      ],
+      "l_hip_yaw_link": [
+        511,
+        530
+      ],
+      "l_hip_roll_link": [
+        497,
+        605
+      ],
+      "l_hip_pitch_link": [
+        487,
+        752
+      ],
+      "l_knee_link": [
+        481,
+        911
+      ],
+      "l_ank_pitch_link": [
+        498,
+        981
+      ],
+      "l_ank_roll_link": [
+        521,
+        1089
+      ],
+      "r_sho_pitch_link": [
+        291,
+        258
+      ],
+      "r_sho_roll_link": [
+        230,
+        335
+      ],
+      "r_el_link": [
+        57,
+        503
+      ],
+      "r_hip_yaw_link": [
+        385,
+        535
+      ],
+      "r_hip_roll_link": [
+        373,
+        626
+      ],
+      "r_hip_pitch_link": [
+        369,
+        777
+      ],
+      "r_knee_link": [
+        367,
+        932
+      ],
+      "r_ank_pitch_link": [
+        382,
+        998
+      ],
+      "r_ank_roll_link": [
+        381,
+        1124
+      ]
+    }
+  },
+  "links-detail": {
+    "size": [
+      742,
+      1176
+    ],
+    "anchors": {
+      "r_sho_pitch_link": [
+        124,
+        89
+      ],
+      "r_sho_roll_link-island-00": [
+        261,
+        475
+      ],
+      "r_sho_roll_link-island-01": [
+        274,
+        236
+      ],
+      "r_sho_roll_link-island-02": [
+        374,
+        396
+      ],
+      "r_el_link-island-00": [
+        358,
+        953
+      ],
+      "r_el_link-island-01": [
+        616,
+        958
+      ]
+    }
+  },
+  "links-profile": {
+    "size": [
+      528,
+      1176
+    ],
+    "anchors": {
+      "r_sho_pitch_link": [
+        388,
+        50
+      ],
+      "r_sho_roll_link-island-00": [
+        236,
+        471
+      ],
+      "r_sho_roll_link-island-01": [
+        407,
+        259
+      ],
+      "r_sho_roll_link-island-02": [
+        335,
+        385
+      ],
+      "r_el_link-island-00": [
+        176,
+        876
+      ],
+      "r_el_link-island-01": [
+        292,
+        1006
+      ]
+    }
+  },
+  "bearing-closed": {
+    "size": [
+      992,
+      1102
+    ],
+    "anchors": {
+      "rear-flange": [
+        49,
+        229
+      ],
+      "cut-rear-flange": [
+        8,
+        361
+      ],
+      "outer-housing": [
+        643,
+        867
+      ],
+      "cut-outer-housing": [
+        273,
+        227
+      ],
+      "housing-rib-0": [
+        466,
+        994
+      ],
+      "cut-housing-rib-0": [
+        71,
+        303
+      ],
+      "housing-rib-1": [
+        515,
+        962
+      ],
+      "cut-housing-rib-1": [
+        120,
+        271
+      ],
+      "housing-rib-2": [
+        564,
+        930
+      ],
+      "cut-housing-rib-2": [
+        169,
+        239
+      ],
+      "housing-rib-3": [
+        614,
+        898
+      ],
+      "cut-housing-rib-3": [
+        217,
+        206
+      ],
+      "outer-race": [
+        214,
+        332
+      ],
+      "cut-outer-race": [
+        150,
+        445
+      ],
+      "inner-race": [
+        540,
+        726
+      ],
+      "ball-01": [
+        492,
+        840
+      ],
+      "ball-02": [
+        585,
+        775
+      ],
+      "ball-03": [
+        618,
+        768
+      ],
+      "ball-09": [
+        375,
+        284
+      ],
+      "ball-10": [
+        312,
+        330
+      ],
+      "ball-11": [
+        299,
+        350
+      ],
+      "ball-12": [
+        212,
+        436
+      ],
+      "ball-13": [
+        232,
+        516
+      ],
+      "ball-14": [
+        277,
+        622
+      ],
+      "ball-15": [
+        344,
+        719
+      ],
+      "ball-16": [
+        427,
+        795
+      ],
+      "retainer--0.055": [
+        209,
+        569
+      ],
+      "retainer-0.251": [
+        336,
+        271
+      ],
+      "cage-spacer-09": [
+        359,
+        287
+      ],
+      "cage-spacer-12": [
+        247,
+        448
+      ],
+      "cage-spacer-13": [
+        277,
+        553
+      ],
+      "cage-spacer-14": [
+        289,
+        686
+      ],
+      "cage-spacer-15": [
+        411,
+        743
+      ],
+      "cage-spacer-16": [
+        496,
+        802
+      ],
+      "faceplate": [
+        786,
+        776
+      ],
+      "cut-faceplate": [
+        385,
+        253
+      ],
+      "seal-ring": [
+        509,
+        213
+      ],
+      "cut-seal-ring": [
+        732,
+        660
+      ],
+      "hollow-spindle": [
+        193,
+        682
+      ],
+      "splined-sleeve": [
+        676,
+        407
+      ],
+      "spindle-ring-0": [
+        558,
+        556
+      ],
+      "spindle-ring-1": [
+        520,
+        442
+      ],
+      "cover-socket-1": [
+        892,
+        826
+      ],
+      "cover-socket-2": [
+        955,
+        505
+      ],
+      "cover-socket-3": [
+        699,
+        113
+      ],
+      "cover-socket-4": [
+        380,
+        42
+      ]
+    }
+  },
+  "bearing-open": {
+    "size": [
+      1250,
+      1102
+    ],
+    "anchors": {
+      "rear-flange": [
+        447,
+        1027
+      ],
+      "cut-rear-flange": [
+        38,
+        503
+      ],
+      "outer-housing": [
+        714,
+        568
+      ],
+      "cut-outer-housing": [
+        304,
+        354
+      ],
+      "housing-rib-0": [
+        458,
+        959
+      ],
+      "cut-housing-rib-0": [
+        147,
+        415
+      ],
+      "housing-rib-1": [
+        498,
+        934
+      ],
+      "cut-housing-rib-1": [
+        186,
+        390
+      ],
+      "housing-rib-2": [
+        535,
+        908
+      ],
+      "cut-housing-rib-2": [
+        223,
+        363
+      ],
+      "housing-rib-3": [
+        574,
+        883
+      ],
+      "cut-housing-rib-3": [
+        264,
+        339
+      ],
+      "outer-race": [
+        258,
+        436
+      ],
+      "cut-outer-race": [
+        205,
+        527
+      ],
+      "inner-race": [
+        546,
+        601
+      ],
+      "inner-race-leader": [
+        593,
+        759
+      ],
+      "ball-01": [
+        477,
+        837
+      ],
+      "ball-02": [
+        551,
+        785
+      ],
+      "ball-03": [
+        590,
+        777
+      ],
+      "ball-09": [
+        385,
+        398
+      ],
+      "ball-10": [
+        353,
+        413
+      ],
+      "ball-11": [
+        325,
+        450
+      ],
+      "ball-12": [
+        253,
+        520
+      ],
+      "ball-13": [
+        272,
+        581
+      ],
+      "ball-14": [
+        308,
+        666
+      ],
+      "ball-15": [
+        360,
+        741
+      ],
+      "ball-16": [
+        426,
+        801
+      ],
+      "retainer--0.055": [
+        381,
+        803
+      ],
+      "retainer-0.251": [
+        356,
+        387
+      ],
+      "cage-spacer-03": [
+        620,
+        748
+      ],
+      "cage-spacer-09": [
+        372,
+        400
+      ],
+      "cage-spacer-12": [
+        284,
+        528
+      ],
+      "cage-spacer-13": [
+        308,
+        610
+      ],
+      "cage-spacer-14": [
+        315,
+        716
+      ],
+      "cage-spacer-15": [
+        413,
+        761
+      ],
+      "cage-spacer-16": [
+        481,
+        807
+      ],
+      "faceplate": [
+        975,
+        612
+      ],
+      "cut-faceplate": [
+        660,
+        205
+      ],
+      "seal-ring": [
+        860,
+        102
+      ],
+      "cut-seal-ring": [
+        1035,
+        454
+      ],
+      "hollow-spindle": [
+        750,
+        396
+      ],
+      "splined-sleeve": [
+        1071,
+        203
+      ],
+      "spindle-ring-0": [
+        927,
+        243
+      ],
+      "spindle-ring-1": [
+        950,
+        236
+      ],
+      "cover-socket-1": [
+        1059,
+        652
+      ],
+      "cover-socket-2": [
+        1130,
+        406
+      ],
+      "cover-socket-3": [
+        910,
+        69
+      ],
+      "cover-socket-4": [
+        655,
+        34
+      ]
+    }
+  },
+  "ft-front": {
+    "size": [
+      526,
+      802
+    ],
+    "anchors": {
+      "head": [
+        239,
+        113
+      ],
+      "torso": [
+        235,
+        240
+      ],
+      "pelvis": [
+        250,
+        375
+      ],
+      "r_arm": [
+        79,
+        209
+      ],
+      "l_arm": [
+        427,
+        208
+      ],
+      "r_leg": [
+        181,
+        690
+      ],
+      "l_leg": [
+        323,
+        690
+      ],
+      "pack": [
+        147,
+        318
+      ],
+      "fin1": [
+        352,
+        51
+      ],
+      "fin2": [
+        381,
+        66
+      ],
+      "fin3": [
+        412,
+        49
+      ],
+      "fin4": [
+        440,
+        64
+      ],
+      "fin5": [
+        468,
+        78
+      ],
+      "fin6": [
+        496,
+        94
+      ]
+    }
+  },
+  "ft-frame": {
+    "size": [
+      513,
+      797
+    ],
+    "anchors": {
+      "head": [
+        246,
+        116
+      ],
+      "torso": [
+        248,
+        229
+      ],
+      "pelvis": [
+        248,
+        368
+      ],
+      "r_arm": [
+        92,
+        193
+      ],
+      "l_arm": [
+        408,
+        190
+      ],
+      "r_leg": [
+        185,
+        562
+      ],
+      "l_leg": [
+        319,
+        567
+      ],
+      "pack": [
+        159,
+        310
+      ],
+      "fin1": [
+        354,
+        15
+      ],
+      "fin2": [
+        382,
+        29
+      ],
+      "fin3": [
+        410,
+        44
+      ],
+      "fin4": [
+        438,
+        61
+      ],
+      "fin5": [
+        466,
+        76
+      ],
+      "fin6": [
+        493,
+        94
+      ]
+    }
+  },
+  "ft-arm": {
+    "size": [
+      249,
+      589
+    ],
+    "anchors": {
+      "arm": [
+        116,
+        104
+      ]
+    }
+  },
+  "ft-rifle": {
+    "size": [
+      612,
+      164
+    ],
+    "anchors": {
+      "rifle": [
+        258,
+        62
+      ]
+    }
+  },
+  "ft-launcher": {
+    "size": [
+      618,
+      174
+    ],
+    "anchors": {
+      "launcher": [
+        320,
+        74
+      ]
+    }
+  },
+  "ft-shield": {
+    "size": [
+      339,
+      611
+    ],
+    "anchors": {
+      "shield": [
+        168,
+        150
+      ]
+    }
+  },
+  "ft-fin": {
+    "size": [
+      205,
+      606
+    ],
+    "anchors": {
+      "fin": [
+        102,
+        112
+      ]
+    }
+  }
+}
