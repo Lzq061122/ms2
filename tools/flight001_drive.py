@@ -191,6 +191,12 @@ def flight_checks(g):
     g.edge("W",False)
     assert look["look"] and look["velocity"][2] < -8 and abs(look["velocity"][0]) < .20
     assert math.dist(look["angular_velocity"], [0,0,0]) < .02
+    g.key("F3")
+    exterior = g.shot("held-look-exterior")
+    g.key("F3")
+    returned = g.shot("held-look-cabin")
+    assert exterior["exterior"] and not returned["exterior"] and exterior["look"] and returned["look"]
+    assert returned["aim_input"] == look["aim_input"] and returned["weapon_mode"] == look["weapon_mode"]
     g.mouse("right",False)
     g.hold(["L"],1.5)
     time.sleep(2.0)

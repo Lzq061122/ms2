@@ -9,7 +9,8 @@ var mixer: AudioEffectRecord
 var begin_us := 0
 var last_us := 0
 var next_state := 0.0
-var last_frame := -1.0
+var next_frame := 0.0
+var writers: Array[int] = []
 var image_index := 0
 var pending_shot := false
 var done := false
@@ -91,24 +92,37 @@ func _process(_delta:float)->void:
 func after_draw()->void:
 	if done or not states:return
 	var t:=seconds()
-	var grab:=film and t-last_frame>=1.0/24.0
+	for i in range(writers.size()-1,-1,-1):
+		if WorkerThreadPool.is_task_completed(writers[i]):
+			WorkerThreadPool.wait_for_task_completion(writers[i])
+			writers.remove_at(i)
+	var grab:=film and t>=next_frame and writers.size()<5
 	if not grab and not pending_shot:return
 	var pixels:=get_viewport().get_texture().get_image()
+	var images := {}
 	if grab:
-		last_frame=t
-		pixels.save_jpg(folder.path_join("frames/%09d.jpg"%roundi(t*1000)),.87)
+		# Keep the wall-clock cadence after a slow frame; never invent an intervening sample.
+		next_frame=(floor(t*30.)+1.)/30.
+		images[folder.path_join("frames/%09d.jpg"%roundi(t*1000))]=pixels
 	for view_name in views:
 		var view_pixels:Image=views[view_name].get_viewport().get_texture().get_image()
 		var view_dir:=folder.path_join(str(view_name))
-		if grab:view_pixels.save_jpg(view_dir.path_join("%09d.jpg"%roundi(t*1000)),.90)
-		if pending_shot:view_pixels.save_png(view_dir.path_join("mark-%03d.png"%(image_index+1)))
+		if grab:images[view_dir.path_join("%09d.jpg"%roundi(t*1000))]=view_pixels
+		if pending_shot:images[view_dir.path_join("mark-%03d.png"%(image_index+1))]=view_pixels
 	if pending_shot:
 		pending_shot=false
 		image_index+=1
 		var stem=folder.path_join("%03d"%image_index)
-		pixels.save_png(stem+".png")
+		images[stem+".png"]=pixels
 		var data:=FileAccess.open(stem+".json",FileAccess.WRITE)
 		data.store_string(JSON.stringify(serial(host.snapshot())))
+	writers.append(WorkerThreadPool.add_task(save_images.bind(images)))
+
+func save_images(images:Dictionary)->void:
+	for path:String in images:
+		var img:Image=images[path]
+		if path.ends_with(".jpg"):img.save_jpg(path,.90)
+		else:img.save_png(path)
 
 func finish()->void:
 	if done or not states:return
@@ -118,6 +132,8 @@ func finish()->void:
 		mixer.set_recording_active(false)
 		var wav:=mixer.get_recording()
 		if wav:wav.save_to_wav(folder.path_join("mixer.wav"))
+	for task_id in writers:WorkerThreadPool.wait_for_task_completion(task_id)
+	writers.clear()
 	states.close()
 	events.close()
 	timing.close()

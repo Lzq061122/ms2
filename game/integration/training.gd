@@ -30,6 +30,7 @@ var flight_move := Vector3.ZERO
 var flight_turn := Vector3.ZERO
 var intent_brake := false
 var view_index := 0
+var strategy_notice_until := 0.0
 var last_mouse_delta := Vector2.ZERO
 const DIAGNOSTIC_VIEWS := ["","head","arm"]
 const INSPECTIONS := ["","side","hands","pedals","front","top"]
@@ -101,8 +102,6 @@ func device_event(kind:String) -> void:
 
 func switch_view(external:bool,inspection:String="",diagnostic:String="") -> void:
 	av.cancel_modes()
-	look=false
-	wrist=Vector2.ZERO
 	optics.chasing=external
 	optics.inspection=inspection
 	optics.diagnostic=diagnostic
@@ -172,7 +171,9 @@ func _input(event:InputEvent) -> void:
 				KEY_TAB:sim.toggle_coupled()
 				KEY_M:sim.cycle_weapon()
 				KEY_T:sim.weapon_raised=not sim.weapon_raised
-				KEY_P:sim.frame.mixed_pose=not sim.frame.mixed_pose
+				KEY_P:
+					sim.frame.mixed_pose=not sim.frame.mixed_pose
+					strategy_notice_until=sim.sim_time+2.5
 				KEY_F10:sim.toggle_debug()
 				KEY_F5:sim.set_faults(not sim.thruster_fault,sim.arm_fault)
 				KEY_F6:sim.set_faults(sim.thruster_fault,not sim.arm_fault)
@@ -262,6 +263,11 @@ func _process(delta:float)->void:
 	elif not hit_ids.has("KITE-7"):task="训练 2 / 2   命中移动靶 KITE-7"
 	else:task="两靶已命中   /   自由机动"
 	guide.tag.text="H 操作卡   ·   F3 视角      "+task
+	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
+	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
+	if not sim.weapon_raised:guide.tag.text+="   ·   枪已收束  T 举枪"
+	if sim.sim_time<strategy_notice_until:
+		guide.tag.text+="   ·   随推力调整姿态" if sim.frame.mixed_pose else "   ·   稳定战斗姿态"
 	if sim.vectors.visible:
 		var reading:Dictionary=sim.telemetry()
 		guide.tag.text+="\n青 航向　黄 期望速度　绿 实际速度　橙 加速度　紫 转速\n%.1f m/s　%.0f kN　%.1f°/s　平移/转动 %.0f%% / %.0f%%" % [

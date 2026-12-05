@@ -10,11 +10,13 @@ var head_angles := Vector2.ZERO
 var mixed_pose := true
 var vertical_load := 0.0
 var finger_id := -1
+var switch_id := -1
 var rotation_load := Vector3.ZERO
 
 func _ready() -> void:
 	super()
 	finger_id = skeleton.find_bone("TriggerFinger")
+	switch_id = skeleton.find_bone("PulseSwitch")
 	for engine in engines:
 		engine.assembly.queue_free()
 	engines.clear()
@@ -117,6 +119,9 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 		var rest := skeleton.get_bone_rest(finger_id).basis.get_rotation_quaternion()
 		var travel := lerpf(-0.32, -0.11, aim_weight) + recoil * 0.24
 		skeleton.set_bone_pose_rotation(finger_id, Quaternion(Vector3.UP, travel) * rest)
+		var switch_travel := -0.11 + recoil * 0.24
+		var switch_rest := skeleton.get_bone_rest(switch_id).basis.get_rotation_quaternion()
+		skeleton.set_bone_pose_rotation(switch_id, Quaternion(Vector3.UP,switch_travel)*switch_rest)
 
 func blend_poses() -> void:
 	var saved: Array[float] = blend.duplicate()

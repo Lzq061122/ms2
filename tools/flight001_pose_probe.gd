@@ -78,7 +78,12 @@ func exercise() -> void:
 	await ticks(10)
 	await sample("brake")
 	sim.trigger()
-	await ticks(2)
+	for step_index in 8:
+		await ticks(1)
+		if sim.frame.recoil > 0.8:
+			break
+	if sim.frame.recoil < 0.8:
+		failures+=1
 	await sample("pulse")
 	optics.looking = Vector2(1.25,.17)
 	await ticks(45)
@@ -141,6 +146,18 @@ func sample(tag: String,fov_override := 0.0) -> void:
 	var finger_rest := rig.get_bone_global_rest(sim.frame.finger_id)
 	var fingertip := rig.global_transform*(finger_pose*(finger_rest.basis.inverse()*Vector3(-.44,0,.24)))
 	var tip_in_gun := emitter.affine_inverse()*fingertip
+	# Front-most point of the angled distal cylinder's end cap against the moving switch face.
+	var distal_axis := Vector3(-.10,0,.11).normalized()
+	var rim := (Vector3.BACK-distal_axis*distal_axis.z).normalized()*.067
+	var touch_point := rig.global_transform*(finger_pose*(finger_rest.basis.inverse()*(Vector3(-.44,0,.24)+rim)))
+	var paddle_pose := rig.get_bone_global_pose(sim.frame.switch_id)
+	var paddle_rest := rig.get_bone_global_rest(sim.frame.switch_id)
+	var paddle_world := rig.global_transform*paddle_pose
+	var paddle_local := paddle_rest.basis*(paddle_world.affine_inverse()*touch_point)
+	var face_center := Vector3(.487,1.159,.5355-.055)-Vector3(.88,1.159,.195)
+	var switch_error := paddle_local - face_center
+	if sim.raise_weight >= .999 and (absf(switch_error.z)>.004 or absf(switch_error.x)>.07 or absf(switch_error.y)>.075):
+		failures+=1
 	var piston: Vector3 = sim.frame.muzzle.global_position
 	var barrel_pixel := head.unproject_position(piston)/Vector2(head.get_viewport().size)
 	var chassis := rig.get_bone_global_pose(sim.frame.chassis_id).basis*rig.get_bone_global_rest(sim.frame.chassis_id).basis.inverse()
@@ -149,7 +166,7 @@ func sample(tag: String,fov_override := 0.0) -> void:
 		failures+=1
 	var turn: float = rad_to_deg(sim.frame.head_angles.x)
 	var force: Vector3 = sim.thrust
-	rows.append({"case":tag,"muzzle_uv":[barrel_pixel.x,barrel_pixel.y],"optic_fov_deg":head.fov,"trigger_tip_local":[tip_in_gun.x,tip_in_gun.y,tip_in_gun.z],"palm_contact_m":[primary_contact,support_contact],"support_weight":sim.frame.support_weight,"chassis_deg":[torso.x,torso.y,torso.z],"raise":sim.raise_weight,"grips_m":[primary,support],"head_pan_deg":turn,"shots":sim.shots,"mount_error_m":mount_error,"muzzle_error_m":face_error,"muzzle_dot":dot_axis,"thrust":[force.x,force.y,force.z],"joints":points})
+	rows.append({"case":tag,"switch_face_offset_m":[switch_error.x,switch_error.y,switch_error.z],"muzzle_uv":[barrel_pixel.x,barrel_pixel.y],"optic_fov_deg":head.fov,"trigger_tip_local":[tip_in_gun.x,tip_in_gun.y,tip_in_gun.z],"palm_contact_m":[primary_contact,support_contact],"support_weight":sim.frame.support_weight,"chassis_deg":[torso.x,torso.y,torso.z],"recoil":sim.frame.recoil,"raise":sim.raise_weight,"grips_m":[primary,support],"head_pan_deg":turn,"shots":sim.shots,"mount_error_m":mount_error,"muzzle_error_m":face_error,"muzzle_dot":dot_axis,"thrust":[force.x,force.y,force.z],"joints":points})
 	if DisplayServer.get_name()=="headless":
 		return
 	paused = true
