@@ -1,0 +1,20 @@
+{
+  "sample_interval_s": 0.2,
+  "coast_limit_s": 2.5,
+  "field_of_view_deg": 78,
+  "gate_deg": 4,
+  "tracks": [
+    {
+      "id": "SILT-2",
+      "x_m": -280,
+      "z_m": 840,
+      "vx_mps": 0
+    },
+    {
+      "id": "KITE-7",
+      "x_m": 0,
+      "z_m": 690,
+      "vx_mps": 0.16
+    }
+  ]
+}
