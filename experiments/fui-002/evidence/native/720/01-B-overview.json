@@ -1,0 +1,104 @@
+{
+  "case": "B",
+  "engine": "4.7.2-stable (steam)",
+  "fixture": {
+    "energy": 91.0,
+    "parts": {
+      "fin1": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin2": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin3": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin4": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin5": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin6": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "head": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "l_arm": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "l_leg": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "launcher": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "pack": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "pelvis": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "r_arm": {
+        "effect": "Output limited",
+        "status": "limited",
+        "value": 62.0
+      },
+      "r_leg": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "rifle": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "shield": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "torso": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      }
+    },
+    "propellant": 85.0,
+    "temp": 57.0
+  },
+  "layers": 78,
+  "mouse": [],
+  "page": "overview",
+  "pixels": [
+    720,
+    576
+  ],
+  "selected": ""
+}

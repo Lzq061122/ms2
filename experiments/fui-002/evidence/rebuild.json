@@ -1,0 +1,38 @@
+{
+  "mechanical/link-architecture.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  },
+  "mechanical/rolling-contact.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  },
+  "mechanical/field-equipment.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  },
+  "graphics/plate-r2.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  },
+  "composition/final/atlas-B.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  },
+  "composition/final/atlas-C.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  },
+  "composition/final/bearing-B.png": {
+    "max_channel_delta": 1,
+    "different_pixels": 1
+  },
+  "composition/final/bearing-C.png": {
+    "max_channel_delta": 1,
+    "different_pixels": 1
+  },
+  "dynamic/sheet-0.png": {
+    "max_channel_delta": 0,
+    "different_pixels": 0
+  }
+}

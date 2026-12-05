@@ -1,0 +1,30 @@
+{
+  "1280": {
+    "actual_size": [
+      1280,
+      1024
+    ],
+    "mean_absolute_rgb_error_0_255": 0.02042,
+    "fraction_pixels_any_channel_error_above_8": 2.14e-05
+  },
+  "720": {
+    "actual_size": [
+      720,
+      576
+    ],
+    "mean_absolute_rgb_error_0_255": 2.51053,
+    "fraction_pixels_any_channel_error_above_8": 0.0956718
+  },
+  "480": {
+    "actual_size": [
+      480,
+      384
+    ],
+    "mean_absolute_rgb_error_0_255": 4.03797,
+    "fraction_pixels_any_channel_error_above_8": 0.1460232
+  },
+  "film": {
+    "captures": 325,
+    "elapsed_seconds": 12.09
+  }
+}

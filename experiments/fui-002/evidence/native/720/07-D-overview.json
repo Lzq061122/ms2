@@ -1,0 +1,137 @@
+{
+  "case": "D",
+  "engine": "4.7.2-stable (steam)",
+  "fixture": {
+    "energy": 96.0,
+    "parts": {
+      "fin1": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin2": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin3": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin4": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin5": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "fin6": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "head": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "l_arm": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "l_leg": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "launcher": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "pack": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "pelvis": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "r_arm": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "r_leg": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "rifle": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "shield": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      },
+      "torso": {
+        "effect": "Nominal",
+        "status": "ok",
+        "value": 100.0
+      }
+    },
+    "propellant": 88.0,
+    "temp": 43.0
+  },
+  "layers": 78,
+  "mouse": [
+    [
+      4596,
+      "C",
+      "detail",
+      "r_el_link",
+      136.888885498047,
+      465.777770996094
+    ],
+    [
+      6598,
+      "C",
+      "detail",
+      "fin4",
+      1139.55554199219,
+      529.777770996094
+    ],
+    [
+      7982,
+      "C",
+      "structure",
+      "",
+      1020.44445800781,
+      37.3333320617676
+    ],
+    [
+      9363,
+      "C",
+      "overview",
+      "",
+      920.888916015625,
+      37.3333320617676
+    ]
+  ],
+  "page": "overview",
+  "pixels": [
+    720,
+    576
+  ],
+  "selected": ""
+}
