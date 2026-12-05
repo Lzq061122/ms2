@@ -307,7 +307,7 @@ func handle_key(keycode: int, pressed: bool) -> bool:
 	if keycode == KEY_F8 and pressed:
 		cancel_modes()
 		assists_enabled = not assists_enabled
-		notice("V / G SHORTCUTS   " + ("ON" if assists_enabled else "OFF"))
+		notice("V / Y SHORTCUTS   " + ("ON" if assists_enabled else "OFF"))
 		return true
 	if keycode == KEY_V:
 		if not pressed:
@@ -318,7 +318,7 @@ func handle_key(keycode: int, pressed: bool) -> bool:
 			loan_type = "STATUS" if active_faults().is_empty() else "FAULTS"
 			device_event.emit("borrow")
 		return true
-	if keycode == KEY_G:
+	if keycode == KEY_Y:
 		if not pressed:
 			_end_preview(true)
 			id_held = false
@@ -331,7 +331,7 @@ func handle_key(keycode: int, pressed: bool) -> bool:
 				if not looking_at_signal():
 					notice("OUTSIDE HEAD OPTIC   /   LOOK FORWARD","reject")
 				else:
-					notice("NO LIVE ID ON SIGHT" if sight_clear() else "LOOK ABOVE CONSOLE   /   RETRY G","reject")
+					notice("NO LIVE ID ON SIGHT" if sight_clear() else "LOOK ABOVE CONSOLE   /   RETRY Y","reject")
 		return true
 	var commands := [KEY_Z,KEY_X,KEY_C,KEY_1,KEY_2,KEY_3,KEY_4,KEY_UP,KEY_DOWN,KEY_ENTER,KEY_KP_ENTER,KEY_BACKSPACE,KEY_DELETE,KEY_R]
 	if not keycode in commands:
@@ -410,4 +410,8 @@ func _on_contact() -> void:
 	panels[slot].ink.queue_redraw()
 
 func diagnostics() -> Dictionary:
-	return {"alerts":active_faults(),"alert_tones":alert_tones,"focus":focus_slot,"pages":pages.duplicate(),"rows":rows.duplicate(true),"detail":detail.duplicate(),"borrowed":borrowed,"loan_type":loan_type,"preview":preview,"id_held":id_held,"sight_id":sight_id(),"preview_age":preview_age,"pointer_active":pointer_active,"pending_touch":not pending_touch.is_empty(),"contact_count":contact_count,"last_touch_slot":last_touch_slot,"last_touch_uv":last_touch_uv,"assists_enabled":assists_enabled,"message":message if message_age>0 else ""}
+	var projection: Dictionary = overlay.aim_solution(state) if cockpit_visible else {}
+	# Use native-frame pixels or null in serialized diagnostics; never JSON-encode INF.
+	projection.erase("actual")
+	projection.erase("request")
+	return {"aim_projection":projection,"alerts":active_faults(),"alert_tones":alert_tones,"focus":focus_slot,"pages":pages.duplicate(),"rows":rows.duplicate(true),"detail":detail.duplicate(),"borrowed":borrowed,"loan_type":loan_type,"preview":preview,"id_held":id_held,"sight_id":sight_id(),"preview_age":preview_age,"pointer_active":pointer_active,"pending_touch":not pending_touch.is_empty(),"contact_count":contact_count,"last_touch_slot":last_touch_slot,"last_touch_uv":last_touch_uv,"assists_enabled":assists_enabled,"message":message if message_age>0 else ""}

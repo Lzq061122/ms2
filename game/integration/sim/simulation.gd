@@ -18,8 +18,15 @@ var pulse := Pulse.new()
 var command := Vector3.ZERO
 var turn := Vector3.ZERO
 var brake_button := false
-var yaw := 0.0
-var pitch := 0.0
+var independent_gun := false
+var gun_local := Vector3.FORWARD
+var normal_gun_trim := Vector3.FORWARD
+var view_lead := Vector2.ZERO
+var aim_limited := false
+var pointer_overrun := 0.0
+var pointer_request_world := Vector3.FORWARD
+var muzzle_impact_point := Vector3.ZERO
+var muzzle_impact := {}
 var coupled := true
 var braking := false
 var auto_braking := false
@@ -105,9 +112,70 @@ func set_controls(translation: Vector3, rotation_command: Vector3, brake: bool) 
 	turn = rotation_command.limit_length()
 	brake_button = brake
 
-func set_aim(new_yaw: float, new_pitch: float) -> void:
-	yaw = clampf(new_yaw, -1.45, 1.45)
-	pitch = clampf(new_pitch, -1.25, 1.25)
+func direction_angles(direction: Vector3) -> Vector2:
+	return Vector2(atan2(-direction.x,-direction.z), asin(clampf(direction.y,-1.0,1.0)))
+
+func pointer_angles() -> Vector2:
+	var local := gun_local if independent_gun else body.global_basis.transposed() * (flight_reference * normal_gun_trim)
+	return direction_angles(local.normalized())
+
+func pointing(angles: Vector2) -> Vector3:
+	return Vector3(-sin(angles.x)*cos(angles.y),sin(angles.y),-cos(angles.x)*cos(angles.y))
+
+func in_cone(direction: Vector3, limit: float) -> Vector3:
+	var angle := Vector3.FORWARD.angle_to(direction)
+	if angle <= limit:
+		return direction
+	var side := Vector3(direction.x,direction.y,0)
+	if side.length_squared() < 0.00000001:
+		side = Vector3.RIGHT
+	return Vector3.FORWARD * cos(limit) + side.normalized() * sin(limit)
+
+func toggle_pointer_mode() -> void:
+	var muzzle := -frame.muzzle.global_basis.z.normalized()
+	independent_gun = not independent_gun
+	if independent_gun:
+		gun_local = in_cone(body.global_basis.transposed() * muzzle, aim_limit())
+	else:
+		normal_gun_trim = (flight_reference.transposed() * muzzle).normalized()
+	aim_limited = false
+	pointer_overrun = 0.0
+	desired_world = muzzle
+	pointer_request_world = muzzle
+	cancel_trigger()
+	sim_event.emit("mode", {"independent_aim":independent_gun})
+
+func apply_pointer(delta_angles: Vector2) -> void:
+	if delta_angles.is_zero_approx():
+		return
+	if independent_gun:
+		var angles := (direction_angles(gun_local) + delta_angles).clamp(Vector2(-1.55,-1.55),Vector2(1.55,1.55))
+		var request := pointing(angles)
+		var excess := Vector3.FORWARD.angle_to(request) - aim_limit()
+		pointer_overrun = minf(deg_to_rad(4.0),pointer_overrun + excess) if excess > 0.0 else 0.0
+		gun_local = in_cone(request,aim_limit())
+		return
+	var change := (Basis(Vector3.UP,delta_angles.x) * Basis(Vector3.RIGHT,delta_angles.y)).get_rotation_quaternion()
+	var forward := -body.global_basis.z.normalized()
+	var target := flight_reference * Basis(change)
+	# Discard input beyond the available lead instead of saving a queue of future turns.
+	var bound := maxf(deg_to_rad(38.0), forward.angle_to(-flight_reference.z))
+	if forward.angle_to(-target.z) > bound:
+		var low := 0.0
+		var high := 1.0
+		for i in 10:
+			var mid := (low+high)*0.5
+			var intermediate := flight_reference * Basis(Quaternion.IDENTITY.slerp(change,mid))
+			if forward.angle_to(-intermediate.z) <= bound:
+				low = mid
+			else:
+				high = mid
+		target = flight_reference * Basis(Quaternion.IDENTITY.slerp(change,low))
+	flight_reference = target.orthonormalized()
+	# The off-centre gun captured on exit recentres only through subsequent pointer travel.
+	var offset := Vector3.FORWARD.angle_to(normal_gun_trim)
+	if offset > 0.00001:
+		normal_gun_trim = in_cone(normal_gun_trim,maxf(0.0,offset - delta_angles.length() * 0.72))
 
 func get_sensor_pose() -> Transform3D:
 	return frame.lens.global_transform if frame.lens.is_inside_tree() else body.global_transform
@@ -171,16 +239,27 @@ func _physics_process(delta: float) -> void:
 	var pilot_spin := turn * TURN_RATE
 	if not pilot_spin.is_zero_approx():
 		flight_reference = (flight_reference * Basis(pilot_spin.normalized(), pilot_spin.length() * delta)).orthonormalized()
-	var aim_in_reference := Vector3(-sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch))
-	desired_world = flight_reference * aim_in_reference
-	var relative_aim := axes.transposed() * desired_world
 	var limit := aim_limit()
-	var span := Vector3.FORWARD.angle_to(aim_in_reference)
-	var follow_angle := maxf(0.0, span - limit) if weapon_raised else 0.0
-	var follow := Quaternion.IDENTITY
-	if follow_angle > 0.0001:
-		follow = Quaternion(Vector3.FORWARD.cross(aim_in_reference).normalized(), follow_angle)
-	attitude_goal = flight_reference * Basis(follow)
+	if independent_gun:
+		var remaining := Vector3.FORWARD.angle_to(gun_local) - limit
+		if remaining > 0.0001:
+			pointer_overrun = minf(deg_to_rad(4.0),maxf(pointer_overrun,remaining))
+		gun_local = in_cone(gun_local,limit)
+		if Vector3.FORWARD.angle_to(gun_local) < limit-0.0002:
+			pointer_overrun = 0.0
+	var requested := axes * gun_local if independent_gun else flight_reference * normal_gun_trim
+	pointer_request_world = requested.normalized()
+	if independent_gun and pointer_overrun > 0.0:
+		# The reticle may show a short unreachable request; it never feeds a servo or a flight control.
+		var radial := Vector3(gun_local.x,gun_local.y,0).normalized()
+		var shown_angle := limit + pointer_overrun
+		pointer_request_world = axes * (Vector3.FORWARD*cos(shown_angle) + radial*sin(shown_angle))
+	var before_limit := (axes.transposed() * requested).normalized()
+	aim_limited = Vector3.FORWARD.angle_to(before_limit) >= limit - 0.0002
+	var relative_aim := in_cone(before_limit,limit)
+	desired_world = (axes * relative_aim).normalized()
+	attitude_goal = flight_reference
+	view_lead = direction_angles(in_cone(axes.transposed() * -flight_reference.z,deg_to_rad(27.0)))
 	# Absolute orientation error in hull coordinates. A stationary wrist demand has a finite end pose.
 	var error := (axes.transposed() * attitude_goal).get_rotation_quaternion().normalized()
 	if error.w < 0.0:
@@ -188,7 +267,7 @@ func _physics_process(delta: float) -> void:
 	var correction := Vector3.ZERO
 	if error.get_angle() > 0.0001:
 		correction = error.get_axis() * error.get_angle() * 2.6
-	follow_command = correction if follow_angle > 0.0 else Vector3.ZERO
+	follow_command = correction
 	desired_spin_local = (axes.transposed() * (flight_reference * pilot_spin) + correction).limit_length(1.45)
 	update_flight(axes,delta)
 	update_guidance(axes, relative_aim)
@@ -199,8 +278,14 @@ func _physics_process(delta: float) -> void:
 		live_aim = Vector3.FORWARD.slerp(live_aim, limit/Vector3.FORWARD.angle_to(live_aim))
 	raise_weight = move_toward(raise_weight, 1.0 if weapon_raised else 0.0, delta * (2.8 if weapon_raised else 2.0))
 	frame.rotation_load = (axes.inverse() * body.angular_velocity / TURN_RATE).limit_length()
+	frame.steer_request = view_lead
 	frame.step(delta, axes.inverse()*acceleration, frame.rotation_load.y, live_aim, raise_weight, thrust, recoil_pulse)
 	frame.update_mounts()
+	var origin := frame.muzzle.global_position
+	muzzle_impact_point = origin - frame.muzzle.global_basis.z.normalized() * 800.0
+	muzzle_impact = cast_line(origin,muzzle_impact_point)
+	if not muzzle_impact.is_empty():
+		muzzle_impact_point = muzzle_impact.position
 	vectors.update_vectors(self)
 	recoil_pulse = 0
 	if held_trigger:
@@ -324,11 +409,10 @@ func fire() -> void:
 	recoil_pulse = 1
 	var start := frame.muzzle.global_position
 	var axis := -frame.muzzle.global_basis.z.normalized()
-	var endpoint := start + axis * 800
-	var impact := cast_line(start,endpoint)
+	var endpoint := muzzle_impact_point
+	var impact := muzzle_impact
 	last_shot_id = ""
 	if not impact.is_empty():
-		endpoint = impact.position
 		last_shot_id = impact.collider.get_meta("track_id","")
 	pulse.fire(start,endpoint,last_shot_id != "")
 	sim_event.emit("shot", {"start":start,"end":endpoint,"axis":axis,"index":shots})
@@ -364,6 +448,7 @@ func telemetry() -> Dictionary:
 		"feed_enabled":feed_enabled,"thrusters":jets,"components":parts,"contacts":tracks.duplicate(true),
 		"reference_id":reference_id,"candidate_id":candidate_id,"lock_id":lock_id,"weapon_mode":weapon_mode,
 		"muzzle_position":frame.muzzle.global_position,"muzzle_direction":-frame.muzzle.global_basis.z.normalized(),"aim_direction":desired_world,
+		"independent_aim":independent_gun,"aim_limited":aim_limited,"view_lead":view_lead,"pointer_request_world":pointer_request_world,"muzzle_impact_point":muzzle_impact_point,
 		"assist_point":assist_point,"aim_limit":aim_limit(),"area_angle":AREA_ANGLE,"follow_command":follow_command,
 		"shots":shots,"hits":hits,"last_hit_id":last_hit_id,"last_shot_id":last_shot_id,"remote_units":[],
 		"pose":frame.sample_pose,"primary_grip_error_m":frame.primary_error,"support_grip_error_m":frame.support_error,

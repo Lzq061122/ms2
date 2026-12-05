@@ -99,7 +99,11 @@ func exercise(test: String) -> void:
 		if baseline and aim.length() > sim.aim_limit():
 			var spin: Vector3 = sim.body.basis.inverse() * sim.body.angular_velocity
 			aim -= Vector2(spin.y,spin.x) / rate
-		sim.set_aim(aim.x,aim.y)
+		if baseline:
+			sim.set_aim(aim.x,aim.y)
+		elif i == rate/2 and test in ["side_aim_W","within_wrist_W"]:
+			sim.toggle_pointer_mode()
+			sim.apply_pointer(aim-sim.pointer_angles())
 		sim.set_controls(move,turn,brake)
 		var axes: Basis = sim.body.global_basis.orthonormalized()
 		var forward: Vector3 = -axes.z if baseline else -sim.flight_reference.z
@@ -154,7 +158,7 @@ func exercise(test: String) -> void:
 			check(test+" forward",last_velocity.dot(direction) > 35 and direction_error < deg_to_rad(0.4))
 			check(test+" uncommanded spin",rad_to_deg(accumulated) < 0.6)
 		if test == "side_aim_W":
-			check("bounded gun follow",accumulated < deg_to_rad(55) and accumulated > deg_to_rad(15) and sim.body.angular_velocity.length() < .003 and direction_error < .01)
+			check("bounded gun only",accumulated < deg_to_rad(.6) and sim.aim_limited and sim.body.angular_velocity.length() < .003 and direction_error < .01)
 		if test == "heading_W":
 			check("intentional new 3-D course",last_forward.angle_to(direction) > .4 and direction_error < .01 and sim.body.angular_velocity.length() < .003)
 		if test == "coast_brake": check("drift then brake",coast_first.length() > 10 and coast_drift < .04 and last_velocity.length() < 3)

@@ -6,6 +6,8 @@ var port_alarm := MeshInstance3D.new()
 # The crown bearing points the actual optical glass twelve degrees below the skull reference.
 var lens_rest := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-12.0)), Vector3(0, 6.65, -1.08))
 var view_request := Vector2.ZERO
+var steer_request := Vector2.ZERO
+var steer_angles := Vector2.ZERO
 var head_angles := Vector2.ZERO
 var mixed_pose := true
 var vertical_load := 0.0
@@ -112,7 +114,14 @@ func add_jet(id: String, point: Vector3, axis: Vector3, rated: float, opening: f
 func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_weight: float, thrust: Vector3, shot_pulse: float) -> void:
 	var amount := 1.0 - exp(-delta * 6.5)
 	vertical_load = lerpf(vertical_load, thrust.y, amount)
-	head_angles = head_angles.lerp(view_request.clamp(Vector2(-1.257,-0.593),Vector2(1.257,0.733)), 1.0-exp(-delta*12.0))
+	# The helmet can lead the hull before the thrusters have rotated the body.
+	steer_angles = steer_angles.lerp(steer_request, 1.0-exp(-delta*20.0))
+	var gaze := requested_gaze(view_request)
+	var neck_goal := gaze.clamp(Vector2(-1.257,-0.593),Vector2(1.257,0.733))
+	# When the observer crosses straight aft, stay on the reached side of the neck stop.
+	if absf(gaze.x)>2.35 and absf(head_angles.x)>1.18:
+		neck_goal.x = signf(head_angles.x)*1.257
+	head_angles = head_angles.lerp(neck_goal, 1.0-exp(-delta*16.0))
 	super(delta, local_accel, turn, aim, aim_weight, thrust, shot_pulse)
 	if finger_id >= 0:
 		# The control phalanx parks alongside the housing. Only a pulse closes the final travel.
@@ -122,6 +131,12 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 		var switch_travel := -0.11 + recoil * 0.24
 		var switch_rest := skeleton.get_bone_rest(switch_id).basis.get_rotation_quaternion()
 		skeleton.set_bone_pose_rotation(switch_id, Quaternion(Vector3.UP,switch_travel)*switch_rest)
+
+func requested_gaze(independent: Vector2) -> Vector2:
+	var lead := Basis(Vector3.UP,steer_angles.x)*Basis(Vector3.RIGHT,steer_angles.y)
+	var observation := Basis(Vector3.UP,independent.x)*Basis(Vector3.RIGHT,independent.y)
+	var ray := -(lead*observation).z
+	return Vector2(atan2(-ray.x,-ray.z),asin(clampf(ray.y,-1.0,1.0)))
 
 func blend_poses() -> void:
 	var saved: Array[float] = blend.duplicate()
@@ -155,8 +170,9 @@ func weapon_pose(lift: float) -> Transform3D:
 	# The machine raises the outboard control grip alongside the crown, preserving an open sightline down the centre.
 	var high := neck + Vector3(1.33,0.62,-4.66)
 	high += Vector3(-lateral*.17 + rotation_load.y*.14,-absf(lateral)*.09 - vertical_load*.10,fore_aft*.17)
-	high.x += aim_direction.x*.46
-	high.y += aim_direction.y*.41
+	# Bring the firing hand across the chest on left traverse. On the open right, the elbow can pivot in place.
+	high.x += minf(aim_direction.x,0.0)*4.1 + maxf(aim_direction.x,0.0)*.22
+	high.y += aim_direction.y*.85
 	var direction := Vector3(.17,-.68,-1.0).normalized().slerp(aim_direction,lift)
 	var weapon_axes := Basis.looking_at(direction,Vector3.UP)
 	var cant := lerpf(-0.08,0.09,lift) + lateral*.065 - rotation_load.z*.04

@@ -8,6 +8,7 @@ var optics = Optics.new()
 var cabin = Cabin.new()
 var deck = preload("res://integration/avionics/avionics.gd").new()
 var out := ""
+var pointer_study := false
 var rows := []
 var views := {}
 var failures := 0
@@ -23,6 +24,8 @@ func ticks(count: int) -> void:
 
 func exercise() -> void:
 	for arg in OS.get_cmdline_user_args():
+		if arg=="--pointer-modes":
+			pointer_study=true
 		if arg.begins_with("--pose-output="):
 			out = arg.trim_prefix("--pose-output=")
 	if out.is_empty():
@@ -47,6 +50,10 @@ func exercise() -> void:
 		camera.make_current()
 		views[key] = camera
 	await ticks(50)
+	if pointer_study:
+		await pointer_modes()
+		finish()
+		return
 	await sample("ready")
 	await sample("alternative-narrow",65.0)
 	var fitted: Transform3D = sim.frame.lens_rest
@@ -72,7 +79,8 @@ func exercise() -> void:
 	await ticks(65)
 	await sample("coast")
 	sim.set_controls(Vector3.RIGHT,Vector3.ZERO,false)
-	sim.set_aim(-.32,.08)
+	sim.toggle_pointer_mode()
+	sim.apply_pointer(Vector2(-.32,.08))
 	await ticks(35)
 	await sample("strafe-and-aim")
 	sim.set_controls(Vector3.ZERO,Vector3.ZERO,true)
@@ -90,7 +98,7 @@ func exercise() -> void:
 	await ticks(45)
 	await sample("look-side")
 	optics.looking = Vector2.ZERO
-	sim.set_aim(0,0)
+	sim.apply_pointer(-sim.pointer_angles())
 	await ticks(70)
 	await sample("returned")
 	sim.set_controls(Vector3.UP,Vector3.ZERO,false)
@@ -111,11 +119,82 @@ func exercise() -> void:
 	await sample("raising")
 	await ticks(38)
 	await sample("raised-again")
+	finish()
+
+func finish() -> void:
 	var f := FileAccess.open(out.path_join("rig.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify(rows,"  "))
 	f.close()
 	print("POSE_REVIEW_FAILURES ",failures)
 	quit(1 if failures else 0)
+
+func pointer_modes() -> void:
+	await sample("normal-rest")
+	sim.set_controls(Vector3.FORWARD, Vector3.ZERO,false)
+	for i in 5:
+		sim.apply_pointer(Vector2(.065,.014))
+		await ticks(1)
+	await ticks(5)
+	await sample("normal-lead")
+	if sim.frame.head_angles.x <= .02:
+		failures+=1
+	var leading_head: Transform3D = sim.frame.lens.global_transform
+	var leading_reference: Basis = sim.flight_reference
+	sim.toggle_pointer_mode()
+	await sample("leading-switch")
+	if not sim.frame.lens.global_transform.is_equal_approx(leading_head) or not sim.flight_reference.is_equal_approx(leading_reference):
+		failures+=1
+	sim.toggle_pointer_mode()
+	sim.toggle_coupled()
+	sim.set_controls(Vector3.ZERO, Vector3.ZERO,false)
+	await ticks(190)
+	await sample("normal-settled")
+	var reference_before: Basis = sim.flight_reference
+	var crown_before: Transform3D = sim.frame.lens.global_transform
+	var gun_before: Transform3D = sim.frame.muzzle.global_transform
+	sim.toggle_pointer_mode()
+	if not sim.frame.lens.global_transform.is_equal_approx(crown_before) or not sim.frame.muzzle.global_transform.is_equal_approx(gun_before):
+		failures+=1
+	await sample("independent-entry")
+	var initial_head: Basis = sim.body.global_basis.inverse()*sim.frame.lens.global_basis
+	var initial_axis: Vector3 = sim.body.global_basis.inverse()*(-sim.frame.muzzle.global_basis.z)
+	sim.apply_pointer(Vector2(-.31,.04))
+	await ticks(35)
+	await sample("independent-side")
+	sim.apply_pointer(Vector2(1.1,-.09))
+	await ticks(36)
+	await sample("independent-cross-body")
+	sim.apply_pointer(Vector2(-1.6,.18))
+	await ticks(60)
+	await sample("independent-limit")
+	var head_now: Basis = sim.body.global_basis.inverse()*sim.frame.lens.global_basis
+	var axis_now: Vector3 = sim.body.global_basis.inverse()*(-sim.frame.muzzle.global_basis.z)
+	if initial_head.get_rotation_quaternion().angle_to(head_now.get_rotation_quaternion()) > deg_to_rad(.6):
+		failures+=1
+	if initial_axis.angle_to(axis_now) < .20 or not sim.flight_reference.is_equal_approx(reference_before):
+		failures+=1
+	sim.trigger()
+	for i in 8:
+		await ticks(1)
+		if sim.frame.recoil>.8: break
+	await sample("independent-pulse")
+	optics.looking=Vector2(.64,-.13)
+	await ticks(35)
+	await sample("independent-watch")
+	optics.looking=Vector2.ZERO
+	await ticks(55)
+	await sample("independent-returned")
+	crown_before=sim.frame.lens.global_transform
+	gun_before=sim.frame.muzzle.global_transform
+	sim.toggle_pointer_mode()
+	if not sim.frame.lens.global_transform.is_equal_approx(crown_before) or not sim.frame.muzzle.global_transform.is_equal_approx(gun_before):
+		failures+=1
+	await sample("normal-reentry")
+	await ticks(3)
+	await sample("normal-no-pointer")
+	sim.apply_pointer(Vector2(.15,-.06))
+	await ticks(18)
+	await sample("normal-new-command")
 
 func sample(tag: String,fov_override := 0.0) -> void:
 	optics.place_monitor(views.head,sim)
@@ -130,7 +209,8 @@ func sample(tag: String,fov_override := 0.0) -> void:
 		var at := rig.to_global(rig.get_bone_global_pose(rig.find_bone(bone)).origin)
 		var local: Vector3 = sim.body.to_local(at)
 		var pixel := head.unproject_position(at)/Vector2(head.get_viewport().size)
-		points[bone] = {"body":[local.x,local.y,local.z],"head_uv":[pixel.x,pixel.y],"behind":head.is_position_behind(at)}
+		var cabin_uv: Vector2 = deck.overlay.project(at)/deck.overlay.size
+		points[bone] = {"cockpit_uv":[cabin_uv.x,cabin_uv.y] if cabin_uv.is_finite() else null,"body":[local.x,local.y,local.z],"head_uv":[pixel.x,pixel.y],"behind":head.is_position_behind(at)}
 	var aim: Vector3 = -sim.frame.muzzle.global_basis.z
 	var emitter: Transform3D = rig.global_transform*rig.get_bone_global_pose(sim.frame.emitter_id)
 	var face_error: float = (sim.frame.muzzle.global_position - emitter*sim.frame.MUZZLE).length()
@@ -167,7 +247,11 @@ func sample(tag: String,fov_override := 0.0) -> void:
 		failures+=1
 	var turn: float = rad_to_deg(sim.frame.head_angles.x)
 	var force: Vector3 = sim.thrust
-	rows.append({"case":tag,"switch_face_offset_m":[switch_error.x,switch_error.y,switch_error.z],"muzzle_uv":[barrel_pixel.x,barrel_pixel.y],"optic_fov_deg":head.fov,"trigger_tip_local":[tip_in_gun.x,tip_in_gun.y,tip_in_gun.z],"palm_contact_m":[primary_contact,support_contact],"support_weight":sim.frame.support_weight,"chassis_deg":[torso.x,torso.y,torso.z],"recoil":sim.frame.recoil,"raise":sim.raise_weight,"grips_m":[primary,support],"head_pan_deg":turn,"shots":sim.shots,"mount_error_m":mount_error,"muzzle_error_m":face_error,"muzzle_dot":dot_axis,"thrust":[force.x,force.y,force.z],"joints":points})
+	var hull: Basis = sim.body.global_basis.orthonormalized()
+	var local_gun := hull.inverse()*aim
+	var local_sensor: Vector3 = hull.inverse()*(-tip.basis.z)
+	var angles: Vector2 = sim.pointer_angles()
+	rows.append({"case":tag,"independent_gun":sim.independent_gun,"pointer_rad":[angles.x,angles.y],"head_joint_deg":[turn,rad_to_deg(sim.frame.head_angles.y)],"sensor_axis_local":[local_sensor.x,local_sensor.y,local_sensor.z],"gun_axis_local":[local_gun.x,local_gun.y,local_gun.z],"hull_forward":[-hull.z.x,-hull.z.y,-hull.z.z],"reference_forward":[-sim.flight_reference.z.x,-sim.flight_reference.z.y,-sim.flight_reference.z.z],"switch_face_offset_m":[switch_error.x,switch_error.y,switch_error.z],"muzzle_uv":[barrel_pixel.x,barrel_pixel.y],"optic_fov_deg":head.fov,"trigger_tip_local":[tip_in_gun.x,tip_in_gun.y,tip_in_gun.z],"palm_contact_m":[primary_contact,support_contact],"support_weight":sim.frame.support_weight,"chassis_deg":[torso.x,torso.y,torso.z],"recoil":sim.frame.recoil,"raise":sim.raise_weight,"grips_m":[primary,support],"head_pan_deg":turn,"shots":sim.shots,"mount_error_m":mount_error,"muzzle_error_m":face_error,"muzzle_dot":dot_axis,"thrust":[force.x,force.y,force.z],"joints":points})
 	if DisplayServer.get_name()=="headless":
 		return
 	paused = true

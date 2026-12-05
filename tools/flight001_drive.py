@@ -34,6 +34,7 @@ def maneuvers(g):
     g.hold(["D","Space"],.9)
     time.sleep(.5)
     g.shot("coast")
+    g.key("G")
     g.hold(["L"],.95)
     g.shot("side-aim")
     g.click()
@@ -50,6 +51,7 @@ def maneuvers(g):
     time.sleep(.85)
     g.shot("look-return")
     g.hold(["J"],.97)
+    g.key("G")
     g.key("T")
     time.sleep(.65)
     g.shot("stowed")
@@ -103,9 +105,11 @@ def inspect(g):
 
 def tour(g):
     time.sleep(1.4)
+    g.key("G")
     target_practice(g)
     g.shot("two-targets")
     g.hold(["J"],.27)
+    g.key("G")
     time.sleep(1.0)
     g.key("Tab")
     g.edge("W",True)
@@ -198,6 +202,7 @@ def flight_checks(g):
     assert exterior["exterior"] and not returned["exterior"] and exterior["look"] and returned["look"]
     assert returned["aim_input"] == look["aim_input"] and returned["weapon_mode"] == look["weapon_mode"]
     g.mouse("right",False)
+    g.key("G")
     g.hold(["L"],1.5)
     time.sleep(2.0)
     g.edge("W",True)

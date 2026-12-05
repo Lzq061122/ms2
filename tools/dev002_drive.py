@@ -94,6 +94,16 @@ class Client:
     def click(self,point=(640,360),canvas=(1280,720)):
         self.mouse("left",True,point,canvas)
         self.mouse("left",False,point,canvas)
+    def move_mouse(self,dx,dy,steps=12,interval=.025):
+        """Send relative mouse motion to the captured game window with the Windows mouse driver."""
+        if USER.GetForegroundWindow()!=self.hwnd:
+            raise RuntimeError("Relative mouse movement requires the game window in foreground")
+        sent_x=sent_y=0
+        for step in range(1,steps+1):
+            x,y=round(dx*step/steps),round(dy*step/steps)
+            USER.mouse_event(1,x-sent_x,y-sent_y,0,0)
+            sent_x,sent_y=x,y
+            time.sleep(interval)
     def state(self):
         for _ in range(5):
             try:return json.loads((self.out/"states.jsonl").read_bytes().splitlines()[-1])
@@ -159,7 +169,8 @@ def target_practice(g):
             x,y,z=moving["position"]
             mx,my,mz=s["muzzle_position"]
             yaw=-math.atan2(x-mx,mz-z)
-            err=yaw-s["aim_input"][0]
+            aim=s["aim_direction"]
+            err=math.remainder(yaw-math.atan2(-aim[0],-aim[2]),math.tau)
             if abs(err)>.018:g.hold(["L" if err<0 else "J"],max(.015,min(.29,abs(err)/.46-.05)))
         time.sleep(.21)
     raise AssertionError("Moving target remained unhit")
@@ -198,7 +209,7 @@ def tour(g):
     at(42);g.key("F9");time.sleep(1.25);g.shot("lost")
     at(46);g.key("Z","2","Up","Enter","F9")
     at(49);g.mouse("right",True);g.hold(["I"],.45);g.shot("independent-look")
-    g.edge("G",True);time.sleep(.52);g.shot("sight-query");g.edge("G",False)
+    g.edge("Y",True);time.sleep(.52);g.shot("sight-query");g.edge("Y",False)
     at(53);g.mouse("right",False)
     at(55);g.key("X","4");g.edge("V",True);g.shot("flight-loan")
     at(59);g.edge("V",False)

@@ -24,15 +24,24 @@ func mouse_button(button:int,pressed:bool) -> void:
 	pilot._input(edge)
 
 func look_toward(id:String) -> void:
-	pilot._input(InputEventMouseMotion.new())
-	var contact:Dictionary=av.contact_by_id(id)
-	var mount:Transform3D=pilot.sim.get_sensor_pose()
-	var axis:Vector3=pilot.sim.body.global_basis.orthonormalized().inverse()*mount.origin.direction_to(contact.position)
-	var seat_pitch:float=pilot.cabin.get_eye_pose().basis.get_euler().x
-	var desired:=Vector2(atan2(-axis.x,-axis.z),asin(axis.y)-seat_pitch)
-	var movement:=InputEventMouseMotion.new()
-	movement.screen_relative=(pilot.optics.looking-desired)/.003
-	pilot._input(movement)
+	# This integration probe also runs with Godot's headless display, which has no captured cursor.
+	var desired := Vector2.ZERO
+	for n in 90:
+		var contact: Dictionary = av.contact_by_id(id)
+		var mount: Transform3D = pilot.sim.get_sensor_pose()
+		var axis: Vector3 = pilot.sim.body.global_basis.orthonormalized().inverse()*mount.origin.direction_to(contact.position)
+		var seat_pitch: float = pilot.cabin.get_eye_pose().basis.get_euler().x
+		desired = Vector2(atan2(-axis.x,-axis.z),asin(axis.y)-seat_pitch)
+		var error: Vector2 = desired-pilot.optics.looking
+		key(KEY_J,error.x>.007)
+		key(KEY_L,error.x<-.007)
+		key(KEY_I,error.y>.007)
+		key(KEY_K,error.y<-.007)
+		if error.length()<.012:
+			break
+		await wait_ticks(1)
+	for k in [KEY_J,KEY_L,KEY_I,KEY_K]:
+		key(k,false)
 	await wait_ticks(3)
 	await process_frame
 	await process_frame
@@ -72,10 +81,10 @@ func run() -> void:
 	await wait_ticks(45)
 	await capture("normal")
 	if not av.sight_clear():
-		key(KEY_G)
-		check(av.preview=="" and av.message=="LOOK ABOVE CONSOLE   /   RETRY G","Sight behind a console returns the physical obstruction prompt")
+		key(KEY_Y)
+		check(av.preview=="" and av.message=="LOOK ABOVE CONSOLE   /   RETRY Y","Sight behind a console returns the physical obstruction prompt")
 		samples["sight_on_console"]=av.message
-		key(KEY_G,false)
+		key(KEY_Y,false)
 	key(KEY_Z)
 	key(KEY_1)
 	key(KEY_DOWN)
@@ -86,7 +95,7 @@ func run() -> void:
 	key(KEY_V)
 	check(av.borrowed and av.loan_type=="STATUS","Borrow non-fault flight status")
 	key(KEY_1)
-	key(KEY_G)
+	key(KEY_Y)
 	check(av.preview=="" and context()==base,"Borrow resists mode and page conflicts")
 	key(KEY_V,false)
 	check(context()==base and not av.borrowed,"Return complete three-screen task")
@@ -148,22 +157,22 @@ func run() -> void:
 	if sight.get("position")!=null:
 		mouse_button(MOUSE_BUTTON_RIGHT,true)
 		await look_toward("SILT-2")
-		key(KEY_G)
-		check(av.preview=="SILT-2","G identifies optical axis from external camera")
-		key(KEY_G,false)
-		check(av.preview=="" and av.message=="ID CHECK CANCELED","Short G cancels")
-		key(KEY_G)
+		key(KEY_Y)
+		check(av.preview=="SILT-2","Y identifies optical axis from external camera")
+		key(KEY_Y,false)
+		check(av.preview=="" and av.message=="ID CHECK CANCELED","Short Y cancels")
+		key(KEY_Y)
 		await wait_ticks(24)
-		await capture("g-release")
+		await capture("y-release")
 		await look_toward("KITE-7")
-		check(av.id_held and av.preview=="","View change cancels without rearming G")
-		key(KEY_G,false)
+		check(av.id_held and av.preview=="","View change cancels without rearming Y")
+		key(KEY_Y,false)
 		check(av.message=="ID CHECK CANCELED","Releasing after leaving sight cancels")
 		await look_toward("SILT-2")
-		key(KEY_G)
+		key(KEY_Y)
 		await wait_ticks(24)
-		key(KEY_G,false)
-		check(av.message=="ASSIGNED   SILT-2" and pilot.sim.shots==0,"Matching G confirms identity only")
+		key(KEY_Y,false)
+		check(av.message=="ASSIGNED   SILT-2" and pilot.sim.shots==0,"Matching Y confirms identity only")
 		mouse_button(MOUSE_BUTTON_RIGHT,false)
 	check(pilot.sim.shots==0,"No touch or identification input fired")
 	samples["events"] = emitted

@@ -98,7 +98,8 @@ func place_weapon_arm(camera: Camera3D,sim) -> void:
 func step(sim,cabin,delta:float) -> void:
 	seat_transform = cabin.get_eye_pose()
 	sim.frame.view_request = looking
-	var head := Basis(Vector3.UP,looking.x) * Basis(Vector3.RIGHT,looking.y)
+	var gaze: Vector2 = sim.frame.requested_gaze(looking)
+	var head := Basis(Vector3.UP,gaze.x) * Basis(Vector3.RIGHT,gaze.y)
 	eye.transform = Transform3D(head * seat_transform.basis,seat_transform.origin)
 	globe.position = seat_transform.origin
 	eye.fov = aperture

@@ -57,6 +57,58 @@ func trace(p: Vector2,ink: Color,assigned: bool,locked: bool) -> void:
 	if locked:
 		outline(p,13,AMBER)
 
+func aim_solution(s: Dictionary) -> Dictionary:
+	var actual: Variant = s.get("muzzle_impact_point")
+	if actual == null or not is_instance_valid(deck.outside):
+		return {}
+	var barrel: Vector3 = s.muzzle_position
+	var range_m := barrel.distance_to(actual)
+	var request: Vector3 = barrel + Vector3(s.pointer_request_world).normalized() * range_m
+	var actual_pos := project(actual)
+	var request_pos := project(request)
+	var bottom := windshield_limit()
+	var output_scale := Vector2(get_window().size) / size
+	var visible_actual := in_glass(actual_pos,bottom)
+	var visible_request: bool = s.independent_aim and in_glass(request_pos,bottom)
+	return {
+		"actual":actual_pos, "request":request_pos, "range_m":range_m,
+		"actual_world":actual, "request_world":request,
+		"actual_px":actual_pos*output_scale if visible_actual else null,
+		"request_px":request_pos*output_scale if visible_request else null,
+		"visible":visible_actual, "request_visible":visible_request,
+		"limited":s.aim_limited, "mode":"GUN" if s.independent_aim else "FOLLOW",
+	}
+
+func draw_gun(s: Dictionary, camera: Camera3D, bottom: float) -> void:
+	var sol := aim_solution(s)
+	if sol.is_empty():
+		return
+	var point: Vector2 = sol.actual
+	var request: Vector2 = sol.request
+	if sol.visible:
+		for d in [Vector2.LEFT,Vector2.RIGHT,Vector2.DOWN]:
+			stroke(point+d*7,point+d*13,PAPER,2.0)
+		# The short leader separates the barrel marker from a coincident target bracket.
+		stroke(point+Vector2(8,7),point+Vector2(16,15),PAPER,1.2)
+	if sol.request_visible:
+		var color := AMBER if sol.limited else GREEN
+		var radius := 5.0
+		for n in 4:
+			var a := Vector2.RIGHT.rotated(n*PI/2)*radius
+			var b := Vector2.RIGHT.rotated((n+1)*PI/2)*radius
+			stroke(request+a,request+b,color,1.6)
+	if s.weapon_mode == "AREA":
+		var barrel: Vector3 = s.muzzle_position
+		var center := project(barrel + Vector3(s.aim_direction)*float(sol.range_m))
+		if not in_glass(center,bottom):
+			return
+		var rim: Vector3 = s.aim_direction.rotated(camera.global_basis.y,s.area_angle)
+		var edge := project(barrel + rim * float(sol.range_m))
+		if edge.is_finite():
+			var radius := center.distance_to(edge)
+			for n in 4:
+				outline(center,radius,DIM,n*PI*.5+.32,n*PI*.5+.82)
+
 func _draw() -> void:
 	if deck == null or deck.state.is_empty() or not is_instance_valid(deck.outside):
 		return
@@ -72,7 +124,7 @@ func _draw() -> void:
 		var eye_contact: String = deck.sight_id()
 		if not deck.pointer_active and not deck.borrowed and not deck.id_held:
 			if deck.assists_enabled and not eye_contact.is_empty():
-				text_at(sight+Vector2(-75,40),"G  /  CHECK ID",15,GREEN)
+				text_at(sight+Vector2(-75,40),"Y  /  CHECK ID",15,GREEN)
 			else:
 				text_at(sight+Vector2(16,19),"VIEW",13,DIM)
 	var local := Basis.from_euler(s.get("attitude",Vector3.ZERO))
@@ -82,29 +134,6 @@ func _draw() -> void:
 		stroke(nose+Vector2(-12,-4),nose+Vector2(-5,2),GREEN)
 		stroke(nose+Vector2(-5,2),nose+Vector2(5,2),GREEN)
 		stroke(nose+Vector2(5,2),nose+Vector2(12,-4),GREEN)
-	var axis: Vector3 = s.get("muzzle_direction",Vector3.ZERO)
-	if axis.length_squared()>.1:
-		var barrel: Vector3 = s.get("muzzle_position",camera.global_position)
-		var range_m := 150.0
-		var lock: Dictionary = deck.contact_by_id(s.get("lock_id",""))
-		if lock.get("position") != null:
-			range_m = barrel.distance_to(lock.position)
-		var point := project(barrel+axis*range_m)
-		if in_glass(point,bottom):
-			# A short leader stays legible when the gun axis coincides with the target's rings.
-			for d in [Vector2(-1,0),Vector2(1,0),Vector2(0,1)]:
-				stroke(point+d*7,point+d*11,PAPER)
-			stroke(point+Vector2(8,7),point+Vector2(19,19),PAPER,1.2)
-			text_at(point+Vector2(22,25),"BEAM",14,PAPER)
-		if s.get("weapon_mode","")=="AREA" and s.has("area_angle"):
-			var commanded: Vector3 = s.get("aim_direction",axis)
-			var projected_axis := project(camera.global_position+commanded*500)
-			if in_glass(projected_axis,bottom):
-				var edge := project(camera.global_position+commanded.rotated(camera.global_basis.y,float(s.area_angle))*500)
-				if edge.is_finite():
-					var radius := projected_axis.distance_to(edge)
-					for n in 4:
-						outline(projected_axis,radius,DIM,n*PI*.5+.32,n*PI*.5+.82)
 	if s.get("assist_point") != null:
 		var guide := project(s.assist_point)
 		if in_glass(guide,bottom):
@@ -135,6 +164,8 @@ func _draw() -> void:
 		if i+1<visible_tracks.size() and visible_tracks[i+1].screen.x-label_x<width+28:
 			label_x=p.x-width-15
 		text_at(Vector2(clampf(label_x,10,size.x-width-10),maxf(28,p.y-8)),tag,18,col)
+	# The barrel marks stay visible when sensor, aim assist, lock and impact share one point.
+	draw_gun(s,camera,bottom)
 	var pad := Vector2(size.x*.044,maxf(30,size.y*.072))
 	var speed := float(s.get("speed",0))
 	text_at(pad,"%03d" % roundi(speed),28)
@@ -146,6 +177,15 @@ func _draw() -> void:
 	var pitch := roundi(rad_to_deg(asin(clampf(body_direction.y,-1,1))))
 	text_at(Vector2(size.x*.48,pad.y),"%03d°" % hdg,21)
 	text_at(Vector2(size.x*.68,pad.y),"P %+.0f°   R %+.0f°" % [pitch,roll],16,DIM)
+	var status_xy := Vector2(size.x*.82,pad.y)
+	var independent: bool = s.get("independent_aim",false)
+	if independent:
+		var reach := roundi(rad_to_deg(float(s.aim_limit)))
+		if s.get("aim_limited",false):
+			var message := "DAMAGED ARM" if s.get("arm_fault",false) else "ARM LIMIT"
+			text_at(status_xy,"%s   %d°" % [message,reach],17,AMBER)
+		else:
+			text_at(status_xy,"ARM ARC   %d°" % reach,15,DIM)
 	var faults: Array = deck.active_faults()
 	if faults.size()>0:
 		var alert: Dictionary = faults[0]
@@ -176,7 +216,7 @@ func _draw() -> void:
 	if deck.pointer_active:
 		cue = "TOUCH PENDING" if not deck.pending_touch.is_empty() else "PANEL CONTROL   /   FIRE SAFE"
 	elif not deck.preview.is_empty():
-		cue = ("RELEASE G   /   ASSIGN " if deck.preview_age>=deck.PREVIEW_SECONDS else "HOLD G   /   VERIFY ")+deck.preview
+		cue = ("RELEASE Y   /   ASSIGN " if deck.preview_age>=deck.PREVIEW_SECONDS else "HOLD Y   /   VERIFY ")+deck.preview
 	elif deck.message_age>0:
 		cue = deck.message
 	if not cue.is_empty():

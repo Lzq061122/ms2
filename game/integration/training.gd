@@ -17,7 +17,6 @@ var sound = preload("res://integration/training_sound.gd").new()
 var held := {}
 var device_keys := {}
 var minimized := false
-var aim := Vector2.ZERO
 var wrist := Vector2.ZERO
 var look := false
 var discard_motion := false
@@ -160,7 +159,11 @@ func _input(event:InputEvent) -> void:
 			switch_view(false,INSPECTIONS[inspection_index])
 			return
 		var inside:bool=not optics.chasing and optics.inspection=="" and optics.diagnostic==""
-		if inside and event.pressed and (k==KEY_F or (av.assists_enabled and k in [KEY_G,KEY_V])):
+		if k==KEY_G:
+			if event.pressed and optics.inspection=="" and device_keys.is_empty() and not (av.pointer_active or av.borrowed or av.id_held):
+				sim.toggle_pointer_mode()
+			return
+		if inside and event.pressed and (k==KEY_F or (av.assists_enabled and k in [KEY_Y,KEY_V])):
 			device_keys[k]=true
 			sim.cancel_trigger()
 		if inside and av.handle_key(k,event.pressed):
@@ -205,7 +208,7 @@ func _input(event:InputEvent) -> void:
 		var movement:Vector2=event.screen_relative
 		last_mouse_delta=movement
 		if proof.folder!="":proof.event("motion",{"relative":movement,"look":look,"captured":Input.mouse_mode==Input.MOUSE_MODE_CAPTURED})
-		if movement.length()>350 or optics.inspection!="":return
+		if optics.inspection!="" or Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED:return
 		if look:
 			var change := -movement*0.003
 			if optics.chasing:
@@ -222,7 +225,7 @@ func axis(positive:int,negative:int)->float:
 
 func adjust_aim(change:Vector2) -> void:
 	if change.length_squared()<0.00000001:return
-	aim=(aim+change).clamp(Vector2(-1.12,-0.86),Vector2(1.12,0.86))
+	sim.apply_pointer(change)
 	wrist=(change*65.).limit_length(1.)
 	if sim.sim_time>=next_servo:
 		sound.event("aim")
@@ -242,7 +245,6 @@ func _physics_process(delta:float)->void:
 	if device_keys.is_empty() and not av.pointer_active and not look and not av.id_held and not guide.paused_card and not av.borrowed:
 		adjust_aim(Vector2(axis(KEY_J,KEY_L),axis(KEY_I,KEY_K))*delta*.46)
 	sim.set_controls(flight_move,flight_turn,intent_brake)
-	sim.set_aim(aim.x,aim.y)
 	var state:Dictionary=sim.telemetry()
 	var stick_turn:=flight_turn+Vector3(wrist.y,wrist.x,0.)
 	cabin.drive_pose(flight_move,stick_turn.limit_length(),state.local_acceleration,intent_brake,delta)
@@ -262,7 +264,8 @@ func _process(delta:float)->void:
 	if not hit_ids.has("SILT-2"):task="训练 1 / 2   命中固定靶 SILT-2"
 	elif not hit_ids.has("KITE-7"):task="训练 2 / 2   命中移动靶 KITE-7"
 	else:task="两靶已命中   /   自由机动"
-	guide.tag.text="H 操作卡   ·   F3 视角      "+task
+	var mode_label: String = "独立枪口" if sim.independent_gun else "常规随视"
+	guide.tag.text=mode_label+"   ·   G 切换    H 操作卡      "+task
 	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
 	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
 	if not sim.weapon_raised:guide.tag.text+="   ·   枪已收束  T 举枪"
@@ -289,7 +292,7 @@ func snapshot()->Dictionary:
 	data.last_pointer_delta=last_mouse_delta
 	data.diagnostic_view=optics.diagnostic
 	data.pose_strategy="mixed" if sim.frame.mixed_pose else "stable"
-	data.aim_input=aim
+	data.aim_input=sim.pointer_angles()
 	data.exterior=optics.chasing
 	data.inspection=optics.inspection
 	data.sensor=sim.get_sensor_pose()
