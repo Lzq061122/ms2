@@ -4,7 +4,7 @@ var lens := Marker3D.new()
 var wrist_alarm := MeshInstance3D.new()
 var port_alarm := MeshInstance3D.new()
 # The crown bearing points the actual optical glass twelve degrees below the skull reference.
-var lens_rest := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-12.0)), Vector3(0, 6.65, -1.08))
+var lens_rest := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(Ft01.CROWN_PITCH)), Ft01.CROWN_OFFSET)
 var view_request := Vector2.ZERO
 var steer_request := Vector2.ZERO
 var steer_angles := Vector2.ZERO
@@ -22,16 +22,8 @@ func _ready() -> void:
 	for engine in engines:
 		engine.assembly.queue_free()
 	engines.clear()
-	# These three opposed pairs on each side provide both translation and turning.
-	for side: float in [-1.0, 1.0]:
-		var suffix := "P" if side < 0 else "S"
-		add_jet("MAIN-" + suffix, Vector3(side * 1.73, 1.95, 3.25), Vector3.FORWARD, 255000, 0.61, 8.0)
-		add_jet("RETRO-" + suffix, Vector3(side * 1.91, 1.46, -1.58), Vector3.BACK, 220000, 0.34, 5.4)
-		for sign_axis: float in [-1.0, 1.0]:
-			var side_id := "L" if sign_axis < 0.0 else "R"
-			add_jet("SIDE-" + suffix + side_id, Vector3(-sign_axis * 2.27, 1.65 + side * 2.05, 0), Vector3.RIGHT * sign_axis, 150000, 0.31, 4.5)
-			var lift_id := "D" if sign_axis < 0.0 else "U"
-			add_jet("LIFT-" + suffix + lift_id, Vector3(0, 1.65 - sign_axis * 1.48, side * 1.85), Vector3.UP * sign_axis, 155000, 0.31, 4.8)
+	for outlet in Ft01.flight_jets():
+		add_jet(outlet)
 	make_crown()
 	var alarm_material := solid(Color("#ff7136"), 2.5)
 	make_marker(wrist_alarm, Vector3(1.04, 0.29, 0.40), alarm_material)
@@ -88,14 +80,17 @@ func make_crown() -> void:
 	lens_disk(lens, 0.12, 0.27, 0.24, solid(Color("#263538")))
 	lens_disk(lens, 0.025, 0.185, 0.08, solid(Color("#8af1e5"),1.25))
 
-func add_jet(id: String, point: Vector3, axis: Vector3, rated: float, opening: float, length: float) -> void:
-	install_nozzle(point, axis, opening, length)
+func add_jet(outlet: Dictionary) -> void:
+	var point: Vector3 = outlet.point
+	var axis: Vector3 = outlet.axis
+	var opening: float = outlet.opening
+	install_nozzle(point, axis, opening, outlet.length)
 	var jet: Dictionary = engines.back()
-	jet.id = id
-	jet.rated = rated
+	jet.id = outlet.id
+	jet.rated = outlet.rated
 	jet.health = 1.0
 	jet.mount = point
-	jet.backpack = id.begins_with("MAIN") or id.begins_with("RETRO")
+	jet.backpack = outlet.backpack
 	var collar := MeshInstance3D.new()
 	var ring := CylinderMesh.new()
 	ring.top_radius = opening * 1.16

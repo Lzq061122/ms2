@@ -3,13 +3,14 @@ extends Node3D
 ## The parent owns movement and firing. This rig supplies the visible nozzle
 ## transforms, a real muzzle, and the hands that follow the weapon grips.
 
-const MODEL = preload("res://content/mech.glb")
+const Ft01 = preload("res://ft01_spec.gd")
+const MODEL = Ft01.MODEL
 const POSE_NAMES = ["Idle", "Boost", "Brake", "StrafeLeft", "StrafeRight", "TurnLeft", "TurnRight", "Aim"]
-const MUZZLE = Vector3(0, 0.07, -3.835)
-const PRIMARY_GRIP = Vector3(0.60, 0.93, 0.035)
-const SUPPORT_GRIP = Vector3(-0.84, -0.68, -0.24)
-const PRIMARY_PALM = Vector3(-0.39,0.60,-0.56)
-const SUPPORT_PALM = Vector3(0.39,0.60,-0.56)
+const MUZZLE = Ft01.MUZZLE
+const PRIMARY_GRIP = Ft01.PRIMARY_GRIP
+const SUPPORT_GRIP = Ft01.SUPPORT_GRIP
+const PRIMARY_PALM = Ft01.PRIMARY_PALM
+const SUPPORT_PALM = Ft01.SUPPORT_PALM
 const AIM_LIMIT := 0.46
 
 var muzzle: Marker3D

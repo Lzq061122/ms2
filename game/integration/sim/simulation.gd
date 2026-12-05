@@ -2,6 +2,7 @@ extends Node3D
 
 signal sim_event(kind: String, data: Dictionary)
 
+const Ft01 = preload("res://ft01_spec.gd")
 const Airframe = preload("res://integration/sim/airframe.gd")
 const TrainingRange = preload("res://integration/sim/training_range.gd")
 const Pulse = preload("res://beam.gd")
@@ -76,10 +77,10 @@ func toggle_debug() -> void:
 func _ready() -> void:
 	add_child(arena)
 	body.name = "FT01"
-	body.mass = 14500
-	body.inertia = Vector3(180000,140000,170000)
+	body.mass = Ft01.MASS
+	body.inertia = Ft01.INERTIA
 	body.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-	body.center_of_mass = Vector3(0,1.65,0)
+	body.center_of_mass = Ft01.CENTER_OF_MASS
 	body.gravity_scale = 0
 	body.can_sleep = false
 	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
@@ -91,8 +92,8 @@ func _ready() -> void:
 	add_child(body)
 	var hull := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
-	capsule.height = 12.8
-	capsule.radius = 2.1
+	capsule.height = Ft01.COLLISION_HEIGHT
+	capsule.radius = Ft01.COLLISION_RADIUS
 	hull.shape = capsule
 	body.add_child(hull)
 	body.add_child(frame)
