@@ -1,0 +1,16 @@
+; Independent art display
+config_version=5
+[application]
+config/name="Regz / Atlas joint monitor"
+run/main_scene="res://Monitor.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=1024
+window/size/window_width_override=960
+window/size/window_height_override=768
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.9333,0.9176,0.8549,1)
