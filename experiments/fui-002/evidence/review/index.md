@@ -1,0 +1,46 @@
+# 匿名图像索引
+
+均为 1280 × 1024。非同宽高比原图等比置入中性背景。文件指纹对应评审实际收到的 JPG。商业作品和画集只提供出处、裁区与指纹。
+
+|编号|揭盲后图件|SHA-256|
+|---|---|---|
+|[941](images/941.jpg)|粗糙反例|0a09f9ecd92a498dd105fa1b78b5787f1e8ae399453e8169d5cfc730a786dffd|
+|[552](images/552.jpg)|ART-001 Godot B|b7dfc8e206d9576099940df7067c378b2c6983db4af1eb668cf1a0ed4e5badb7|
+|[849](images/849.jpg)|ART-001 Web B|a6f907e4752674ea084b0e70cf7bd811f595073d4f101b427304472deedbf285|
+|[791](images/791.jpg)|ART-001 Rive B|79de6ff395f5a2eb35bfedaf4a5e3d2af21fb3b9d4ec20af6303ede5697b344a|
+|522|画集124主屏|d36b6872cf78e9d5b4850a421a3628dd5ee211a16ee3ade8bc5557793d7b5196|
+|994|画集146主屏|3cb5a4caa34644a5895db6af4dd17cea8ef883ee9e252be69f04b638967d06d1|
+|313|Star Citizen|9bc0a2a6232ac1c2bcd6b5f6796c61c000aaa5073c1f66dfc6005d16c28c3783|
+|885|Oblivion Light Table|4835d989ecebe8eca5d7d2169b5420d1b1f32d7bdb8f4be70be0f96cad32dd92|
+|925|Oblivion Bubbleship|0edbe5fe366ae76e993e20aaf7a5ceaf47e52dea9100d119dfa4e7323e1f8019|
+|[387](images/387.jpg)|机械图板 r0|4bad6027be020c659a6300a2e007255cac1acb5961cb8178335ed9ef3f14a424|
+|[281](images/281.jpg)|三种右臂状态|0c64d0f4910903fb70b7b37354063bff080bee9a11e4df6fd10c43eaa7139777|
+|[867](images/867.jpg)|冻结外设工艺首轮|f6777e17b2a0b695a3d7261367d9835b0bf108bbc126b91aa29191fe1e042aee|
+|[680](images/680.jpg)|图板符号 r0|a988448275f05ef6166bc80709ea5f144ab5b07d93d1eeb0d7e5772451f348dc|
+|[763](images/763.jpg)|图板符号 r1|bdbab9b7b76695b5a2340dc4840228639b60c43ae8af047d6dcf55421b422d87|
+|[217](images/217.jpg)|信号符号 r0|e0adf6721d7c3edd751eca88bd00b49a2db68d8108e1c53cef942ee1e7af33ff|
+|[436](images/436.jpg)|信号符号 r1|bcc1e6d5a0857e811edadbc8573b5bbece2e4e682cdc9baeefefc954549941c7|
+|[613](images/613.jpg)|图板草案 B|77fed03a823e64ce7ad711b8e27af3c5d42d1da5b1fcc9fc05993bb7a8e04408|
+|[793](images/793.jpg)|环表草案 B|8764eeaac9764cdd81891f4e00c32796b524e7076bcfe5358d30d5ffbc328783|
+|[158](images/158.jpg)|序列草案 B|c269764fcd7b6260c858bb27207d354e1cd5e3b6fba89ed443469b2768d7e6b3|
+|[672](images/672.jpg)|浅色第一版 B|5c229000e9015862eca66cc3c7eaae23cfb996b6ef175d168ee565d19a18489c|
+|[357](images/357.jpg)|深色第一版 B|478e64ec6caccd49b5b01e80183b862b2693fcc91e2bbcf5dafb0a7ec0cfdcdf|
+|[847](images/847.jpg)|浅色第一版 C|b1493a17c4da57c4aea2303d9aaa5923dfa2141ba5e49edbfb64b33abfa9166b|
+|[295](images/295.jpg)|深色第一版 C|47d585b5db71c864a86d7d5a161411be15368cad9b70723d7a1545b9cf745dcf|
+|[179](images/179.jpg)|浅色第二版 B|72457e10205957723868670cc1b648e304b60a70112aeffd9fad9b1884fedf69|
+|[938](images/938.jpg)|深色第二版 B|467b384c79959a6747345019e134a3efb74d18bf84ff29e3172cb18dad608367|
+|[503](images/503.jpg)|浅色第二版 C|1fec4c14200d54d36a1b2f07090eddf94df8280f4c1725cf5d5e0cec53b0dec8|
+|[459](images/459.jpg)|深色第二版 C|3c36c161c9ab3cb598fdf2b202e40521c3c91a3e555149bdf459c34a12a1ae6c|
+|[821](images/821.jpg)|浅色评分版 B|8c1d3d81a0736474b060b9d5553387fb85ee507c51d56d337af82c5fa7444bef|
+|[316](images/316.jpg)|浅色评分版 C|2fc11e2fe987225286f14d61e74cc912109d9c34324b70bfa0d8e84a209365ab|
+|[492](images/492.jpg)|深色评分版 B|d5e56e292b14f49bf63f478aa51ac32080271b530a4ffe958e86ee200fd6ae32|
+|[261](images/261.jpg)|深色评分版 C|8b3d87913bc5bd4a68622fd130f149b7c42d330d62d240eca374e493bfae4da8|
+|[202](images/202.jpg)|旧版式旧整机 B|77c04cdb045febe46f215e551ed0f8df3012cf8a701a91f0358a86d19702bd2c|
+|[887](images/887.jpg)|旧版式新整机 B|e7002059a9b5e21290676ac7bfa66ebbc839dfaed0c599dd66b60e28b7ee1ce1|
+|[586](images/586.jpg)|新版式旧整机 B|f1205fb70aec536701059bee217845de628b989e95ff716a3924bbac62eb62d7|
+|[714](images/714.jpg)|新版式新整机 B|f818e1c41b5e29fef36fd071f4b39f40548d7e0fc33cbb8db3601b12a7cdc838|
+|[401](images/401.jpg)|浅色局修后 C|8b92c0421e39512ec1b915054b1086a0cafc38b4ed2a08c6c58db5083a1962aa|
+|[705](images/705.jpg)|深色局修后 C|66b3a6a1ef51c2ab05d3b1a1093cb5d2389ab4a80278e537dc25031ee3cf8a80|
+|[654](images/654.jpg)|手绘装备外形|43bfb091049c6b179c1c6fd5a704ae82ad6f4208baa7ef6e988946e1e0f4acad|
+|[274](images/274.jpg)|原创轴承图板|d53a29f3a52653a79dab2616ba06a541fa8ff91b3e639e13b2e437919fbc4b82|
+|[418](images/418.jpg)|修订后机体分件图板|30d2b94293c4091a2415b71f0eea452457aefcea8d3525bdff3ceffad2b55f97|
