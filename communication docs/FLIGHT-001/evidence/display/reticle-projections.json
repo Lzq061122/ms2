@@ -1,0 +1,354 @@
+{
+  "description": "Scripted isolated rendering from the production training scene; native 1920x1080 pixels. Normal-window mouse/keyboard runs listed separately.",
+  "before_static_strokes": 0,
+  "after_static_strokes": 3,
+  "near_static_shot": {
+    "axis": [
+      0.0685621127486229,
+      -0.0301013607531786,
+      -0.997192680835724
+    ],
+    "end": [
+      8.95186710357666,
+      2.02114987373352,
+      -117.300010681152
+    ],
+    "index": 1
+  },
+  "near_static_preceding_snapshot": [
+    8.95186233520508,
+    2.02115845680237,
+    -117.300010681152
+  ],
+  "isolated_corrected": {
+    "normal-static-range": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 109.592,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "static-target-fired": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 109.616,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "healthy-limit": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "damaged-limit": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "released-limit": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 109.51,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    }
+  },
+  "windows_capture_second_review": {
+    "follow-default": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 2
+    },
+    "following": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0162,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "entered-gun": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0121,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "coast-before-aim": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0125,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "coast-side-aim": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "side-fired": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "healthy-limit": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "damaged-limit": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "inward-after-limit": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "before-return": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "returned-follow-no-input": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "fresh-follow-input": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "active-attitude-in-gun": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    }
+  },
+  "windows_release_exe": {
+    "follow-default": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "following": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0056,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "entered-gun": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0075,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "coast-before-aim": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0075,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "coast-side-aim": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "side-fired": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "healthy-limit": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0039,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "damaged-limit": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "inward-after-limit": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "before-return": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "returned-follow-no-input": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "fresh-follow-input": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "active-attitude-in-gun": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0058,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    }
+  },
+  "windows_release_limit_separation_px": {
+    "healthy-limit": 84.406,
+    "damaged-limit": 67.306
+  }
+}

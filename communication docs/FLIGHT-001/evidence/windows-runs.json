@@ -24,10 +24,25 @@
     "peak_dbfs": -7.94,
     "rms_dbfs": -25.37
   },
-  "ship-forward": {
-    "wall_seconds": 9.418609,
-    "game_frame_ms_median": 11.121,
-    "game_frame_ms_p95": 11.797,
+  "2a-original": {
+    "wall_seconds": 1.767269,
+    "game_frame_ms_median": 11.097,
+    "game_frame_ms_p95": 11.863399999999999,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": []
+  },
+  "2a-match-follow": {
+    "wall_seconds": 4.49189,
+    "game_frame_ms_median": 10.597,
+    "game_frame_ms_p95": 13.771999999999998,
     "window": [
       1920,
       1080
@@ -38,21 +53,33 @@
     ],
     "shots": 0,
     "hits": [],
-    "first_frame": 0.034,
-    "last_frame": 9.409,
-    "unique_frames": 282,
-    "sample_rate": 29.973333333333333,
-    "largest_interval": 0.041999999999999996,
+    "first_frame": 0.047,
+    "last_frame": 4.472,
+    "unique_frames": 134,
+    "sample_rate": 30.05649717514124,
+    "largest_interval": 0.03699999999999999,
     "mixer_rate": 48000,
     "channels": 2,
-    "mix_seconds": 9.418666666666667,
-    "peak_dbfs": -12.29,
-    "rms_dbfs": -28.16
+    "mix_seconds": 4.490666666666667,
+    "peak_dbfs": -11.81,
+    "rms_dbfs": -25.7,
+    "checks": {
+      "reference_degrees": 17.375829075714474,
+      "hull_degrees": 17.78527270031589,
+      "muzzle_degrees": 17.375639356434096,
+      "sensor_degrees": 17.078811636988416,
+      "transient_hull_degrees": 3.7579151081129485,
+      "transient_sensor_degrees": 15.605601882588719,
+      "travel_speed": 32.9977493286133,
+      "mode": false
+    },
+    "W_hold_seconds": 1.2334669999999999,
+    "angular_speed_at_mouse_and_W_deg_s": 24.41810390005799
   },
-  "ship-maneuvers-repeat": {
-    "wall_seconds": 18.863897,
-    "game_frame_ms_median": 11.709,
-    "game_frame_ms_p95": 13.04505,
+  "2a-match-gun": {
+    "wall_seconds": 4.586454,
+    "game_frame_ms_median": 11.628,
+    "game_frame_ms_p95": 14.0587,
     "window": [
       1920,
       1080
@@ -61,25 +88,121 @@
       1920,
       1080
     ],
-    "shots": 3,
-    "hits": [
-      "SILT-2"
-    ],
-    "first_frame": 0.042,
-    "last_frame": 18.845,
-    "unique_frames": 563,
-    "sample_rate": 29.88884752433123,
-    "largest_interval": 0.11099999999999977,
+    "shots": 0,
+    "hits": [],
+    "first_frame": 0.047,
+    "last_frame": 4.577,
+    "unique_frames": 137,
+    "sample_rate": 30.022075055187635,
+    "largest_interval": 0.04400000000000004,
     "mixer_rate": 48000,
     "channels": 2,
-    "mix_seconds": 18.858666666666668,
-    "peak_dbfs": -6.23,
-    "rms_dbfs": -25.94
+    "mix_seconds": 4.586666666666667,
+    "peak_dbfs": -10.9,
+    "rms_dbfs": -25.56,
+    "checks": {
+      "reference_degrees": 0.0,
+      "hull_degrees": 0.0,
+      "muzzle_degrees": 17.353180421829467,
+      "sensor_degrees": 0.058743251414569646,
+      "transient_hull_degrees": 0.0,
+      "transient_sensor_degrees": 0.5781444978711304,
+      "travel_speed": 36.1479949951172,
+      "mode": true
+    },
+    "W_hold_seconds": 1.232826,
+    "angular_speed_at_mouse_and_W_deg_s": 1.3981951577393163e-06
   },
-  "ship-tour": {
-    "wall_seconds": 39.896048,
-    "game_frame_ms_median": 11.052,
-    "game_frame_ms_p95": 11.83565,
+  "2a-ship-transfer": {
+    "wall_seconds": 18.554643,
+    "game_frame_ms_median": 11.092500000000001,
+    "game_frame_ms_p95": 12.289,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 1,
+    "hits": [],
+    "first_frame": 0.043,
+    "last_frame": 18.535,
+    "unique_frames": 556,
+    "sample_rate": 30.012978585334196,
+    "largest_interval": 0.036000000000001364,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 18.56,
+    "peak_dbfs": -7.71,
+    "rms_dbfs": -27.57,
+    "checks": {
+      "coast_speed": 22.7352809906006,
+      "coast_velocity_delta": 0.0,
+      "coast_hull_degrees": 8.537736462515939e-07,
+      "coast_sensor_degrees": 0.02440625320327586,
+      "coast_muzzle_degrees": 18.247661210229968,
+      "healthy_limit_deg": 23.999999999999996,
+      "damaged_limit_deg": 6.9999999999999964,
+      "inward_degrees": 3.116001012157561,
+      "exit_muzzle_change_deg": 7.136036057287251e-05,
+      "shots": 1
+    }
+  },
+  "2a-ship-devices": {
+    "wall_seconds": 6.927083,
+    "game_frame_ms_median": 11.099,
+    "game_frame_ms_p95": 11.86,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": [],
+    "checks": {
+      "selection_and_area_lock_preserved": true,
+      "F_no_residual": true,
+      "actual_focus_loss": true,
+      "exterior_switch": true,
+      "free_look_separate": true,
+      "loan_exclusion": true,
+      "G_with_F8_off": true
+    }
+  },
+  "2a-ship-forward": {
+    "wall_seconds": 9.439076,
+    "game_frame_ms_median": 11.056,
+    "game_frame_ms_p95": 11.816,
+    "window": [
+      1920,
+      1080
+    ],
+    "projection": [
+      1920,
+      1080
+    ],
+    "shots": 0,
+    "hits": [],
+    "first_frame": 0.045,
+    "last_frame": 9.408,
+    "unique_frames": 282,
+    "sample_rate": 30.011748371248533,
+    "largest_interval": 0.040999999999999995,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 9.429333333333334,
+    "peak_dbfs": -12.54,
+    "rms_dbfs": -28.21
+  },
+  "2a-ship-tour": {
+    "wall_seconds": 40.298236,
+    "game_frame_ms_median": 11.054,
+    "game_frame_ms_p95": 11.819,
     "window": [
       1920,
       1080
@@ -93,21 +216,21 @@
       "SILT-2",
       "KITE-7"
     ],
-    "first_frame": 0.034,
-    "last_frame": 39.876,
-    "unique_frames": 1193,
-    "sample_rate": 29.918176798353496,
-    "largest_interval": 0.10000000000000142,
+    "first_frame": 0.036,
+    "last_frame": 40.277,
+    "unique_frames": 1208,
+    "sample_rate": 29.994284436271464,
+    "largest_interval": 0.045000000000001705,
     "mixer_rate": 48000,
     "channels": 2,
-    "mix_seconds": 39.89333333333333,
-    "peak_dbfs": -3.11,
-    "rms_dbfs": -25.27
+    "mix_seconds": 40.29866666666667,
+    "peak_dbfs": -4.53,
+    "rms_dbfs": -25.25
   },
-  "ship-views": {
-    "wall_seconds": 3.385744,
-    "game_frame_ms_median": 11.106,
-    "game_frame_ms_p95": 11.898599999999998,
+  "2a-ship-views": {
+    "wall_seconds": 3.329625,
+    "game_frame_ms_median": 11.051,
+    "game_frame_ms_p95": 11.8836,
     "window": [
       1920,
       1080
@@ -119,10 +242,10 @@
     "shots": 0,
     "hits": []
   },
-  "ship-focus": {
-    "wall_seconds": 3.723234,
-    "game_frame_ms_median": 11.095,
-    "game_frame_ms_p95": 11.8644,
+  "2a-ship-flight": {
+    "wall_seconds": 16.703336,
+    "game_frame_ms_median": 33.339,
+    "game_frame_ms_p95": 33.744,
     "window": [
       1920,
       1080
@@ -134,10 +257,10 @@
     "shots": 0,
     "hits": []
   },
-  "ship-flight": {
-    "wall_seconds": 16.577818,
-    "game_frame_ms_median": 33.335,
-    "game_frame_ms_p95": 33.703500000000005,
+  "2a-ship-flight120": {
+    "wall_seconds": 16.610865,
+    "game_frame_ms_median": 8.2675,
+    "game_frame_ms_p95": 9.045,
     "window": [
       1920,
       1080
@@ -149,10 +272,10 @@
     "shots": 0,
     "hits": []
   },
-  "ship-flight120": {
-    "wall_seconds": 16.386599,
-    "game_frame_ms_median": 8.27,
-    "game_frame_ms_p95": 9.059,
+  "2a-ship-avionics": {
+    "wall_seconds": 16.908133,
+    "game_frame_ms_median": 11.061,
+    "game_frame_ms_p95": 11.8452,
     "window": [
       1920,
       1080
@@ -164,10 +287,10 @@
     "shots": 0,
     "hits": []
   },
-  "ship-devices": {
-    "wall_seconds": 16.669412,
-    "game_frame_ms_median": 11.1035,
-    "game_frame_ms_p95": 11.8513,
+  "2a-ship-maneuvers": {
+    "wall_seconds": 19.218895,
+    "game_frame_ms_median": 11.107,
+    "game_frame_ms_p95": 11.976750000000001,
     "window": [
       1920,
       1080
@@ -176,7 +299,19 @@
       1920,
       1080
     ],
-    "shots": 0,
-    "hits": []
+    "shots": 3,
+    "hits": [
+      "SILT-2"
+    ],
+    "first_frame": 0.041,
+    "last_frame": 19.21,
+    "unique_frames": 576,
+    "sample_rate": 29.996348270645314,
+    "largest_interval": 0.04499999999999993,
+    "mixer_rate": 48000,
+    "channels": 2,
+    "mix_seconds": 19.221333333333334,
+    "peak_dbfs": -7.84,
+    "rms_dbfs": -25.8
   }
 }

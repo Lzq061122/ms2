@@ -1,0 +1,78 @@
+{
+  "failures": [],
+  "measurements": {
+    "G_permits_active_keyboard_attitude": {
+      "heading_deg": 41.731977715536,
+      "spin_rad_s": 0.539264023303986
+    },
+    "actual_muzzle_shot": {
+      "axis": [
+        -0.0496927984058857,
+        0.428721487522125,
+        -0.90206903219223
+      ],
+      "end": [
+        245.530853271484,
+        430.523712158203,
+        -973.460998535156
+      ],
+      "start": [
+        285.285095214844,
+        87.5465087890625,
+        -251.805801391602
+      ]
+    },
+    "bounded_normal_lead": 37.9945084469888,
+    "damaged_7_degree_boundary": 7.00000005249714,
+    "enter_during_turn": {
+      "gun_init_error_deg": 0.0,
+      "spin_preserved": [
+        0.141134113073349,
+        0.379145860671997,
+        -0.0227762721478939
+      ]
+    },
+    "exit_no_input_keeps_reference_and_gun": {
+      "gun_deg": 0.000302296448889749,
+      "hull_deg": 0.00381491161421337
+    },
+    "first_input_continuous": 0.155536307387377,
+    "horizontal_display_overrun_only": 4.0000067992037,
+    "immediate_reverse_at_limit": 0.458366951566974,
+    "independent_boundary_and_coast": {
+      "gun_travel_deg": 10.9754992791852,
+      "hull_change_deg": 0.00511384150559923,
+      "lens_change_deg": 0.0114240708523582,
+      "limit_deg": 24.0000006678608,
+      "velocity_change_mps": 0.0
+    },
+    "no_deferred_mouse_turn": 0.000034777036489686,
+    "normal_mouse_heading_and_W": {
+      "heading_error_deg": 0.00000345079659119462,
+      "speed_mps": 63.8307571411133
+    },
+    "normal_reference_and_physical_lag": {
+      "actual_head_axis": [
+        -0.205807983875275,
+        -0.134876593947411,
+        -0.969252943992615
+      ],
+      "head_request_deg": 18.4731755160266,
+      "rigid_jump_deg": 0.0,
+      "spin_rad_s": 0.405202627182007,
+      "target_deg": 19.5398478662548
+    },
+    "twenty_switches_keep_reference": 1,
+    "two_axis_display_overrun": {
+      "gun_limit_deg": 24.0000006678608,
+      "pitch_deg": 3.04521764333538,
+      "yaw_deg": -2.76699501013679
+    },
+    "two_axis_reverse": [
+      0.243031546473503,
+      0.318267315626144,
+      -0.916319608688354
+    ]
+  },
+  "physics_hz": 60
+}
