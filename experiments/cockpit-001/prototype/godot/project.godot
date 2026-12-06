@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="cockpit-001-minimax-m4"
+run/main_scene="res://cockpit.tscn"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+
+[editor]
+movie_writer/mjpeg_quality=0.92

@@ -1,0 +1,142 @@
+[
+	{
+		"action": "start",
+		"state": "NORMAL",
+		"step": 0
+	},
+	{
+		"action": "observe",
+		"arg": "LOOK AROUND: TURN RIGHT 40 DEG",
+		"focus": "",
+		"frame": 31,
+		"pages": "0/0/0",
+		"state": "NORMAL",
+		"step": 0
+	},
+	{
+		"action": "look",
+		"arg": "0.7",
+		"focus": "",
+		"frame": 79,
+		"pages": "0/0/0",
+		"state": "NORMAL",
+		"step": 1
+	},
+	{
+		"action": "look",
+		"arg": "0.0",
+		"focus": "",
+		"frame": 115,
+		"pages": "0/0/0",
+		"state": "NORMAL",
+		"step": 2
+	},
+	{
+		"action": "page",
+		"arg": "C",
+		"focus": "",
+		"frame": 146,
+		"pages": "0/1/0",
+		"state": "NORMAL",
+		"step": 3
+	},
+	{
+		"action": "page",
+		"arg": "R",
+		"focus": "",
+		"frame": 188,
+		"pages": "0/1/1",
+		"state": "NORMAL",
+		"step": 4
+	},
+	{
+		"action": "page",
+		"arg": "R",
+		"focus": "",
+		"frame": 224,
+		"pages": "0/1/2",
+		"state": "NORMAL",
+		"step": 5
+	},
+	{
+		"action": "page",
+		"arg": "L",
+		"focus": "",
+		"frame": 260,
+		"pages": "1/1/2",
+		"state": "NORMAL",
+		"step": 6
+	},
+	{
+		"action": "page",
+		"arg": "L",
+		"focus": "",
+		"frame": 291,
+		"pages": "2/1/2",
+		"state": "NORMAL",
+		"step": 7
+	},
+	{
+		"action": "state",
+		"arg": "ARM_R_62",
+		"focus": "",
+		"frame": 327,
+		"pages": "0/0/0",
+		"state": "ARM_R_62",
+		"step": 8
+	},
+	{
+		"action": "focus",
+		"arg": "",
+		"focus": "ARM_R",
+		"frame": 375,
+		"pages": "0/0/1",
+		"state": "ARM_R_62",
+		"step": 9
+	},
+	{
+		"action": "state",
+		"arg": "ARM_R_0_FUNNEL_LOST",
+		"focus": "ARM_R",
+		"frame": 417,
+		"pages": "0/0/1",
+		"state": "ARM_R_0_FUNNEL_LOST",
+		"step": 10
+	},
+	{
+		"action": "observe",
+		"arg": "PIN HOLDS ON MFD-R - CENTRE SCREEN NOT TOUCHED",
+		"focus": "ARM_R",
+		"frame": 471,
+		"pages": "0/0/1",
+		"state": "ARM_R_0_FUNNEL_LOST",
+		"step": 11
+	},
+	{
+		"action": "focus",
+		"arg": "",
+		"focus": "",
+		"frame": 519,
+		"pages": "0/0/0",
+		"state": "ARM_R_0_FUNNEL_LOST",
+		"step": 12
+	},
+	{
+		"action": "state",
+		"arg": "RECOVERED",
+		"focus": "",
+		"frame": 561,
+		"pages": "0/0/0",
+		"state": "RECOVERED",
+		"step": 13
+	},
+	{
+		"action": "end",
+		"arg": "",
+		"focus": "",
+		"frame": 609,
+		"pages": "0/0/0",
+		"state": "RECOVERED",
+		"step": 14
+	}
+]
