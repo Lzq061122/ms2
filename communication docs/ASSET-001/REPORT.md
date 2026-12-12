@@ -4,9 +4,7 @@
 
 ## 运行入口和证据
 
-- 双击 [Regz-RX93.exe](../../.local/asset001/rx93-player/Regz-RX93.exe) 或解压 [Windows 试玩 ZIP](../../.local/asset001/Regz-RX93-Windows-x64.zip)。默认机体就是 RX-93，W 推进、鼠标随视转向、G 切独立枪口、右键观察、F3 切机外、H 查看操作卡。
-- [连续实录与实际游戏声音](../../.local/asset001/rx93-final/RX93-flight.mp4) · [机外正面](../../.local/asset001/rx93-final/013.png) · [背部六枚浮游炮](../../.local/asset001/rx93-final/012.png) · [座舱与实际持械手](../../.local/asset001/rx93-final/001.png) · [退化工况原图](../../.local/asset001/rx93-final/017.png)。画面是同一个 Windows 试玩版本运行时的 1920×1080 原始采集，录像保留实际时间与当次双声道混音。
-- [本轮实测读数](../../.local/asset001/rx93-final/checks.json) · [HUD 复算](../../.local/asset001/rx93-final/reticle.json) · [设备检查记录](../../.local/asset001/rx93-final-devices/device-checks.json) · [私下实物清点](../../.local/asset001/rx93-mounted-neutral/inventory.json)。证据、模型、派生资源和运行包均在本地。
+旧 Windows 试玩包及相应运行证据保存在本机。默认机体为 RX-93，W 推进、鼠标随视转向、G 切独立枪口、右键观察、F3 切机外、H 查看操作卡。后续修正和公开统计见 [001A 报告](../ASSET-001A/REPORT.md)。
 
 ## 运行结果
 
@@ -18,7 +16,7 @@
 | F3、射击与真实枪口准星 | 从座舱切到机外、右键环视再返回。可见步枪和持械手；固定靶 SILT-2、移动靶 KITE-7 都命中。健康、独立枪口及受损限位的实际准星均与发射方向一致。 |
 | F、Y、三屏与故障 | F 实体触屏、提前松开取消、Y 查询/确认、失焦释放和失联检查通过。左主喷 18% 和右臂限位 7° 可触发、可恢复；故障期间实测仍能推进。中屏用 RX-93 实体网格生成的正反轮廓和部件遮罩，右屏步枪图来自同一把模型。 |
 
-已核对三个 1080p 清晰度配置。交付保留正常窗口 1920×1080 的头镜、600×380 的独立仪表采样与现有画质。提高采样和 4 倍抗锯齿的原始图及帧间隔保存于 [本地画质试验](../../.local/asset001/rx93-evidence/display/sampling.json)，静止驾驶席的短时采样不用于推断整段飞行性能。
+已核对三个 1080p 清晰度配置。交付保留正常窗口 1920×1080 的头镜、600×380 的独立仪表采样与现有画质。提高采样和 4 倍抗锯齿的原始图及帧间隔记录保存在本机，静止驾驶席的短时采样不用于推断整段飞行性能。
 
 ## 模型与运行参数
 
@@ -28,7 +26,7 @@
 
 ## 本地复建
 
-从当前分支保留 `game` 副本在 `.local/asset001/rx93-project/game`，源码和下载文件仍在工作树原位置供后续继续调整。按此顺序复建。
+以 [本轮源码基线](https://github.com/Lzq061122/ms2/commit/a76ee57524d3e3f40f0f50f80559bf501b0042b1) 建立本机私有工程，使用本机依法取得的源文件。
 
 1. 用 Blender 5.3 运行 [PMD 导入](../../tools/asset001_import_santen.py)。参数为含全备字样的源 PMD、MMD Tools checkout、和本地输出的 `imported.blend`。本轮 MMD Tools 4.5.14 固定到 `b0ba6ae12fcf4e827f679f2a858875f0a0a4905a`。[MMD Tools](https://github.com/MMD-Blender/blender_mmd_tools)
 2. 运行 [模型和挂点准备](../../tools/asset001_prepare_santen.py)，参数为 `imported.blend` 和私有工程下的 `private_rx93` 文件夹。运行 [可用推力组合计算](../../tools/asset001_compute_mixtures.py) 并传入生成的 `profile.json`。然后用 [仪表分件图生成](../../tools/asset001_service_plate.py) 从 `prepared.blend` 生成 `private_rx93/service_plate.png` 与同目录步枪图。

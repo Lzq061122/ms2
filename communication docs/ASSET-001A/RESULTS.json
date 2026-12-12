@@ -1,0 +1,314 @@
+{
+  "description": "Published numerical results from the named Windows build and its previous local baseline.",
+  "build": {
+    "source_revision": "7b643ac7f241c0225ac90e140a850740699ccbdd",
+    "baseline_revision": "a76ee57524d3e3f40f0f50f80559bf501b0042b1",
+    "engine": "Godot 4.8 stable official (6b1d9928d)",
+    "executable_sha256": "0f018749ebf463b095f2e6e626f5a58e1acde9c899679f0f0b8b534a674b386a"
+  },
+  "window_runs": {
+    "old_60_fps": {
+      "median_render_fps": 60.0,
+      "physics_hz": 60,
+      "audio_cues": {
+        "aim": 3,
+        "brake": 5,
+        "confirm": 0,
+        "fault": 2,
+        "fire": 0,
+        "ignition": 5,
+        "impact": 0,
+        "mode": 2,
+        "reject": 0,
+        "tap": 0
+      }
+    },
+    "final_60_fps": {
+      "median_render_fps": 60.01,
+      "physics_hz": 60,
+      "audio_cues": {
+        "aim": 0,
+        "brake": 5,
+        "confirm": 0,
+        "fault": 2,
+        "fire": 0,
+        "ignition": 5,
+        "impact": 0,
+        "mode": 2,
+        "reject": 0,
+        "tap": 0
+      }
+    },
+    "final_90_fps": {
+      "median_render_fps": 90.27,
+      "physics_hz": 60
+    }
+  },
+  "audio": {
+    "old_idle": {
+      "duration_seconds": 22.528,
+      "aim_cues": 5,
+      "fault_cues": 0
+    },
+    "final_idle": {
+      "duration_seconds": 65.493,
+      "aim_cues": 0,
+      "fault_cues": 0
+    },
+    "final_drive": {
+      "duration_seconds": 64.981,
+      "aim_cues": 0,
+      "fault_cues": 3
+    },
+    "final_drive_faults": [
+      {
+        "object": "thruster",
+        "state": "LIMIT"
+      },
+      {
+        "object": "arm",
+        "state": "LIMIT"
+      },
+      {
+        "object": "sensor",
+        "state": "OFFLINE"
+      }
+    ]
+  },
+  "flight": {
+    "airframe": "RX-93",
+    "targets": [
+      "SILT-2",
+      "KITE-7"
+    ],
+    "pure_forward_displacement_m": [
+      0.0,
+      0.0,
+      -29.0249824523926
+    ],
+    "pure_forward_after_release_speed_mps": 16.499979019165,
+    "pure_forward_hull_change_deg": 0.0,
+    "active_brake_speed_mps": 0.668690979480743,
+    "follow_mouse_heading_deg": 20.309607558023128,
+    "independent_reference_change_deg": 0.0,
+    "independent_muzzle_change_deg": 19.065687307732503,
+    "coast_velocity_change_mps": 0.0,
+    "strafe_velocity_change_mps": 2.4800148717615498,
+    "failed_thrust_capacity_percent": 18,
+    "arm_limit_deg": 6.9999999999999964,
+    "screen_touch_count": 1
+  },
+  "reticle": {
+    "rx93-ready": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 104.676,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "both-targets": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 154.637,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "forward-start": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 154.676,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "forward": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 124.419,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "free-look": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "mouse-changed-heading": {
+      "mode": "FOLLOW",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3
+    },
+    "gun-mode": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0076,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "side-aim-while-advancing": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "coast": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "coast-same-velocity": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0088,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "strafe": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "cabin-faults": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "damaged-advance": {
+      "mode": "GUN",
+      "limited": true,
+      "range_m": 800.0,
+      "arm_damaged": true,
+      "ray_vs_actual_deg": 0.0074,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    },
+    "restored": {
+      "mode": "GUN",
+      "limited": false,
+      "range_m": 800.0,
+      "arm_damaged": false,
+      "ray_vs_actual_deg": 0.0074,
+      "actual_error_px": 0.0,
+      "actual_colored_strokes": 3,
+      "request_error_px": 0.0,
+      "request_colored_strokes": 4
+    }
+  },
+  "cockpit_and_focus": {
+    "evidence": "normal client; Win32 key and mouse messages; real OS focus transitions",
+    "cases": {
+      "inspect_two_faults_and_restore": {
+        "normal_press_count": 8,
+        "hold_press_count": 1,
+        "context": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            true,
+            false,
+            false
+          ],
+          1
+        ]
+      },
+      "loan_conflict_and_focus_loss": {
+        "left_game_window": true,
+        "observed_focus_lost": true
+      },
+      "early_F_release_cancels_before_contact": true,
+      "real_right_screen_touch_uv": [
+        0.891172349452972,
+        0.920248210430145
+      ],
+      "F_focus_loss": {
+        "left_game_window": true,
+        "observed_focus_lost": true
+      },
+      "short_Y_does_not_replace_reference": true,
+      "Y_accept_selects_without_shooting": "SILT-2",
+      "turning_away_cancels_identity": true,
+      "feed_loss_rejects_Y_and_stale_list_with_identity_preserved": "SILT-2",
+      "Y_focus_loss": {
+        "left_game_window": true,
+        "observed_focus_lost": true
+      },
+      "optional_shortcuts_off_and_no_unintended_shots": {
+        "shots_before": 0,
+        "shots_after": 0
+      }
+    }
+  }
+}
