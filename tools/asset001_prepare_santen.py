@@ -54,7 +54,7 @@ def main(source, output):
         equipment[name] = (bone.head_local.copy(), target, yaw, "ランドセル")
     shield = rig.data.bones["シールド"].head_local.copy()
     shield_basis = Matrix.Rotation(1.5707963, 3, "Z") @ Matrix.Rotation(-1.5707963, 3, "Y")
-    equipment["シールド"] = (shield, Vector((7.2, .10, 20.20)), shield_basis, "左ひじ")
+    equipment["シールド"] = (shield, Vector((7.2, .10, 20.20)), shield_basis, "シールド")
 
     by_destination = {}
     for node, (origin, goal, rot, target) in equipment.items():
@@ -107,6 +107,12 @@ def main(source, output):
     rig.animation_data_clear()
     rig.data.pose_position = "POSE"
     bpy.ops.object.mode_set(mode="EDIT")
+    # Retain the shield as one rigid assembly on a pivot at its inner bracket.
+    shield_joint = rig.data.edit_bones["シールド"]
+    shield_joint.use_connect = False
+    shield_joint.parent = rig.data.edit_bones["左ひじ"]
+    shield_joint.head = Vector((-7.2, -0.94, 8.2))
+    shield_joint.tail = shield_joint.head + Vector((-1.0, 0, 0))
     rig.data.edit_bones["ライフル"].parent = rig.data.edit_bones["上半身"]
     rig.data.edit_bones["ライフル"].use_connect = False
     bpy.ops.object.mode_set(mode="OBJECT")

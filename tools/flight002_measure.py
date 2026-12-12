@@ -57,9 +57,10 @@ def check_frame(path):
         row["muzzle_ray_deg"]=angle(axis,s["muzzle_direction"])
         row["muzzle_strokes_of_3"]=lit(p,[227,241,221],[(-10,0),(10,0),(0,10)])
     if "tape_y" in h:
-        actual,limit,y0,y120=h["tape_y"]
-        row["actual_tape_error_mps"]=abs(120*(actual-y0)/(y120-y0)-s["speed"])
-        row["limit_tape_error_mps"]=abs(120*(limit-y0)/(y120-y0)-s["speed_limit"])
+        actual,limit,y0,top=h["tape_y"]
+        maximum=s.get("max_speed",120)
+        row["actual_tape_error_mps"]=abs(maximum*(actual-y0)/(top-y0)-s["speed"])
+        row["limit_tape_error_mps"]=abs(maximum*(limit-y0)/(top-y0)-s["speed_limit"])
         gross=sum(j["actual_force"] for j in s["thrusters"])
         total=sum(j["rated_force"]*j["health"] for j in s["thrusters"])
         row["load_fraction_error"]=abs(h["load_fraction"]-gross/total)

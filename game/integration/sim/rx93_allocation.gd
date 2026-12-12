@@ -4,20 +4,20 @@ var trim: Array[Vector3] = []
 var healthy: Array = []
 var damaged: Array = []
 
-func load_profile(data: Dictionary) -> void:
+func load_profile(data: Dictionary, scale := 1.0) -> void:
 	center = vector(data.center)
-	healthy = read_mixtures(data.healthy)
-	damaged = read_mixtures(data.damaged)
+	healthy = read_mixtures(data.healthy, scale)
+	damaged = read_mixtures(data.damaged, scale)
 
-func read_mixtures(rows: Array) -> Array:
+func read_mixtures(rows: Array, scale: float) -> Array:
 	var result := []
 	for row in rows:
 		var pair := []
 		for entry in row:
 			var vectors: Array[Vector3] = []
 			for value in entry.mix:
-				vectors.append(vector(value))
-			pair.append({"max": float(entry.max), "mix": vectors})
+				vectors.append(vector(value) * scale)
+			pair.append({"max": float(entry.max) * scale, "mix": vectors})
 		result.append(pair)
 	return result
 

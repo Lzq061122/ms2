@@ -112,6 +112,9 @@ func step(sim,cabin,delta:float) -> void:
 	sim.frame.view_request = looking
 	var gaze: Vector2 = sim.frame.requested_gaze(looking)
 	var head := Basis(Vector3.UP,gaze.x) * Basis(Vector3.RIGHT,gaze.y)
+	if sim.ms_ifcs:
+		# The eye follows the actual crown bearing, including its mechanical stops.
+		head = sim.frame.optical_gaze
 	eye.transform = Transform3D(head * seat_transform.basis,seat_transform.origin)
 	globe.position = seat_transform.origin
 	eye.fov = aperture
@@ -130,7 +133,7 @@ func step(sim,cabin,delta:float) -> void:
 		var pivot: Vector3 = sim.body.global_position + basis * Vector3(0,0.8,0)
 		var offset: Vector3 = basis*yaw_pitch*Vector3(0,0,26 * sim.camera_scale)
 		var goal := pivot+offset
-		sensor.global_position = goal if first_chase else sensor.global_position.lerp(goal,1.-exp(-delta*9.))
+		sensor.global_position = goal if first_chase else sensor.global_position.lerp(goal,1.-exp(-delta*9.*sim.performance))
 		# Use hull up to avoid a singular horizon when the player rolls beyond 90 degrees.
 		sensor.look_at(pivot,basis.y)
 		sensor.fov = 53.0

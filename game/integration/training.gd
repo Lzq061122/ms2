@@ -42,6 +42,7 @@ var pointer_settle_until := 0.0
 var last_accepted_motion := -10.0
 var pointer_sensitivity := Vector2.ONE
 var independent_sensitivity := 1.0
+var look_sensitivity := 1.0
 const HUD_CONFIG := "user://rx93_flight_hud.cfg"
 var next_servo := 0.0
 
@@ -56,7 +57,7 @@ func _ready() -> void:
 	if sim.airframe_name == "RX-93":
 			if sim.ms_ifcs:
 				guide.lines.insert(4, ["飞行显示", "N 高级 / 简洁　Alt + 滚轮调限速　圆翼指实际飞行方向，LIM 为速度上限"])
-			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 模式下默认只调枪　 反斜杠恢复旧增益"])
+			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 调枪　按住右键调观察　反斜杠复位"])
 	add_child(guide)
 	add_child(proof)
 	proof.start(self)
@@ -86,11 +87,12 @@ func load_pointer_settings() -> void:
 	if parsed is Dictionary:
 		pointer_sensitivity = Vector2(clampf(float(parsed.get("h",pointer_sensitivity.x)),0.2,4.0),clampf(float(parsed.get("v",pointer_sensitivity.y)),0.2,4.0))
 		independent_sensitivity = clampf(float(parsed.get("gun",1.0)),0.2,4.0)
+		look_sensitivity = clampf(float(parsed.get("look",1.0)),0.2,4.0)
 
 func save_pointer_settings() -> void:
 	var file := FileAccess.open(POINTER_CONFIG,FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify({"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity}))
+		file.store_string(JSON.stringify({"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity,"look":look_sensitivity}))
 
 func pointer_label() -> String:
 	if sim.airframe_name != "RX-93":
@@ -209,9 +211,12 @@ func _input(event:InputEvent) -> void:
 			if k==KEY_BACKSLASH:
 				pointer_sensitivity=Vector2.ONE
 				independent_sensitivity=1.0
+				look_sensitivity=1.0
 			else:
 				var factor := 0.9 if k==KEY_BRACKETLEFT else 1.1
-				if sim.independent_gun and not (event.ctrl_pressed or event.shift_pressed):
+				if look:
+					look_sensitivity = clampf(look_sensitivity * factor, 0.2, 4.0)
+				elif sim.independent_gun and not (event.ctrl_pressed or event.shift_pressed):
 					independent_sensitivity = clampf(independent_sensitivity * factor, 0.2, 4.0)
 				else:
 					if not event.ctrl_pressed:
@@ -219,7 +224,7 @@ func _input(event:InputEvent) -> void:
 					if not event.shift_pressed:
 						pointer_sensitivity.y = clampf(pointer_sensitivity.y * factor, 0.2, 4.0)
 			save_pointer_settings()
-			proof.event("pointer_sensitivity",{"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity})
+			proof.event("pointer_sensitivity",{"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity,"look":look_sensitivity})
 			return
 		var inside:bool=not optics.chasing and optics.inspection=="" and optics.diagnostic==""
 		if sim.ms_ifcs and k == KEY_N and event.pressed:
@@ -264,7 +269,7 @@ func _input(event:InputEvent) -> void:
 		if sim.ms_ifcs and event.alt_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			if event.pressed and not (av.pointer_active or av.borrowed or av.id_held or look):
 				var step := 5.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -5.0
-				sim.speed_limit = clampf(sim.speed_limit + step * event.factor, 0, 120)
+				sim.speed_limit = clampf(sim.speed_limit + step * event.factor, 0, sim.max_speed)
 				av.overlay.limit_until = sim.sim_time + 1.25
 			return
 		if event.button_index==MOUSE_BUTTON_RIGHT:
@@ -297,12 +302,12 @@ func _input(event:InputEvent) -> void:
 				last_accepted_motion = now
 		proof.event("motion_accepted", {"relative":movement,"look":look,"independent":sim.independent_gun})
 		if look:
-			var change := -movement*0.003
+			var change: Vector2 = -movement * .003 * sim.performance * look_sensitivity
 			if optics.chasing:
 				optics.chase_orbit.x=wrapf(optics.chase_orbit.x+change.x,-PI,PI)
 				optics.chase_orbit.y=clampf(optics.chase_orbit.y-change.y,-1.25,1.25)
 			else:
-				optics.looking.x=wrapf(optics.looking.x+change.x,-PI,PI)
+				optics.looking.x = look_yaw(optics.looking.x + change.x)
 				optics.looking.y=clampf(optics.looking.y+change.y,-1.22,1.46)
 		elif device_keys.is_empty() and not av.id_held and not av.borrowed:
 			if sim.ms_ifcs and proof.control_trace: proof.arm_pointer_probe(sim.independent_gun)
@@ -327,11 +332,11 @@ func _physics_process(delta:float)->void:
 	flight_turn=Vector3(axis(KEY_PAGEUP,KEY_PAGEDOWN),axis(KEY_LEFT,KEY_RIGHT),axis(KEY_Q,KEY_E)).limit_length()
 	intent_brake=held.has(KEY_SHIFT)
 	if look and optics.chasing:
-		optics.chase_orbit.x=wrapf(optics.chase_orbit.x+axis(KEY_J,KEY_L)*delta*.85,-PI,PI)
-		optics.chase_orbit.y=clampf(optics.chase_orbit.y+axis(KEY_I,KEY_K)*delta*.62,-1.25,1.25)
+		optics.chase_orbit.x=wrapf(optics.chase_orbit.x+axis(KEY_J,KEY_L)*delta*.85*sim.performance,-PI,PI)
+		optics.chase_orbit.y=clampf(optics.chase_orbit.y+axis(KEY_I,KEY_K)*delta*.62*sim.performance,-1.25,1.25)
 	elif look:
-		optics.looking.x=wrapf(optics.looking.x+axis(KEY_J,KEY_L)*delta*.62,-PI,PI)
-		optics.looking.y=clampf(optics.looking.y+axis(KEY_I,KEY_K)*delta*.62,-1.22,1.46)
+		optics.looking.x = look_yaw(optics.looking.x + axis(KEY_J,KEY_L)*delta*.62*sim.performance)
+		optics.looking.y=clampf(optics.looking.y+axis(KEY_I,KEY_K)*delta*.62*sim.performance,-1.22,1.46)
 	if device_keys.is_empty() and not av.pointer_active and not look and not av.id_held and not guide.paused_card and not av.borrowed:
 		adjust_aim(Vector2(axis(KEY_J,KEY_L),axis(KEY_I,KEY_K))*delta*.46)
 	sim.set_controls(flight_move,flight_turn,intent_brake)
@@ -341,13 +346,16 @@ func _physics_process(delta:float)->void:
 	wrist=wrist.move_toward(Vector2.ZERO,delta*4.5)
 	sound.step(delta,state.thrust,state.braking,not optics.chasing)
 
+func look_yaw(angle: float) -> float:
+	return clampf(angle, -1.257, 1.257) if sim.ms_ifcs else wrapf(angle, -PI, PI)
+
 func _process(delta:float)->void:
 	if not ready_for_input:return
 	var now_minimized := get_window().mode==Window.MODE_MINIMIZED
 	if now_minimized and not minimized:focus_lost()
 	minimized=now_minimized
 	if not look:
-		optics.looking=optics.looking.lerp(Vector2.ZERO,1.-exp(-delta*9.))
+		optics.looking=optics.looking.lerp(Vector2.ZERO,1.-exp(-delta*9.*sim.performance))
 	optics.step(sim,cabin,delta)
 	av.sensor_in_cabin=optics.sensor_in_cabin
 	if sim.ms_ifcs:
@@ -359,7 +367,8 @@ func _process(delta:float)->void:
 	var mode_label: String = "独立枪口" if sim.independent_gun else "常规随视"
 	guide.tag.text=mode_label+"   ·   G 切换    H 操作卡      "+task+pointer_label()
 	if sim.ms_ifcs:
-		guide.tag.text = "H 操作卡　 N 飞行显示　 ·　" + task
+		guide.tag.text = "%d×　 H 操作卡　 N 飞行显示　 ·　" % int(sim.performance) + task
+		if look: guide.tag.text += "　观察 %.2f" % (look_sensitivity * sim.performance)
 	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
 	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
 	if not sim.weapon_raised:guide.tag.text+="   ·   枪已收束  T 举枪"
@@ -395,6 +404,7 @@ func snapshot()->Dictionary:
 	data.sight_basis=Transform3D(optics.sensor.global_basis*optics.sensor_in_cabin.inverse()*optics.eye.global_basis,optics.sensor.global_position)
 	data.fov=optics.eye.fov
 	data.sound=sound.diagnostics()
+	data.look_gain=look_sensitivity*sim.performance
 	data.pointer_gain=[pointer_sensitivity.x,pointer_sensitivity.y,independent_sensitivity]
 	data.weapon_pose=sim.frame.weapon_transform
 	data.hand_pose=sim.frame.skeleton.get_bone_global_pose(sim.frame.arms[1].hand)

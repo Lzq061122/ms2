@@ -27,6 +27,7 @@ var chassis_id: int
 var emitter_id: int
 var visor_id: int
 var chassis_rest_inverse: Transform3D
+var aim_response := 17.0
 var aim_direction := Vector3.FORWARD
 var clock := 0.0
 var primary_error := 0.0
@@ -101,27 +102,29 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 		if lateral.length_squared() < 0.000001:
 			lateral = Vector3.RIGHT
 		steady_aim = Vector3.FORWARD * cos(AIM_LIMIT) + lateral.normalized() * sin(AIM_LIMIT)
-	aim_direction = aim_direction.lerp(steady_aim, 1.0 - exp(-17.0 * delta)).normalized()
+	aim_direction = aim_direction.lerp(steady_aim, 1.0 - exp(-aim_response * delta)).normalized()
 	# The caller already times the raise. Use that same progress for the grip
 	# and barrel so fire readiness and the visible pose agree on the first shot.
 	var lift := smoothstep(0.02, 0.94, aim_weight)
 	recoil = maxf(clampf(shot_pulse, 0.0, 1.0), recoil * exp(-10.0 * delta))
 	var gun := weapon_pose(lift)
-	var gun_basis := gun.basis
-	gun = limit_grip_reach(arms[1], gun, primary_grip_offset)
-	# The hand arrives before the end of the raise so it can brace the barrel
-	# through the last part of the motion and through recoil.
+	place_grips(gun, lift)
+	gun = weapon_transform
+
+	muzzle.global_transform = skeleton.global_transform * gun * Transform3D(Basis.IDENTITY, muzzle_local)
+	update_nozzles(active_thrust, clampf(turn, -1.0, 1.0))
+
+
+func place_grips(gun: Transform3D, lift: float) -> void:
 	var support_reach := smoothstep(0.19, 0.74, lift) if two_handed else 0.0
 	support_weight = smoothstep(0.70, 0.94, lift) if two_handed else 0.0
+	gun = limit_grip_reach(arms[1], gun, primary_grip_offset)
 	if support_reach > 0.05:
 		gun = limit_grip_reach(arms[0], gun, support_grip_offset, support_reach)
 	weapon_transform = gun
 	pose_weapon(gun)
-	primary_error = solve_arm(arms[1], gun * primary_grip_offset, primary_hand_basis(gun_basis), 1.0, 1.0)
-	support_error = solve_arm(arms[0], gun * support_grip_offset, gun_basis, support_reach, -1.0) if two_handed else 0.0
-
-	muzzle.global_transform = skeleton.global_transform * gun * Transform3D(Basis.IDENTITY, muzzle_local)
-	update_nozzles(active_thrust, clampf(turn, -1.0, 1.0))
+	primary_error = solve_arm(arms[1], gun * primary_grip_offset, primary_hand_basis(gun.basis), 1.0, 1.0)
+	support_error = solve_arm(arms[0], gun * support_grip_offset, gun.basis, support_reach, -1.0) if two_handed else 0.0
 
 
 func pose_weapon(gun: Transform3D) -> void:
@@ -190,7 +193,7 @@ func solve_arm(arm: Dictionary, goal: Vector3, grip_basis: Basis, weight: float,
 	var upper_length := upper_axis.length()
 	var lower_length := lower_axis.length()
 	var distance := clampf(reach.length(), 0.25, upper_length + lower_length - 0.035)
-	var bend_hint := Vector3(side * 0.52, -1.05, 0.27)
+	var bend_hint: Vector3 = arm.get("bend_hint", Vector3(side * 0.52, -1.05, 0.27))
 	var perpendicular := (bend_hint - direction * bend_hint.dot(direction)).normalized()
 	var along := (upper_length * upper_length - lower_length * lower_length + distance * distance) / (2.0 * distance)
 	var height := sqrt(maxf(0.0, upper_length * upper_length - along * along))

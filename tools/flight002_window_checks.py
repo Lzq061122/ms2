@@ -45,16 +45,17 @@ def checks(exe, out):
     g=window(exe,out,"restart",60)
     try:
         g.foreground()
-        assert not g.shot("simple-on-launch")["avionics"]["flight_hud"]["advanced"]
+        entry=g.shot("simple-on-launch")
+        assert not entry["avionics"]["flight_hud"]["advanced"]
         g.key("N")
         g.edge("F",True)
         wheel(g,-1)
-        assert g.shot("panel-wheel-ignored")["speed_limit"]==60
+        assert g.shot("panel-wheel-ignored")["speed_limit"]==entry["speed_limit"]
         g.edge("F",False)
         g.key("H")
         wheel(g,-1)
         g.key("H")
-        assert g.state()["speed_limit"]==60
+        assert g.state()["speed_limit"]==entry["speed_limit"]
         outer=wintypes.RECT()
         inner=wintypes.RECT()
         USER.GetWindowRect(g.hwnd,ctypes.byref(outer))

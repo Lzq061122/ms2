@@ -28,7 +28,10 @@ func start(game) -> void:
 	if folder=="":return
 	DirAccess.make_dir_recursive_absolute(folder)
 	if "--multiview" in OS.get_cmdline_user_args():
-		for view_name in ["head","full","arm","grip-front","grip-side"]:
+		var names := ["head","full","arm","grip-front","grip-side"]
+		if "--grip-review" in OS.get_cmdline_user_args() and host.sim.airframe_name == "RX-93":
+			names.append_array(["palm","under","front","side","crown"])
+		for view_name in names:
 			var viewport := SubViewport.new()
 			viewport.size=Vector2i(960,540)
 			viewport.world_3d=host.sim.get_world_3d()
@@ -96,6 +99,14 @@ func serial(value):
 		return a
 	return value
 
+func review_view(id: String, basis: Transform3D, pivot: Vector3, offset: Vector3) -> void:
+	var cam: Camera3D = views[id]
+	cam.global_position = basis * (pivot + offset)
+	cam.look_at(basis * pivot, basis.basis.y)
+	cam.fov = 40.0
+	cam.near = .05
+	cam.cull_mask = 3
+
 func _process(_delta:float)->void:
 	if not states or done:return
 	if not views.is_empty():
@@ -104,6 +115,16 @@ func _process(_delta:float)->void:
 		host.optics.place_weapon_arm(views.arm,host.sim)
 		host.optics.place_grip(views["grip-front"],host.sim,Vector3(2.7,-1.3,-2.8))
 		host.optics.place_grip(views["grip-side"],host.sim,Vector3(3.4,-0.75,0.2))
+		if views.has("palm"):
+			var frame = host.sim.frame
+			var gun: Transform3D = frame.skeleton.global_transform * frame.weapon_transform
+			var hull: Transform3D = host.sim.body.global_transform
+			review_view("palm", gun, Vector3(0,-.36,-1.13), Vector3(3.3,-1.4,-1.2))
+			review_view("under", gun, Vector3(0,-.35,-.5), Vector3(-1.9,-4.1,-1.6))
+			review_view("front", hull, Vector3(0,5,0), Vector3(0,0,-20))
+			review_view("side", hull, Vector3(0,5,-3), Vector3(20,.25,0))
+			var crown: Vector3 = hull.affine_inverse() * host.sim.get_sensor_pose().origin
+			review_view("crown", hull, crown, Vector3(4.3,1.5,-3))
 	if input_overlay:
 		var keys := PackedStringArray()
 		for code in host.held:
@@ -134,6 +155,9 @@ func _physics_process(_delta: float) -> void:
 		"goal":-sim.attitude_goal.z, "request_force":sim.requested_force_world, "force":sim.actual_force_world,
 		"request_moment":sim.requested_moment_local, "moment":sim.actual_moment_local, "authority":sim.authority,
 		"hull":-sim.body.global_basis.z, "head":-sim.get_sensor_pose().basis.z,
+		"eye":-host.optics.eye.global_basis.z, "view":-host.optics.sensor.global_basis.z,
+		"looking":host.optics.looking, "look":host.look, "external":host.optics.chasing,
+		"lift":sim.raise_weight, "right_error":sim.frame.primary_error, "left_error":sim.frame.support_error,
 		"muzzle":-sim.frame.muzzle.global_basis.z, "pointer":sim.pointer_request_world})))
 
 func after_draw()->void:
@@ -170,7 +194,15 @@ func after_draw()->void:
 		var stem=folder.path_join("%03d"%image_index)
 		images[stem+".png"]=pixels
 		var data:=FileAccess.open(stem+".json",FileAccess.WRITE)
-		data.store_string(JSON.stringify(serial(host.snapshot())))
+		var snapshot: Dictionary = host.snapshot()
+		if views.has("palm"):
+			var rig: Skeleton3D = host.sim.frame.skeleton
+			var transforms := {}
+			for i in rig.get_bone_count():
+				var bone := rig.get_bone_name(i)
+				transforms[bone] = rig.get_bone_global_pose(i) * rig.get_bone_global_rest(i).affine_inverse()
+			snapshot["skin"] = transforms
+		data.store_string(JSON.stringify(serial(snapshot)))
 	writers.append(WorkerThreadPool.add_task(save_images.bind(images)))
 
 func save_images(images:Dictionary)->void:

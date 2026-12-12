@@ -6,6 +6,7 @@ const INK := Color("#0c2129c4")
 var advanced := true
 var free_look := false
 var limit_until := -1.0
+var tape_max := 120.0
 var readings := {}
 var path_live := false
 var glass := Rect2()
@@ -139,7 +140,7 @@ func chevron(p: Vector2, d: Vector2, col: Color) -> void:
 	tick(p,p-d*8-side*4,col,2)
 
 func speed_y(value: float) -> float:
-	return left.y+61-clampf(value/120.0,0,1)*116
+	return left.y+61-clampf(value/tape_max,0,1)*116
 
 # Cut-corner readout, with a single registration mark on its leading edge.
 func plaque(p: Vector2, w: float, h: float, accent: Color) -> void:
@@ -149,19 +150,21 @@ func plaque(p: Vector2, w: float, h: float, accent: Color) -> void:
 	tick(p,p+Vector2(0,h),accent,1.6)
 
 func speed_tape(s: Dictionary) -> void:
+	tape_max = s.max_speed
 	var x := left.x
 	plaque(left+Vector2(-99,-88),100,20,GREEN)
 	text_at(left+Vector2(-93,-73),"VELOCITY    M/S",14,GREEN)
 	var base := Vector2(x,speed_y(0))
-	var top := Vector2(x,speed_y(120))
+	var top := Vector2(x,speed_y(tape_max))
 	tick(base,top,DIM)
-	for v in range(0,121,10):
+	for i in 13:
+		var v := roundi(i*tape_max/12.0)
 		var y := speed_y(v)
-		var major := v%30==0
+		var major := i%3==0
 		tick(Vector2(x-(10 if major else 5),y),Vector2(x,y))
 		if major: text_at(Vector2(x-32,y+4),str(v),12,DIM)
 	var actual := speed_y(s.speed)
-	readings.tape_y = [actual,speed_y(s.speed_limit),speed_y(0),speed_y(120)]
+	readings.tape_y = [actual,speed_y(s.speed_limit),speed_y(0),speed_y(tape_max)]
 	tick(base,Vector2(x,actual),CYAN,3.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(x+1,actual),Vector2(x+8,actual-4),Vector2(x+8,actual+4)]),PAPER)
 	plaque(left+Vector2(-115,-21),77,38,CYAN)
@@ -175,7 +178,7 @@ func speed_tape(s: Dictionary) -> void:
 		var target := Vector2(x-2,speed_y(Vector3(s.requested_velocity_world).length()))
 		chevron(target,Vector2.RIGHT,CYAN)
 		text_at(left+Vector2(-106,36),"CMD %02d"%roundi(Vector3(s.requested_velocity_world).length()),14,CYAN)
-	if s.speed>120: text_at(top+Vector2(0,-3),"OVR",15,AMBER)
+	if s.speed>tape_max+.05: text_at(top+Vector2(0,-3),"OVR",15,AMBER)
 	var o := left+Vector2(-8,87)
 	var move: Vector3 = s.move_command
 	for d in [Vector2.RIGHT,Vector2.DOWN]:
@@ -276,7 +279,7 @@ func draw_instruments(s: Dictionary, _direction: Vector3, _bottom: float, _mid: 
 			var v := optics_for(Vector3(s.velocity).normalized())
 			readings.path_state = "BACK" if v.back else "MASK"
 			path += "   /   V "+str(readings.path_state)
-		text_at(Vector2(18,80),"%04.1f m/s   %s   %s   ·   %s"%[s.speed,status,"GUN" if s.independent_aim else "FOLLOW",path],16,AMBER)
+		text_at(Vector2(18,80),"%04.1f m/s   LIM %d   %s   %s   ·   %s"%[s.speed,s.speed_limit,status,"GUN" if s.independent_aim else "FOLLOW",path],16,AMBER)
 		alert_strip(s,Vector2(18,104),ref)
 		return
 	var mid := glass.get_center()
@@ -300,7 +303,7 @@ func draw_instruments(s: Dictionary, _direction: Vector3, _bottom: float, _mid: 
 		text_at(top+Vector2(-219,0),status,16,GREEN if s.coupled else CYAN)
 		flight_path(s)
 	else:
-		text_at(top+Vector2(-120,0),"%04.1f m/s     %s"%[s.speed,status],20,PAPER)
+		text_at(top+Vector2(-155,0),"%04.1f m/s    LIM %d    %s"%[s.speed,s.speed_limit,status],20,PAPER)
 	var selected: Dictionary = deck.contact_by_id(ref)
 	if selected.get("position") != null and not in_glass(project(selected.position),windshield_limit()):
 		var dir: Vector3 = deck.outside.global_position.direction_to(selected.position)
