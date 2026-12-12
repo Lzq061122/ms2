@@ -7,6 +7,7 @@ const Allocator = preload("res://integration/sim/rx93_allocation.gd")
 const RIGHT_GRIP := Basis(Vector3.FORWARD, Vector3.RIGHT, Vector3.DOWN)
 
 var profile: Dictionary = {}
+var boarding := 0.0
 var carry_basis := Basis.IDENTITY
 var optical_gaze := Basis.IDENTITY
 var shield_id := -1
@@ -169,7 +170,10 @@ func weapon_pose(lift: float) -> Transform3D:
 	var basis := Basis.looking_at(direction,Vector3.UP) * Basis(Vector3.BACK,-.06*reach)
 	var point := low.lerp(high,lift).lerp(brace,reach)
 	point += Vector3(.32,0,-.72)*sin(PI*lift) - Vector3.BACK*.47*sin(PI*reach)
-	return Transform3D(basis,point + basis.z*recoil*.10)
+	var raised_pose := Transform3D(basis,point + basis.z*recoil*.10)
+	if boarding<=0.:return raised_pose
+	var lowered := Basis(Vector3.RIGHT,-1.33)
+	return raised_pose.interpolate_with(Transform3D(lowered,Vector3(5.35,2.17,-1.22)-lowered*primary_grip_offset),boarding)
 
 func update_mounts() -> void:
 	var head_delta := skeleton.get_bone_global_pose(visor_id) * skeleton.get_bone_global_rest(visor_id).affine_inverse()

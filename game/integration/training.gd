@@ -7,6 +7,7 @@ const Optics = preload("res://integration/optics.gd")
 const Card = preload("res://integration/flight_card.gd")
 const Recorder = preload("res://integration/flight_proof.gd")
 
+var sortie
 var sim = Simulation.new()
 var cabin = Cabin.new()
 var av = Avionics.new()
@@ -62,7 +63,13 @@ func _ready() -> void:
 				guide.lines.insert(4, ["握持与观察", "U 切单手 / 双手支撑　中键专注　O 切长按 / 点按　专注时 [ / ] 单独调灵敏度"])
 				guide.lines.insert(4, ["飞行显示", "N 高级 / 简洁　Alt + 滚轮分级调速　圆翼指实际方向　LIM 限速　X 优先制动"])
 			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 调枪　按住右键调观察　反斜杠复位"])
+	if sim.ms_ifcs and FileAccess.file_exists("res://private_rx93/sortie.json"):
+		sortie = preload("res://integration/sortie/director.gd").new()
+		guide.lines.append(["出击与返航","5 / 6 切换手持　 7 浮游炮　 8 召回　 R 自动换页　 L 返航"])
+		for row in guide.lines:
+			if row[0] == "训练射击": row[1] = "左键单发　 T 举枪 / 收束　 M 辅助模式　 Home 中止确认"
 	add_child(guide)
+	if sortie:guide.footer.text="H / Esc 收起　·　Q 中止并退出　　L 申请返航，满足条件后再次确认"
 	add_child(proof)
 	proof.start(self)
 	sim.sim_event.connect(sim_event)
@@ -84,6 +91,9 @@ func _ready() -> void:
 				focus_gain = clampf(float(config.get_value("controls","focus_gain",1.0)),.25,2.0)
 	optics.step(sim,cabin,0.0)
 	reset_pointer()
+	if sortie:
+		add_child(sortie)
+		sortie.start(self)
 	ready_for_input=true
 
 # The backslash key restores the old 1.0 gains; a missing file uses the new defaults.
@@ -122,7 +132,7 @@ func suppress_pointer() -> void:
 	pointer_settle_until = Time.get_ticks_usec()*0.000001 + POINTER_SETTLE
 
 func reset_pointer() -> void:
-	var visible_cursor:bool = av.pointer_active or guide.paused_card
+	var visible_cursor:bool = av.pointer_active or guide.paused_card or (sortie != null and not sortie.flying())
 	var mode := Input.MOUSE_MODE_VISIBLE if visible_cursor else Input.MOUSE_MODE_CAPTURED
 	if Input.mouse_mode != mode and DisplayServer.get_name()!="headless":
 		Input.mouse_mode=mode
@@ -159,7 +169,8 @@ func focus_lost() -> void:
 
 func sim_event(kind:String,data:Dictionary) -> void:
 	match kind:
-		"shot":sound.event("fire","shot",str(data.get("index","")),"")
+		"shot":
+			if not data.get("launcher",false): sound.event("fire","shot",str(data.get("index","")),"")
 		"hit":
 			sound.event("impact","hit",str(data.id),"")
 			hit_ids[data.id]=true
@@ -198,6 +209,8 @@ func _input(event:InputEvent) -> void:
 			return
 		if k==KEY_F11 and event.pressed and proof.folder!="":
 			close_game()
+			return
+		if sortie and not guide.paused_card and sortie.handle(k,event.pressed):
 			return
 		if k==KEY_H and event.pressed:
 			clear_inputs()
@@ -310,6 +323,8 @@ func _input(event:InputEvent) -> void:
 					return
 			held[k]=true
 		else:held.erase(k)
+	elif sortie and not sortie.flying():
+		return
 	elif event is InputEventMouseButton:
 		proof.event("button",{"button":event.button_index,"down":event.pressed,"pixel":event.position})
 		if guide.paused_card:return
@@ -388,6 +403,10 @@ func adjust_aim(change:Vector2) -> void:
 
 func _physics_process(delta:float)->void:
 	if not ready_for_input:return
+	if sortie and not sortie.flying():
+		cabin.drive_pose(Vector3.ZERO,Vector3.ZERO,Vector3.ZERO,false,delta)
+		sound.step(delta,Vector3.ZERO,false,true)
+		return
 	flight_move=Vector3(axis(KEY_D,KEY_A),axis(KEY_SPACE,KEY_CTRL),axis(KEY_S,KEY_W)).limit_length()
 	flight_turn=Vector3(axis(KEY_PAGEUP,KEY_PAGEDOWN),axis(KEY_LEFT,KEY_RIGHT),axis(KEY_Q,KEY_E)).limit_length()
 	intent_brake=held.has(KEY_X)
@@ -414,6 +433,9 @@ func _process(delta:float)->void:
 	var now_minimized := get_window().mode==Window.MODE_MINIMIZED
 	if now_minimized and not minimized:focus_lost()
 	minimized=now_minimized
+	if sortie:
+		sortie.render(delta)
+		if not sortie.flying(): return
 	if not look:
 		optics.looking=optics.looking.lerp(Vector2.ZERO,1.-exp(-delta*9.*sim.performance))
 	optics.step(sim,cabin,delta)
@@ -430,6 +452,7 @@ func _process(delta:float)->void:
 	if sim.ms_ifcs:
 		guide.tag.text = "RX-93　 H 操作卡　 N 飞行显示　 Shift 加力　 X 制动　 ·　" + task
 		if look: guide.tag.text += "　观察 %.2f" % (look_sensitivity * sim.performance)
+	if sortie: guide.tag.text = sortie.flight_text()
 	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
 	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
 	if not sim.weapon_raised:guide.tag.text+="   ·   枪已收束  T 举枪"
@@ -443,6 +466,7 @@ func _process(delta:float)->void:
 
 func snapshot()->Dictionary:
 	var data:Dictionary=sim.telemetry().duplicate()
+	if sortie: data.sortie=sortie.snapshot()
 	data.wall=proof.seconds()
 	data.avionics=av.diagnostics()
 	data.cabin=cabin.diagnostics()
@@ -496,6 +520,7 @@ func snapshot()->Dictionary:
 func close_game()->void:
 	if exited:return
 	exited=true
+	if sortie: sortie.close()
 	proof.finish()
 	get_tree().quit()
 

@@ -14,6 +14,7 @@ const TURN_RATE := Vector3(0.64,0.73,0.87)
 const AREA_ANGLE := 0.115
 const SCAN_INTERVAL := 0.10
 
+var kit
 var body := RigidBody3D.new()
 var frame: Airframe
 var airframe_name := "FT-01"
@@ -339,6 +340,7 @@ func _physics_process(delta: float) -> void:
 	frame.steer_request = view_lead
 	frame.step(delta, axes.inverse()*acceleration, frame.rotation_load.y, live_aim, raise_weight, thrust, recoil_pulse)
 	frame.update_mounts()
+	if kit: kit.tick(delta)
 	var origin := frame.muzzle.global_position
 	muzzle_impact_point = origin - frame.muzzle.global_basis.z.normalized() * 800.0
 	muzzle_impact = cast_line(origin,muzzle_impact_point)
@@ -352,6 +354,7 @@ func _physics_process(delta: float) -> void:
 			fire()
 
 func ready_to_fire() -> bool:
+	if kit and not kit.can_shoot(): return false
 	if not weapon_raised or raise_weight < (.94 if ms_ifcs else .88):
 		return false
 	if not ms_ifcs: return true
@@ -441,6 +444,8 @@ func observe() -> void:
 		var beacon: Node3D = arena.beacons[id]
 		var point := beacon.global_position
 		var dist := origin.distance_to(point)
+		# A destroyed powered relay leaves only the short-range optical return.
+		if kit and id=="SILT-2" and not kit.intact and dist>160:continue
 		if dist > 720:
 			continue
 		var crossing := cast_line(origin, point)
@@ -506,7 +511,7 @@ func change_lock(id: String) -> void:
 func fire() -> void:
 	if not weapon_raised or raise_weight < 0.88:
 		return
-	next_shot = sim_time + 0.32
+	next_shot = sim_time + (1.45 if kit and kit.active == 1 else 0.32)
 	shots += 1
 	recoil_pulse = 1
 	var start := frame.muzzle.global_position
@@ -516,6 +521,10 @@ func fire() -> void:
 	last_shot_id = ""
 	if not impact.is_empty():
 		last_shot_id = impact.collider.get_meta("track_id","")
+	if kit and kit.active == 1:
+		sim_event.emit("shot", {"start":start,"axis":axis,"index":shots,"launcher":true})
+		kit.launch(start,axis)
+		return
 	pulse.fire(start,endpoint,last_shot_id != "")
 	sim_event.emit("shot", {"start":start,"end":endpoint,"axis":axis,"index":shots})
 	if last_shot_id != "":
@@ -535,7 +544,7 @@ func telemetry() -> Dictionary:
 		{"id":"hull","name":airframe_name + " hull","state":"OK","value":body.linear_velocity.length(),"unit":"m/s"},
 		{"id":"thruster","name":"Port main jet","state":"LIMIT" if thruster_fault else "OK","value":18 if thruster_fault else 100,"unit":"%"},
 		{"id":"arm","name":"Right arm drive","state":"LIMIT" if arm_fault else "OK","value":rad_to_deg(aim_limit()),"unit":"deg"},
-		{"id":"weapon","name":"Beam rifle" if airframe_name == "RX-93" else "Hand beam","state":"OK","value":shots,"unit":"shots"},
+		{"id":"weapon","name":kit.title() if kit else ("Beam rifle" if airframe_name == "RX-93" else "Hand beam"),"state":"OK","value":shots,"unit":"shots"},
 		{"id":"sensor","name":"Range receiver","state":"OK" if feed_enabled else "OFFLINE","value":1 if feed_enabled else 0,"unit":"link"}]
 	return {"airframe":airframe_name,"sim_time":sim_time,"position":body.global_position,"velocity":body.linear_velocity,"acceleration":acceleration,
 		"boost_input":boost_button,"boost_active":boost_active,"boost_limited":boost_limited,"performance":performance,"max_speed":max_speed,
@@ -553,7 +562,7 @@ func telemetry() -> Dictionary:
 		"muzzle_position":frame.muzzle.global_position,"muzzle_direction":-frame.muzzle.global_basis.z.normalized(),"aim_direction":desired_world,
 		"independent_aim":independent_gun,"aim_limited":aim_limited,"view_lead":view_lead,"pointer_request_world":pointer_request_world,"muzzle_impact_point":muzzle_impact_point,
 		"assist_point":assist_point,"aim_limit":aim_limit(),"area_angle":AREA_ANGLE,"follow_command":follow_command,
-		"shots":shots,"hits":hits,"last_hit_id":last_hit_id,"last_shot_id":last_shot_id,"remote_units":[],
+		"shots":shots,"hits":hits,"last_hit_id":last_hit_id,"last_shot_id":last_shot_id,"remote_units":kit.status() if kit else [],"hand":kit.title() if kit else "",
 		"two_handed":frame.two_handed,"ready":ready_to_fire(),
 		"pose":frame.sample_pose,"primary_grip_error_m":frame.primary_error,"support_grip_error_m":frame.support_error,
 		"support_grip_weight":frame.support_weight}

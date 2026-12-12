@@ -30,7 +30,7 @@ def engine_point(vector):
     return point
 
 
-def main(source, output):
+def main(source, output, sortie=False):
     bpy.ops.wm.open_mainfile(filepath=str(source), use_scripts=False)
     rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
     body = next(obj for obj in bpy.context.scene.objects if obj.type == "MESH")
@@ -42,6 +42,8 @@ def main(source, output):
 
     detached = {"サーベル", "サーベル鍔", "サーベルB1", "サーベルB2", "予備サーベル", "予備サーベルB",
                 "バズーカ", "バズーカ握り", "(納)バズーカ", "(納)バズーカ握り"}
+    if sortie:
+        detached -= {"(納)バズーカ", "(納)バズーカ握り"}
     rig.data.pose_position = "REST"
     funnel_origins = [side + "FF" + n for side, n in [
         ("左","１"),("右","１"),("左","２"),("右","２"),("左","３"),("右","３")]]
@@ -70,7 +72,7 @@ def main(source, output):
         if info:
             origin, goal, rot, dest = info
             v.co = goal + rot @ (v.co - origin)
-            pending[i] = dest
+            pending[i] = owner[i] if sortie and dest == "ランドセル" else dest
     for index, dest in pending.items():
         for g in list(body.data.vertices[index].groups):
             body.vertex_groups[g.group].remove([index])
@@ -107,6 +109,18 @@ def main(source, output):
     rig.animation_data_clear()
     rig.data.pose_position = "POSE"
     bpy.ops.object.mode_set(mode="EDIT")
+    if sortie:
+        # Rebase the existing wing hinges with their skins. Leave the six roots
+        # attached to the pack so ordinary flight needs no per-frame correction.
+        for name in funnel_origins:
+            origin, goal, rot, _ = equipment[name]
+            for bone in rig.data.edit_bones:
+                if bone.name.startswith(name):
+                    bone.use_connect = False
+                    for prop in ("head", "tail"):
+                        point = getattr(bone, prop)
+                        original = reframe.inverted() @ point
+                        setattr(bone, prop, reframe @ (goal + rot @ (original - origin)))
     # Retain the shield as one rigid assembly on a pivot at its inner bracket.
     shield_joint = rig.data.edit_bones["シールド"]
     shield_joint.use_connect = False
@@ -133,10 +147,11 @@ def main(source, output):
 
     bpy.context.view_layer.update()
     output.mkdir(parents=True, exist_ok=True)
-    (output/"profile.json").write_text(json.dumps(profile,ensure_ascii=False,indent=2),encoding="utf-8")
+    if not sortie:
+        (output/"profile.json").write_text(json.dumps(profile,ensure_ascii=False,indent=2),encoding="utf-8")
     bpy.ops.export_scene.gltf(filepath=str(output/"model.glb"), export_format="GLB",
                              use_selection=True, export_animations=False, export_morph=False)
-    bpy.ops.wm.save_as_mainfile(filepath=str(source.parent/"prepared.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(output.parents[1]/"sortie-rig.blend" if sortie else source.parent/"prepared.blend"))
 
 
 def measure_profile(body, rig, owner):
@@ -214,5 +229,5 @@ def material_for(index, old):
 
 
 if __name__ == "__main__":
-    source, output = map(lambda p: Path(p).resolve(), sys.argv[sys.argv.index("--")+1:])
-    main(source, output)
+    args = sys.argv[sys.argv.index("--")+1:]
+    main(Path(args[0]).resolve(), Path(args[1]).resolve(), "--sortie" in args[2:])

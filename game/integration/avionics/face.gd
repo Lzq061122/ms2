@@ -136,7 +136,7 @@ func draw_airframe() -> void:
 				fill(207,y,376,COMPONENT_H-3,BAR)
 			fill(207,y,4,COMPONENT_H-3,GREEN if deck.focus_slot==slot and not deck.borrowed else HAIR)
 		var names := {"hull":"CHASSIS","thruster":"PORT JET","arm":"RIGHT ARM",
-			"weapon":"BEAM RIFLE" if airframe == "RX-93" else "HAND BEAM","sensor":"RECEIVER"}
+			"weapon":p.name.to_upper() if p.id=="weapon" else "","sensor":"RECEIVER"}
 		label(220,y+31,names.get(p.id,str(p.name).to_upper()),27,TEXT,211)
 		var status: String = p.state
 		if p.state=="LIMIT":
@@ -191,14 +191,19 @@ func draw_plot() -> void:
 func draw_beam() -> void:
 	var s: Dictionary = deck.state
 	var rx93: bool = deck.sim.airframe_name == "RX-93"
-	if rx93:
+	if not s.get("remote_units",[]).is_empty():
+		label(17,92,"FIN   /   "+str(deck.sim.kit.ready_count())+" READY",24,GREEN)
+		for j in 6:
+			var phase:int=deck.sim.kit.units[j].state
+			label(17+(j%3)*80,120+int(j/3)*23,"%d "%(j+1)+["RDY","OUT","FLY","ATK","RTN","CHG"][phase],18,AMBER if phase else GREEN)
+	elif rx93:
 		if rx93_rifle == null and ResourceLoader.exists("res://private_rx93/rifle.png"):
 			rx93_rifle = load("res://private_rx93/rifle.png")
 		if rx93_rifle:
 			portrait(rx93_rifle,Rect2(13,61,251,95))
 	else:
 		portrait(RIFLE,Rect2(13,61,251,95))
-	label(17,179,"BEAM RIFLE" if rx93 else "HAND BEAM",27)
+	label(17,185,s.hand if s.get("hand","")!="" else ("BEAM RIFLE" if rx93 else "HAND BEAM"),27)
 	label(19,228,"%d  SHOTS" % int(s.get("shots",0)),28,QUIET)
 	label(19,268,"%d  HITS" % int(s.get("hits",0)),28,GREEN)
 	line(Vector2(268,70),Vector2(268,296),HAIR)

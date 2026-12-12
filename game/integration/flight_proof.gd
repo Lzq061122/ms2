@@ -138,6 +138,9 @@ func _process(_delta:float)->void:
 		input_overlay.text = "%s / %s   %s" % [
 			"耦合" if host.sim.coupled else "解耦", "独立枪口" if host.sim.independent_gun else "随视",
 			" + ".join(keys) if not keys.is_empty() else "松键"]
+		if host.sortie:
+			input_overlay.visible = host.sortie.flying() and not host.guide.paused_card
+			input_overlay.position = Vector2(16,86)
 	var now:=Time.get_ticks_usec()
 	timing.store_line(str(now-last_us))
 	last_us=now
