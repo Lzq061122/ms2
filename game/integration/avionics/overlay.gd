@@ -67,7 +67,7 @@ func aim_solution(s: Dictionary) -> Dictionary:
 	var actual_pos := project(actual)
 	var request_pos := project(request)
 	var bottom := windshield_limit()
-	var output_scale := Vector2(get_window().size) / size
+	var output_scale := get_viewport().get_texture().get_size() / size
 	var visible_actual := in_glass(actual_pos,bottom)
 	var visible_request: bool = s.independent_aim and in_glass(request_pos,bottom)
 	return {

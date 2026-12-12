@@ -15,6 +15,7 @@ var image_index := 0
 var pending_shot := false
 var done := false
 var host
+var pointer_probe := {}
 var views := {}
 var control_trace: FileAccess
 var input_overlay: Label
@@ -66,6 +67,12 @@ func start(game) -> void:
 
 func seconds()->float:
 	return (Time.get_ticks_usec()-begin_us)/1000000.
+
+# In proof runs, measure first submitted camera / muzzle pose after an accepted event.
+func arm_pointer_probe(independent: bool) -> void:
+	if not control_trace or not pointer_probe.is_empty(): return
+	var axis: Vector3 = -host.sim.frame.muzzle.global_basis.z if independent else -host.optics.sensor.global_basis.z
+	pointer_probe = {"wall":seconds(),"axis":axis,"independent":independent}
 
 func event(kind:String,payload:Dictionary={}) -> void:
 	if not events or done:return
@@ -132,6 +139,14 @@ func _physics_process(_delta: float) -> void:
 func after_draw()->void:
 	if done or not states:return
 	var t:=seconds()
+	if not pointer_probe.is_empty():
+		var axis: Vector3 = -host.sim.frame.muzzle.global_basis.z if pointer_probe.independent else -host.optics.sensor.global_basis.z
+		var elapsed := t-float(pointer_probe.wall)
+		if axis.angle_to(pointer_probe.axis)>deg_to_rad(.005):
+			event("pointer_pose_drawn",{"input_wall":pointer_probe.wall,"elapsed_ms":elapsed*1000,"independent":pointer_probe.independent})
+			pointer_probe.clear()
+		elif elapsed>.35:
+			pointer_probe.clear()
 	for i in range(writers.size()-1,-1,-1):
 		if WorkerThreadPool.is_task_completed(writers[i]):
 			WorkerThreadPool.wait_for_task_completion(writers[i])

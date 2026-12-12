@@ -305,6 +305,7 @@ func _input(event:InputEvent) -> void:
 				optics.looking.x=wrapf(optics.looking.x+change.x,-PI,PI)
 				optics.looking.y=clampf(optics.looking.y+change.y,-1.22,1.46)
 		elif device_keys.is_empty() and not av.id_held and not av.borrowed:
+			if sim.ms_ifcs and proof.control_trace: proof.arm_pointer_probe(sim.independent_gun)
 			var gain := independent_sensitivity if sim.independent_gun else 1.0
 			adjust_aim(Vector2(-movement.x*AIM_SCALE*pointer_sensitivity.x*gain,-movement.y*AIM_SCALE*pointer_sensitivity.y*gain))
 

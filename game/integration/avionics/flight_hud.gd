@@ -251,7 +251,7 @@ func flight_path(s: Dictionary) -> void:
 		tick(p+Vector2(6,0),p+Vector2(16,0),CYAN,2)
 		tick(p+Vector2(0,-6),p+Vector2(0,-12),CYAN,2)
 		readings.path_state = "VISIBLE"
-		readings.path_px = p * Vector2(get_window().size)/size
+		readings.path_px = p * get_viewport().get_texture().get_size()/size
 	else:
 		var d := Vector2(projected.bearing).normalized()
 		if d.length_squared()<.01: d=Vector2.DOWN
@@ -268,7 +268,13 @@ func flight_path(s: Dictionary) -> void:
 func draw_instruments(s: Dictionary, _direction: Vector3, _bottom: float, _mid: Vector2, ref: String) -> void:
 	readings = {"advanced":advanced,"path_state":"HIDDEN","draw_us_previous":sampled_draw_us,"safe_xy":glass.position,"safe_size":glass.size}
 	if glass.size.x<250 or glass.size.y<65:
-		text_at(Vector2(18,80),"OPTIC   /   OUT OF VIEW",16,AMBER)
+		var status := "CPL" if s.coupled else "DCPL"
+		var path := "OPTIC MASK"
+		if advanced and s.speed>.35:
+			var v := optics_for(Vector3(s.velocity).normalized())
+			readings.path_state = "BACK" if v.back else "MASK"
+			path += "   /   V "+str(readings.path_state)
+		text_at(Vector2(18,80),"%04.1f m/s   %s   %s   ·   %s"%[s.speed,status,"GUN" if s.independent_aim else "FOLLOW",path],16,AMBER)
 		alert_strip(s,Vector2(18,104),ref)
 		return
 	var mid := glass.get_center()
