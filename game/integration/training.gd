@@ -100,7 +100,9 @@ func pointer_label() -> String:
 	return "   灵敏度 %.2f / %.2f / %.2f" % [pointer_sensitivity.x,pointer_sensitivity.y,independent_sensitivity]
 
 func suppress_pointer() -> void:
-	discard_motion = true
+	# RX-93 already rejects recapture noise for 80 ms. The first event after
+	# that window may be the pilot's only fine correction.
+	discard_motion = not sim.ms_ifcs
 	last_accepted_motion = -10.0
 	pointer_settle_until = Time.get_ticks_usec()*0.000001 + POINTER_SETTLE
 
