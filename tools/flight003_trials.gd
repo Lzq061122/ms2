@@ -1,6 +1,14 @@
 extends "flight002a_trials.gd"
 
 func run() -> void:
+	await setup()
+	sim.body.position = Vector3.ZERO
+	sim.apply_pointer(Vector2(0,-.0102))
+	await ticks(60)
+	sim.set_controls(Vector3.FORWARD, Vector3.ZERO, false, true)
+	await ticks(630)
+	results["departure"] = {"speed":sim.body.linear_velocity.length(),"forward_m":-sim.body.position.z,"spin":sim.body.angular_velocity.length()}
+	if sim.body.position.z > -680 or sim.body.angular_velocity.length()>.01: failures.append("departure")
 	for dual in [false,true]:
 		await setup()
 		sim.frame.two_handed = dual

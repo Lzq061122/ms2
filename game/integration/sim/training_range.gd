@@ -62,6 +62,11 @@ func flash(id: String) -> void:
 
 # Sparse, collidable pairs at 1 km intervals. Colour and height mark every tenth.
 func make_speed_lane() -> void:
+	# Leave room for the 21 m hull and a small departure angle below the rails.
+	# The attached collision shapes move with the service beams.
+	for part in find_children("*","MeshInstance3D",true,false):
+		if String(part.name).begins_with("ServiceBeam") or String(part.name).begins_with("Locator"):
+			part.position.y -= 14.0
 	for side in [-1,1]:
 		for km in range(1,481):
 			var size := Vector3(3, 58 if km % 10 == 0 else 24, 5)

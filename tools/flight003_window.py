@@ -300,7 +300,7 @@ if __name__ == "__main__":
     game=Client(a)
     try:
         game.foreground()
-        time.sleep(.6)
+        if a.case not in ("normal","boost"):time.sleep(.6)
         if a.case in ("normal","boost"):
             flight(game,a.case=="boost")
         elif a.case=="optics": optics(game,2)
