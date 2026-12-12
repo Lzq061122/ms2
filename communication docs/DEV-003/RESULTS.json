@@ -1,0 +1,1497 @@
+{
+  "build": {
+    "source": "b72cbda6a8f0ee4366d3878ce3e8170ddd080509",
+    "sha256": "dc95779bba3731428e0619389805cba3fb1217f8b800469bf4f3798d9ef0b8fd",
+    "model": "5ce71e7416b57fce10b0b57ab9da4e5c9789ff375a3f097227fc53a63a4b9941",
+    "profile": "79c1477d79f1bd398d6ca35f622304be443fb9829e31f42b7271dd44af7d0bf8",
+    "deck": "c2a358707b5db1c383ded0807a774ebc8720021397ca96b41545b845eeaad2a1"
+  },
+  "parent": "a4fe7cc6d51f9ebac33f465bdf62189493ca6c32",
+  "dispatch": "3784e833da34f83bcf56f4d73f21816622e34023",
+  "method": "Windows release, keyboard and pointer from dev003_drive.py. No state edits. Timings exclude first presentation.",
+  "runs": {
+    "campaign": {
+      "version": "4.8-stable (official)",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "initial_records": [
+        false,
+        false
+      ],
+      "deck_ready_ms": 1069,
+      "seconds": 111.118678,
+      "frames": 9985,
+      "mean_fps": 90.01,
+      "p95_ms": 11.82,
+      "max_ms": 19.65,
+      "over_50ms": 0,
+      "shots": 36,
+      "focus_lost": 1,
+      "events": [
+        {
+          "bed": 0,
+          "event": "release",
+          "load": [
+            true,
+            true,
+            false
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 37.688138
+        },
+        {
+          "event": "av_accept",
+          "wall": 43.77503
+        },
+        {
+          "channel": 0,
+          "event": "separation",
+          "local": [
+            -0.17188835144043,
+            0.163695335388184,
+            2.68999481201172
+          ],
+          "section": 2,
+          "wall": 45.020087
+        },
+        {
+          "angle": 0.0,
+          "distance": 7.49004459381104,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            7.49004459381104
+          ],
+          "speed": 6.81401254865044e-11,
+          "wall": 51.685862
+        },
+        {
+          "damaged": [],
+          "equipment": [
+            true,
+            true,
+            false
+          ],
+          "event": "result",
+          "fired": [
+            1,
+            0,
+            0
+          ],
+          "hits": [
+            1,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "完成",
+          "remaining": [
+            35,
+            6,
+            12
+          ],
+          "sections": [
+            2
+          ],
+          "wall": 57.68587
+        },
+        {
+          "bed": 0,
+          "event": "release",
+          "load": [
+            true,
+            true,
+            false
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 79.809057
+        },
+        {
+          "event": "av_accept",
+          "wall": 86.096998
+        },
+        {
+          "channel": 0,
+          "event": "separation",
+          "local": [
+            -0.17188835144043,
+            0.163695335388184,
+            2.68999481201172
+          ],
+          "section": 2,
+          "wall": 87.36407
+        },
+        {
+          "event": "fin_pulse",
+          "from": [
+            -18.9653091430664,
+            -3.66365742683411,
+            -79.2817687988281
+          ],
+          "target": "SILT-2",
+          "unit": 3,
+          "wall": 89.885917
+        },
+        {
+          "channel": 2,
+          "event": "separation",
+          "local": [
+            -3.75063323974609,
+            -0.83586573600769,
+            2.69000244140625
+          ],
+          "section": 0,
+          "wall": 89.886157
+        },
+        {
+          "event": "fin_pulse",
+          "from": [
+            17.0530109405518,
+            24.866283416748,
+            -79.2967834472656
+          ],
+          "target": "SILT-2",
+          "unit": 1,
+          "wall": 89.963697
+        },
+        {
+          "channel": 2,
+          "event": "separation",
+          "local": [
+            1.0804386138916,
+            3.37593650817871,
+            2.69000244140625
+          ],
+          "section": 3,
+          "wall": 89.963983
+        },
+        {
+          "event": "fin_pulse",
+          "from": [
+            -10.878945350647,
+            19.1849517822266,
+            -88.262336730957
+          ],
+          "target": "SILT-2",
+          "unit": 2,
+          "wall": 89.985972
+        },
+        {
+          "event": "relay_off",
+          "local": [
+            -1.81842708587646,
+            1.81521415710449,
+            0.699996948242188
+          ],
+          "wall": 89.986071
+        },
+        {
+          "event": "fin_pulse",
+          "from": [
+            36.9323348999023,
+            7.65707159042358,
+            -88.2535781860352
+          ],
+          "target": "SILT-2",
+          "unit": 0,
+          "wall": 90.130398
+        },
+        {
+          "event": "fin_pulse",
+          "from": [
+            0.958851218223572,
+            -20.8328704833984,
+            -88.2714157104492
+          ],
+          "target": "SILT-2",
+          "unit": 4,
+          "wall": 90.219282
+        },
+        {
+          "event": "fin_pulse",
+          "from": [
+            28.9053993225098,
+            -15.2077760696411,
+            -79.2894592285156
+          ],
+          "target": "SILT-2",
+          "unit": 5,
+          "wall": 91.919285
+        },
+        {
+          "channel": 2,
+          "event": "separation",
+          "local": [
+            2.67017364501953,
+            -2.5400857925415,
+            2.69000244140625
+          ],
+          "section": 1,
+          "wall": 91.919547
+        },
+        {
+          "angle": 0.0,
+          "distance": 10.8655138015747,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            10.8655138015747
+          ],
+          "speed": 8.13567685442607e-11,
+          "wall": 101.74095
+        },
+        {
+          "damaged": [],
+          "equipment": [
+            true,
+            true,
+            false
+          ],
+          "event": "result",
+          "fired": [
+            1,
+            1,
+            6
+          ],
+          "hits": [
+            1,
+            1,
+            6
+          ],
+          "mission": "武器测试",
+          "outcome": "完成",
+          "remaining": [
+            35,
+            5,
+            6
+          ],
+          "sections": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "wall": 107.740787
+        }
+      ],
+      "phase_times": [
+        [
+          "bunks",
+          0.014
+        ],
+        [
+          "cross",
+          0.723
+        ],
+        [
+          "locker",
+          3.209
+        ],
+        [
+          "walk",
+          4.943
+        ],
+        [
+          "brief",
+          8.042
+        ],
+        [
+          "reveal",
+          9.286
+        ],
+        [
+          "fit",
+          11.475
+        ],
+        [
+          "board",
+          17.198
+        ],
+        [
+          "panel",
+          22.198
+        ],
+        [
+          "voyage",
+          24.288
+        ],
+        [
+          "launch",
+          30.675
+        ],
+        [
+          "flight",
+          37.688
+        ],
+        [
+          "recover",
+          51.687
+        ],
+        [
+          "results",
+          57.688
+        ],
+        [
+          "brief",
+          59.119
+        ],
+        [
+          "reveal",
+          60.286
+        ],
+        [
+          "fit",
+          62.442
+        ],
+        [
+          "board",
+          65.309
+        ],
+        [
+          "panel",
+          70.309
+        ],
+        [
+          "voyage",
+          71.932
+        ],
+        [
+          "launch",
+          72.797
+        ],
+        [
+          "flight",
+          79.809
+        ],
+        [
+          "recover",
+          101.743
+        ],
+        [
+          "results",
+          107.743
+        ],
+        [
+          "bunks",
+          109.085
+        ],
+        [
+          "overwrite",
+          110.063
+        ],
+        [
+          "bunks",
+          110.374
+        ]
+      ],
+      "audio": {
+        "channels": 2,
+        "hz": 48000,
+        "seconds": 111.115,
+        "peak_dbfs": -5.42,
+        "rail_samples": 0
+      },
+      "recorded_images": 3330,
+      "video": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1",
+          "duration": "110.966667"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "duration": "110.966000"
+        }
+      ],
+      "video_hash": "269ed4b4a6f4a3b22c94954f18547b475684c5b3bcbf95dd9e655e247562ae14"
+    },
+    "restart": {
+      "version": "4.8-stable (official)",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "initial_records": [
+        true,
+        false
+      ],
+      "deck_ready_ms": 797,
+      "seconds": 27.785267,
+      "frames": 2492,
+      "mean_fps": 90.0,
+      "p95_ms": 11.92,
+      "max_ms": 25.08,
+      "over_50ms": 0,
+      "shots": 6,
+      "focus_lost": 0,
+      "events": [
+        {
+          "bed": 0,
+          "event": "release",
+          "load": [
+            true,
+            true,
+            false
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 9.51961
+        },
+        {
+          "angle": 0.0,
+          "distance": 7.49004459381104,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            7.49004459381104
+          ],
+          "speed": 6.51861620237781e-11,
+          "wall": 20.406945
+        },
+        {
+          "damaged": [],
+          "equipment": [
+            true,
+            true,
+            false
+          ],
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "完成",
+          "remaining": [
+            35.0,
+            5.0,
+            6.0
+          ],
+          "sections": [],
+          "wall": 26.4068
+        }
+      ],
+      "phase_times": [
+        [
+          "bunks",
+          0.016
+        ],
+        [
+          "panel",
+          0.626
+        ],
+        [
+          "voyage",
+          2.009
+        ],
+        [
+          "launch",
+          2.508
+        ],
+        [
+          "flight",
+          9.52
+        ],
+        [
+          "recover",
+          20.408
+        ],
+        [
+          "results",
+          26.409
+        ]
+      ],
+      "audio": {
+        "channels": 2,
+        "hz": 48000,
+        "seconds": 27.776,
+        "peak_dbfs": -8.16,
+        "rail_samples": 0
+      },
+      "recorded_images": 834,
+      "video": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1",
+          "duration": "27.733333"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "duration": "27.718000"
+        }
+      ],
+      "video_hash": "521d3a378be49c34e4a859a002053a1dda62fb9781ccfef4c70221fc868f0cda"
+    },
+    "regress": {
+      "version": "4.8-stable (official)",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "initial_records": [
+        false,
+        false
+      ],
+      "deck_ready_ms": 1016,
+      "seconds": 63.90769,
+      "frames": 5739,
+      "mean_fps": 90.02,
+      "p95_ms": 11.83,
+      "max_ms": 18.54,
+      "over_50ms": 0,
+      "shots": 24,
+      "focus_lost": 0,
+      "events": [
+        {
+          "bed": 1,
+          "event": "release",
+          "load": [
+            true,
+            false,
+            true
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 36.364267
+        },
+        {
+          "event": "av_accept",
+          "wall": 50.951794
+        },
+        {
+          "damaged": [
+            "thruster",
+            "arm",
+            "sensor"
+          ],
+          "equipment": [
+            true,
+            false,
+            true
+          ],
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "中止",
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "sections": [],
+          "wall": 63.284839
+        }
+      ],
+      "phase_times": [
+        [
+          "bunks",
+          0.013
+        ],
+        [
+          "cross",
+          0.688
+        ],
+        [
+          "locker",
+          3.185
+        ],
+        [
+          "bunks",
+          3.552
+        ],
+        [
+          "overwrite",
+          3.986
+        ],
+        [
+          "cross",
+          4.41
+        ],
+        [
+          "locker",
+          6.908
+        ],
+        [
+          "walk",
+          7.409
+        ],
+        [
+          "brief",
+          10.508
+        ],
+        [
+          "reveal",
+          11.052
+        ],
+        [
+          "fit",
+          13.108
+        ],
+        [
+          "brief",
+          19.408
+        ],
+        [
+          "reveal",
+          19.874
+        ],
+        [
+          "fit",
+          20.374
+        ],
+        [
+          "board",
+          23.197
+        ],
+        [
+          "panel",
+          28.197
+        ],
+        [
+          "voyage",
+          28.987
+        ],
+        [
+          "launch",
+          29.352
+        ],
+        [
+          "flight",
+          36.364
+        ],
+        [
+          "results",
+          63.288
+        ]
+      ]
+    },
+    "early": {
+      "version": "4.8-stable (official)",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "initial_records": [
+        false,
+        false
+      ],
+      "deck_ready_ms": 1025,
+      "seconds": 40.868867,
+      "frames": 3665,
+      "mean_fps": 90.03,
+      "p95_ms": 11.82,
+      "max_ms": 20.37,
+      "over_50ms": 0,
+      "shots": 6,
+      "focus_lost": 0,
+      "events": [
+        {
+          "bed": 0,
+          "event": "release",
+          "load": [
+            true,
+            true,
+            true
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 19.214053
+        },
+        {
+          "event": "av_accept",
+          "wall": 25.746225
+        },
+        {
+          "angle": 0.0,
+          "distance": 7.80324363708496,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            7.80324363708496
+          ],
+          "speed": 7.78327402528589e-11,
+          "wall": 33.46823
+        },
+        {
+          "damaged": [],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "武器测试",
+          "outcome": "提前返航",
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "sections": [],
+          "wall": 39.468044
+        }
+      ],
+      "phase_times": [
+        [
+          "bunks",
+          0.014
+        ],
+        [
+          "panel",
+          0.592
+        ],
+        [
+          "fit",
+          0.958
+        ],
+        [
+          "brief",
+          1.381
+        ],
+        [
+          "reveal",
+          1.846
+        ],
+        [
+          "fit",
+          2.146
+        ],
+        [
+          "board",
+          6.392
+        ],
+        [
+          "panel",
+          11.381
+        ],
+        [
+          "voyage",
+          11.771
+        ],
+        [
+          "launch",
+          12.202
+        ],
+        [
+          "flight",
+          19.214
+        ],
+        [
+          "recover",
+          33.47
+        ],
+        [
+          "results",
+          39.47
+        ]
+      ]
+    },
+    "contact": {
+      "version": "4.8-stable (official)",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "initial_records": [
+        false,
+        false
+      ],
+      "deck_ready_ms": 1029,
+      "seconds": 16.815357,
+      "frames": 1500,
+      "mean_fps": 90.06,
+      "p95_ms": 11.9,
+      "max_ms": 20.27,
+      "over_50ms": 0,
+      "shots": 1,
+      "focus_lost": 0,
+      "events": [
+        {
+          "bed": 0,
+          "event": "release",
+          "load": [
+            true,
+            true,
+            true
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 8.393489
+        },
+        {
+          "damaged": [
+            "arm"
+          ],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "中止",
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "sections": [],
+          "wall": 16.814562
+        }
+      ],
+      "phase_times": [
+        [
+          "bunks",
+          0.014
+        ],
+        [
+          "panel",
+          0.583
+        ],
+        [
+          "voyage",
+          1.017
+        ],
+        [
+          "launch",
+          1.382
+        ],
+        [
+          "flight",
+          8.394
+        ]
+      ],
+      "on_contact": {
+        "arm_fault": true,
+        "thruster_fault": false,
+        "aim_limit": 0.122173047639603,
+        "failure": false,
+        "returning": false,
+        "progress": {
+          "damaged": [
+            "arm"
+          ],
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "进行中",
+          "sections": []
+        }
+      }
+    },
+    "failure": {
+      "version": "4.8-stable (official)",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "initial_records": [
+        false,
+        false
+      ],
+      "deck_ready_ms": 1012,
+      "seconds": 30.498379,
+      "frames": 2732,
+      "mean_fps": 90.03,
+      "p95_ms": 11.87,
+      "max_ms": 20.71,
+      "over_50ms": 0,
+      "shots": 3,
+      "focus_lost": 0,
+      "events": [
+        {
+          "bed": 0,
+          "event": "release",
+          "load": [
+            true,
+            true,
+            true
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "wall": 8.410363
+        },
+        {
+          "angle": 0.159976744100892,
+          "distance": 6.23054361343384,
+          "event": "dock",
+          "offset": [
+            0.700714826583862,
+            -0.000167965888977051,
+            6.19101524353027
+          ],
+          "speed": 6.60720367307022e-11,
+          "wall": 23.264531
+        },
+        {
+          "damaged": [
+            "arm"
+          ],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "失败",
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "sections": [],
+          "wall": 29.264565
+        }
+      ],
+      "phase_times": [
+        [
+          "bunks",
+          0.014
+        ],
+        [
+          "panel",
+          0.611
+        ],
+        [
+          "voyage",
+          0.967
+        ],
+        [
+          "launch",
+          1.399
+        ],
+        [
+          "flight",
+          8.41
+        ],
+        [
+          "recover",
+          23.266
+        ],
+        [
+          "results",
+          29.267
+        ]
+      ],
+      "on_contact": {
+        "arm_fault": true,
+        "thruster_fault": false,
+        "aim_limit": 0.122173047639603,
+        "failure": true,
+        "returning": true,
+        "progress": {
+          "damaged": [
+            "arm"
+          ],
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "mission": "自由训练",
+          "outcome": "进行中",
+          "sections": []
+        }
+      }
+    }
+  },
+  "bed_after_test": {
+    "ammo": [
+      35.0,
+      5.0,
+      6.0
+    ],
+    "history": [
+      {
+        "damaged": [],
+        "equipment": [
+          true,
+          true,
+          false
+        ],
+        "fired": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "hits": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "mission": "自由训练",
+        "outcome": "完成",
+        "remaining": [
+          35.0,
+          6.0,
+          12.0
+        ],
+        "sections": [
+          2.0
+        ]
+      },
+      {
+        "damaged": [],
+        "equipment": [
+          true,
+          true,
+          false
+        ],
+        "fired": [
+          1.0,
+          1.0,
+          6.0
+        ],
+        "hits": [
+          1.0,
+          1.0,
+          6.0
+        ],
+        "mission": "武器测试",
+        "outcome": "完成",
+        "remaining": [
+          35.0,
+          5.0,
+          6.0
+        ],
+        "sections": [
+          2.0,
+          0.0,
+          3.0,
+          1.0
+        ]
+      },
+      {
+        "damaged": [],
+        "equipment": [
+          true,
+          true,
+          false
+        ],
+        "fired": [
+          0,
+          0,
+          0
+        ],
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "mission": "自由训练",
+        "outcome": "完成",
+        "remaining": [
+          35.0,
+          5.0,
+          6.0
+        ],
+        "sections": []
+      }
+    ],
+    "load": [
+      true,
+      true,
+      false
+    ],
+    "pilot": 1.0,
+    "prefs": {
+      "advanced": true,
+      "focus": 1.0,
+      "gun": 1.0,
+      "look": 1.0,
+      "support": false,
+      "toggle": false,
+      "x": 1.20000004768372,
+      "y": 1.20000004768372
+    },
+    "suit": 1.0,
+    "version": 1.0
+  },
+  "package_sha256": "7ed5d5e68b779c3b4c7c5f82644f1cfab2e832d3b54efd773df74281ff5b15b9",
+  "local_files": {
+    "carrier.blend": "be6932ab91ebd575baac45a2081b30ef6409727f454aaac3aa6d17a890f74b19",
+    "sortie-rig.blend": "728469eb0e83f0a1f320ba9dca9d4ce924c2b53eaa007741f2b08cbb2dda2ccc"
+  },
+  "launcher": {
+    "title": "Regz V2 - Carrier Sortie",
+    "sha256": "DC95779BBA3731428E0619389805CBA3FB1217F8B800469BF4F3798D9EF0B8FD",
+    "responsive": true,
+    "exit": 0
+  },
+  "restart_panel": {
+    "pilot": 1.0,
+    "suit": 1.0,
+    "runs": 2,
+    "ammo": [
+      35.0,
+      5.0,
+      6.0
+    ],
+    "loaded": [
+      true,
+      true,
+      false
+    ]
+  },
+  "restored_before_resupply": {
+    "ammo": [
+      35,
+      6,
+      12
+    ],
+    "loaded": [
+      true,
+      true,
+      false
+    ],
+    "runs": 1
+  },
+  "after_resupply": {
+    "ammo": [
+      36,
+      6,
+      12
+    ],
+    "loaded": [
+      true,
+      true,
+      false
+    ],
+    "runs": 1
+  },
+  "checks": {
+    "no launcher": {
+      "frame": "003.png",
+      "shots": 0,
+      "independent_aim": false,
+      "loaded": [
+        true,
+        false,
+        true
+      ],
+      "active": 0,
+      "progress": {
+        "damaged": [],
+        "fired": [
+          0,
+          0,
+          0
+        ],
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "mission": "自由训练",
+        "outcome": "进行中",
+        "sections": []
+      }
+    },
+    "support": {
+      "frame": "004.png",
+      "two_handed": true,
+      "ready": true
+    },
+    "precision": {
+      "frame": "005.png",
+      "weapon_mode": "PRECISION",
+      "assist_point": [
+        9.0,
+        2.0,
+        -118.0
+      ]
+    },
+    "independent": {
+      "frame": "006.png",
+      "independent_aim": true,
+      "hull_forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "muzzle_direction": [
+        0.0636512711644173,
+        -0.0606171078979969,
+        -0.99612957239151
+      ]
+    },
+    "focus": {
+      "frame": "007.png",
+      "focus_mode": true,
+      "zoom": 2.0
+    },
+    "look": {
+      "frame": "008.png",
+      "look": true,
+      "seat_camera": {
+        "basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.998656630516052,
+            0.0518175363540649
+          ],
+          [
+            0.0,
+            -0.0518175363540649,
+            0.998656630516052
+          ]
+        ],
+        "origin": [
+          6.11917049001249e-17,
+          1.45000004768372,
+          0.259999990463257
+        ]
+      },
+      "zoom": 1.0
+    },
+    "status loan": {
+      "frame": "009.png",
+      "borrowed": true
+    },
+    "identity": {
+      "frame": "011.png",
+      "preview": "SILT-2",
+      "id_held": true
+    },
+    "accepted": {
+      "frame": "012.png",
+      "reference_id": "SILT-2"
+    },
+    "pointer": {
+      "frame": "013.png",
+      "pointer_active": true
+    },
+    "touch": {
+      "frame": "014.png",
+      "contact_count": 1,
+      "last_touch_slot": 1
+    },
+    "faults": {
+      "frame": "015.png",
+      "arm_fault": true,
+      "thruster_fault": true,
+      "aim_limit": 0.122173047639603
+    },
+    "ack": {
+      "frame": "016.png",
+      "alerts": [
+        {
+          "acknowledged": true,
+          "id": "arm",
+          "name": "Right arm drive",
+          "pending_tone": false,
+          "priority": 2,
+          "state": "LIMIT",
+          "unit": "deg",
+          "value": 7.0
+        },
+        {
+          "acknowledged": false,
+          "id": "thruster",
+          "name": "Port main jet",
+          "pending_tone": false,
+          "priority": 2,
+          "state": "LIMIT",
+          "unit": "%",
+          "value": 18
+        }
+      ]
+    },
+    "lost": {
+      "frame": "017.png",
+      "feed_enabled": false,
+      "KITE-7": "LOST"
+    },
+    "restored": {
+      "frame": "018.png",
+      "feed_enabled": true,
+      "KITE-7": "LIVE"
+    },
+    "separation": {
+      "frame": "019.png",
+      "remote_units": [
+        "展",
+        "展",
+        "展",
+        "展",
+        "展",
+        "离"
+      ]
+    },
+    "boost": {
+      "frame": "020.png",
+      "coupled": false,
+      "boost_active": true,
+      "speed": 8.89941310882568,
+      "speed_limit": 280.0
+    },
+    "coast": {
+      "frame": "021.png",
+      "coupled": false,
+      "speed": 10.3045816421509
+    },
+    "brake": {
+      "frame": "022.png",
+      "brake_input": true,
+      "speed": 8.69665050506592
+    },
+    "card": {
+      "frame": "023.png",
+      "shots": 0,
+      "move_input": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "abort": {
+      "frame": "024.png",
+      "loaded": [
+        true,
+        false,
+        true
+      ],
+      "active": 0,
+      "progress": {
+        "damaged": [
+          "thruster",
+          "arm",
+          "sensor"
+        ],
+        "equipment": [
+          true,
+          false,
+          true
+        ],
+        "fired": [
+          0,
+          0,
+          0
+        ],
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "mission": "自由训练",
+        "outcome": "中止",
+        "remaining": [
+          36,
+          6,
+          12
+        ],
+        "sections": []
+      }
+    }
+  },
+  "screenshots": 76
+}

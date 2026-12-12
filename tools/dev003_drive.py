@@ -12,7 +12,7 @@ p.add_argument("name")
 p.add_argument("--exe",action="store_true")
 p.add_argument("--film",action="store_true")
 p.add_argument("--profile",default='sandbox')
-p.add_argument("--test",choices=["campaign","restart","regress","early","contact"],default="campaign")
+p.add_argument("--test",choices=["campaign","restart","regress","early","contact","failure"],default="campaign")
 args=p.parse_args()
 root=args.root.resolve()
 out=root/args.name
@@ -367,8 +367,42 @@ def contact():
         snap("contact")
     finally:c.edge("Shift",False)
 
+def failure():
+    stage("bunks")
+    key("Q")
+    stage("panel")
+    key("Enter")
+    stage("voyage")
+    key("Enter")
+    stage("flight",.1)
+    c.edge("Shift",True)
+    try:
+        c.edge("W",True)
+        wait(lambda a:a["failure"],6)
+    finally:
+        c.edge("W",False)
+        c.edge("Shift",False)
+    snap("range failure")
+    time.sleep(.9)
+    for i in range(4):
+        a=data()
+        if a['eligible']:break
+        direction='S' if a['gate']['offset'][2]>0 else 'W'
+        deceleration=11.25 if direction=='S' else 3.35
+        c.edge(direction,True)
+        try:
+            wait(lambda x:abs(x['gate']['offset'][2])<6+(x['gate']['speed']+.8)**2/(2*deceleration),12)
+        finally:c.edge(direction,False)
+        wait(lambda x:x['gate']['speed']<.3,8)
+    assert data()["eligible"],data()
+    snap("failure approach")
+    key("L")
+    a=stage("results",1)
+    assert a['progress']['outcome']=='失败'
+    snap('failure saved')
+
 if __name__=="__main__":
     start()
     try:
-        {"campaign":campaign,"restart":restart,"regress":regression,"early":early,"contact":contact}[args.test]()
+        {"campaign":campaign,"restart":restart,"regress":regression,"early":early,"contact":contact,"failure":failure}[args.test]()
     finally:c.close()
