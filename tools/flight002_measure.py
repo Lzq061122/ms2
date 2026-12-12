@@ -38,6 +38,9 @@ def check_frame(path):
         return count
 
     h=s["avionics"]["flight_hud"]
+    if not h: return {"pixels":[width,height],"controller":"001A","speed":s["speed"]}
+    if s["exterior"] or s["inspection"] or s["diagnostic_view"]:
+        return {"pixels":[width,height],"path":"CABIN HUD HIDDEN"}
     a=s["avionics"]["aim_projection"]
     row={"pixels":[width,height],"speed":s["speed"],"limit":s["speed_limit"],
          "hull_velocity_angle_deg":angle(s["hull_forward"],s["velocity"]) if s["speed"]>.15 else None,
@@ -66,7 +69,7 @@ def check_frame(path):
 def sample_summary(folder):
     entries=[json.loads(x) for x in (folder/"states.jsonl").read_text(encoding="utf-8").splitlines()]
     draw=[s["avionics"]["flight_hud"]["draw_us_previous"] for s in entries
-          if s["avionics"].get("flight_hud",{}).get("draw_us_previous",0)>0 and s["avionics"]["flight_hud"].get("advanced")]
+          if not (s["exterior"] or s["inspection"] or s["diagnostic_view"]) and s["avionics"].get("flight_hud",{}).get("draw_us_previous",0)>0 and s["avionics"]["flight_hud"].get("advanced")]
     frames=np.loadtxt(folder/"frames-us.csv")
     return {"median_render_fps":float(1e6/np.median(frames[1:])),
             "advanced_draw_cpu_median_us":median(draw) if draw else None,

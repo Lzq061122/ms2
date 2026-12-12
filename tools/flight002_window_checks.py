@@ -10,9 +10,9 @@ from dev002_drive import Client, USER
 from flight002_drive import wheel
 
 
-def window(exe, root, name, fps):
+def window(exe, root, name, fps, extra=()):
     return Client(SimpleNamespace(exe=exe, out=root/name, fps=fps, width=1920, tour=False,
-                                  game_args=["--control-trace"]))
+                                  game_args=["--control-trace",*extra]))
 
 
 def checks(exe, out):
@@ -76,9 +76,46 @@ def checks(exe, out):
         g.close()
 
 
+def envelope(exe,out):
+    g=window(exe,out,"envelope",60)
+    try:
+        g.foreground()
+        g.shot("idle-start")
+        time.sleep(20)
+        g.shot("idle-end")
+        g.hold(["W"],.35)
+        g.shot("short-release")
+        time.sleep(.7)
+        g.hold(["S","A","Ctrl"],.7)
+        g.shot("three-axis-reverse")
+        time.sleep(1.1)
+        g.hold(["PgUp"],4.85)
+        time.sleep(.55)
+        g.shot("near-vertical")
+        g.hold(["PgUp"],.5)
+        g.shot("past-vertical")
+        wheel(g,-26)
+        g.hold(["W"],.5)
+        g.shot("zero-limit")
+        wheel(g,30)
+        g.shot("max-limit")
+    finally:
+        g.close()
+    g=window(exe,out,"baseline-switch",60,["--flight-001a"])
+    try:
+        g.foreground()
+        s=g.shot("001a-mode")
+        assert not s["ms_ifcs"] and s["airframe"]=="RX-93"
+        g.hold(["W"],.37)
+        g.shot("001a-short")
+    finally:
+        g.close()
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out",type=Path)
     parser.add_argument("--exe",type=Path,required=True)
+    parser.add_argument("--envelope",action="store_true")
     args=parser.parse_args()
-    checks(args.exe,args.out)
+    (envelope if args.envelope else checks)(args.exe,args.out)

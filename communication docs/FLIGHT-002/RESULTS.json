@@ -1,0 +1,1293 @@
+{
+  "build": {
+    "source": "803262f5a458f9df3fa72403cb9fa89239a6925f",
+    "sha256": "3A00C267F48D12D255502E4B92F14A81489CE3EB849C22FDBAF8CB86D88812AF",
+    "engine": "4.8.stable.official.6b1d9928d",
+    "baseline": "b3e040e5b7db9459fac53f2b6fe056754f03edc4",
+    "zip_sha256": "7fefedd1a9ad75dfd08e24b377777db96ed3ab201dc4d77ee442bcc7a94e7f18"
+  },
+  "physics_hz": 60,
+  "matched_initial_speed_mps": 16.34,
+  "low_speed_threshold_mps": 0.18,
+  "physics_fixture": {
+    "baseline": {
+      "allocator": {
+        "max_cone_excess_deg": 5.33263043323018e-06,
+        "max_force_residual_N": 0.0625171661376953,
+        "max_over_health": 0.0
+      },
+      "auto_damaged": {
+        "final_mps": 0.179212644696236,
+        "meters": 27.1428833007813,
+        "seconds": 4.13333333333333
+      },
+      "auto_healthy": {
+        "final_mps": 0.179212644696236,
+        "meters": 27.1428833007813,
+        "seconds": 4.13333333333333
+      },
+      "candidate": false,
+      "decoupled_over_limit": {
+        "coast_mps": 10.0,
+        "lateral_gain_mps": 3.59999775886536,
+        "reversed_input_mps": 7.21266508102417,
+        "tangent_mps": 10.6282634735107
+      },
+      "failures": [],
+      "manual_damaged": {
+        "final_mps": 0.179212644696236,
+        "meters": 27.1428833007813,
+        "seconds": 4.13333333333333
+      },
+      "manual_healthy": {
+        "final_mps": 0.179212644696236,
+        "meters": 27.1428833007813,
+        "seconds": 4.13333333333333
+      },
+      "mouse_16deg": {
+        "overshoot_deg": 0.329151814802923,
+        "within_1deg_s": 0.983333333333333
+      }
+    },
+    "candidate": {
+      "allocator": {
+        "max_cone_excess_deg": 4.08295542442261e-06,
+        "max_force_residual_N": 0.0937701091170311,
+        "max_over_health": 1.07758620693232e-07
+      },
+      "auto_damaged": {
+        "final_mps": 0.0788655355572701,
+        "meters": 19.0198364257813,
+        "seconds": 2.33333333333333
+      },
+      "auto_healthy": {
+        "final_mps": 0.123321898281574,
+        "meters": 18.9348754882813,
+        "seconds": 2.31666666666667
+      },
+      "candidate": true,
+      "decoupled_over_limit": {
+        "coast_mps": 10.0,
+        "lateral_gain_mps": 3.45102572441101,
+        "reversed_input_mps": 6.60833740234375,
+        "tangent_mps": 9.99999904632568
+      },
+      "failures": [],
+      "manual_damaged": {
+        "final_mps": 0.0788636282086372,
+        "meters": 19.0198364257813,
+        "seconds": 2.33333333333333
+      },
+      "manual_healthy": {
+        "final_mps": 0.171651020646095,
+        "meters": 14.8634033203125,
+        "seconds": 1.81666666666667
+      },
+      "mouse_16deg": {
+        "overshoot_deg": 0.136950291558765,
+        "within_1deg_s": 0.833333333333333
+      }
+    }
+  },
+  "normal_window": {
+    "airframe": "RX-93",
+    "targets": [
+      "SILT-2",
+      "KITE-7"
+    ],
+    "pure_forward_displacement_m": [
+      0.0,
+      0.0,
+      -30.1758117675781
+    ],
+    "pure_forward_after_release_speed_mps": 17.1499652862549,
+    "pure_forward_hull_change_deg": 0.0,
+    "active_brake_speed_mps": 0.609948694705963,
+    "follow_mouse_heading_deg": 20.309607558023128,
+    "independent_reference_change_deg": 0.0,
+    "independent_muzzle_change_deg": 19.058331325495832,
+    "coast_velocity_change_mps": 0.0,
+    "strafe_velocity_change_mps": 2.520015110711998,
+    "failed_thrust_capacity_percent": 18,
+    "arm_limit_deg": 6.9999999999999964,
+    "screen_touch_count": 1
+  },
+  "devices": [
+    "inspect_two_faults_and_restore",
+    "loan_conflict_and_focus_loss",
+    "early_F_release_cancels_before_contact",
+    "real_right_screen_touch_uv",
+    "F_focus_loss",
+    "short_Y_does_not_replace_reference",
+    "Y_accept_selects_without_shooting",
+    "turning_away_cancels_identity",
+    "feed_loss_rejects_Y_and_stale_list_with_identity_preserved",
+    "Y_focus_loss",
+    "optional_shortcuts_off_and_no_unintended_shots"
+  ],
+  "stationary": {
+    "seconds": 20.105928000000002,
+    "reference_drift_deg": 0.0,
+    "accepted_motion_events": 0
+  },
+  "micro_motion": {
+    "accepted_events": 31,
+    "target_samples": 31,
+    "target_ms_min_median_max": [
+      0.32399999999999096,
+      0.4210000000000047,
+      11.842999999999826
+    ],
+    "first_drawn_optical_pose_ms_min_median_max": [
+      2.30599999999992,
+      2.99399999999928,
+      17.2059999999998
+    ]
+  },
+  "projection": {
+    "units": "captured content pixels, excluding letterbox bars",
+    "path_visible_samples": 15,
+    "max_velocity_error_px": 0.0001867920661660973,
+    "min_visible_velocity_wings_of_2": 2,
+    "muzzle_visible_samples": 60,
+    "max_muzzle_error_px": 0.00021905783550588316,
+    "min_visible_muzzle_strokes_of_3": 3,
+    "max_muzzle_ray_deg": 4.300536734111844e-06,
+    "max_actual_scale_error_mps": 8.006928453596629e-13,
+    "max_limiter_scale_error_mps": 7.140954494389007e-13,
+    "max_load_fraction_error": 4.440892098500626e-16
+  },
+  "film": {
+    "width": 1920,
+    "height": 1080,
+    "duration_seconds": 33.672,
+    "viewport_readbacks": 996,
+    "video": "H.264 30 fps",
+    "audio": "AAC stereo from live game mix"
+  },
+  "window_samples": {
+    "1440p": {
+      "frames": {
+        "seat": {
+          "pixels": [
+            2560,
+            1440
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 6.988778763695817e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "forward": {
+          "pixels": [
+            2560,
+            1440
+          ],
+          "speed": 6.56250476837158,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 2.721606510700499e-07,
+          "path": "VISIBLE",
+          "path_error_px": 2.1948871045886844e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 4.447019986883181e-05,
+          "muzzle_ray_deg": 4.751262607693275e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 1.580957587066223e-13,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 3.0531133177191805e-16
+        }
+      },
+      "timing": {
+        "median_render_fps": 90.04141905276427,
+        "advanced_draw_cpu_median_us": 581.5,
+        "advanced_draw_cpu_p95_us": 646.75
+      }
+    },
+    "2160p": {
+      "frames": {
+        "seat": {
+          "pixels": [
+            3840,
+            2160
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 0.00016739293497952087,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "forward": {
+          "pixels": [
+            3840,
+            2160
+          ],
+          "speed": 6.56250476837158,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 2.721606510700499e-07,
+          "path": "VISIBLE",
+          "path_error_px": 3.292330651391796e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 7.846264067621151e-05,
+          "muzzle_ray_deg": 4.751262607693275e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 1.580957587066223e-13,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 3.0531133177191805e-16
+        }
+      },
+      "timing": {
+        "median_render_fps": 60.02761270184285,
+        "advanced_draw_cpu_median_us": 689.5,
+        "advanced_draw_cpu_p95_us": 868.8999999999999
+      }
+    },
+    "baseline-switch": {
+      "frames": {
+        "001a-mode": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "controller": "001A",
+          "speed": 0.0
+        },
+        "001a-short": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "controller": "001A",
+          "speed": 1.96728265285492
+        }
+      },
+      "timing": {
+        "median_render_fps": 60.024009603841534,
+        "advanced_draw_cpu_median_us": null,
+        "advanced_draw_cpu_p95_us": null
+      }
+    },
+    "devices": {
+      "frames": {
+        "normal": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 4.568523830237119e-06,
+          "muzzle_ray_deg": 2.34761165581234e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "port-jet-detail": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "arm-detail": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "dual-fault-receipt": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "duplicate-plot-focus": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "right-screen-touch": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "Y-ready": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 9.496701167769972e-06,
+          "muzzle_ray_deg": 2.099085480039912e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "expired-row-rejected": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 9.469029823589689e-05,
+          "muzzle_ray_deg": 1.0135778042318311e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        }
+      },
+      "timing": {
+        "median_render_fps": 90.44044496698923,
+        "advanced_draw_cpu_median_us": 595.5,
+        "advanced_draw_cpu_p95_us": 723.0
+      }
+    },
+    "drive": {
+      "frames": {
+        "seat": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "auto-brake": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 16.4499683380127,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 2.8368244830247266e-07,
+          "path": "VISIBLE",
+          "path_error_px": 1.107433952587084e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 3.6838096171479704e-05,
+          "muzzle_ray_deg": 3.5754399183096614e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 6.039613253960852e-14,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 3.885780586188048e-16
+        },
+        "manual-brake": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 16.2066383361816,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 1.6100311858435086e-07,
+          "path": "VISIBLE",
+          "path_error_px": 1.1890201807287254e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 6.814937961948517e-05,
+          "muzzle_ray_deg": 0.0,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 1.2789769243681803e-13,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 2.220446049250313e-16
+        },
+        "limit-15": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 15.0,
+          "limit": 15.0,
+          "hull_velocity_angle_deg": 6.06509634726465e-11,
+          "path": "VISIBLE",
+          "path_error_px": 1.4398002289260871e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 5.731029760849705e-05,
+          "muzzle_ray_deg": 0.0,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 3.618915179919496e-25
+        },
+        "lower-limit": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 14.6499996185303,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 2.8569856496320104e-09,
+          "path": "VISIBLE",
+          "path_error_px": 1.4347936107471946e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 1.2781524829089422e-05,
+          "muzzle_ray_deg": 0.0,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 6.394884621840902e-13,
+          "limit_tape_error_mps": 6.874500968478969e-13,
+          "load_fraction_error": 3.885780586188048e-16
+        },
+        "velocity-left-edge": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 50.82301840821764,
+          "path": "EDGE",
+          "muzzle_error_px": 1.7202694010355836e-05,
+          "muzzle_ray_deg": 1.7178587687016476e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.4283687000424834e-13,
+          "limit_tape_error_mps": 3.4283687000424834e-13,
+          "load_fraction_error": 3.1763735522036263e-22
+        },
+        "quarter-turn": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 91.06449844989285,
+          "path": "BACK",
+          "muzzle_error_px": 0.00011119870249300795,
+          "muzzle_ray_deg": 4.7178299210041703e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 6.856737400084967e-13,
+          "limit_tape_error_mps": 6.856737400084967e-13,
+          "load_fraction_error": 1.0164395367051604e-20
+        },
+        "about-face": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 179.86871100227782,
+          "path": "BACK",
+          "muzzle_error_px": 8.435231514972118e-06,
+          "muzzle_ray_deg": 4.808061501670096e-09,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.446132268436486e-13,
+          "limit_tape_error_mps": 3.446132268436486e-13,
+          "load_fraction_error": 3.2526065174565133e-19
+        },
+        "simple-coast": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 179.8698048644583,
+          "path": "HIDDEN",
+          "muzzle_error_px": 7.26994148849566e-05,
+          "muzzle_ray_deg": 6.573362049119663e-09,
+          "muzzle_strokes_of_3": 3
+        },
+        "arm-limit-shot": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 179.87720907529518,
+          "path": "BACK",
+          "muzzle_error_px": 4.920729830136494e-05,
+          "muzzle_ray_deg": 1.1921633907501103e-06,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.4283687000424834e-13,
+          "limit_tape_error_mps": 3.4283687000424834e-13,
+          "load_fraction_error": 2.6469779601696886e-23
+        },
+        "faults": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 168.37659609907013,
+          "path": "BACK",
+          "muzzle_error_px": 3.9985326383895575e-05,
+          "muzzle_ray_deg": 4.918964669453402e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.410605131648481e-13,
+          "limit_tape_error_mps": 3.410605131648481e-13,
+          "load_fraction_error": 3.1763735522036263e-22
+        },
+        "fault-details": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 10.0,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 168.37605876712865,
+          "path": "BACK",
+          "muzzle_error_px": 8.091437549009535e-05,
+          "muzzle_ray_deg": 7.214842928947515e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.410605131648481e-13,
+          "limit_tape_error_mps": 3.410605131648481e-13,
+          "load_fraction_error": 3.1763735522036263e-22
+        },
+        "recoupled": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.62659358978271,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 168.3740661067083,
+          "path": "BACK",
+          "muzzle_error_px": 4.857834013177317e-05,
+          "muzzle_ray_deg": 2.275846716282026e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 5.5067062021407764e-14,
+          "limit_tape_error_mps": 3.4283687000424834e-13,
+          "load_fraction_error": 4.440892098500626e-16
+        },
+        "free-look": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 7.5728931427002,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 168.3721586872641,
+          "path": "BACK",
+          "muzzle_error_px": 0.00021905783550588316,
+          "muzzle_ray_deg": 4.0624558639809077e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 1.5987211554602254e-13,
+          "limit_tape_error_mps": 3.1441516057384433e-13,
+          "load_fraction_error": 5.551115123125783e-17
+        },
+        "touch": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 4.21238613128662,
+          "limit": 10.0,
+          "hull_velocity_angle_deg": 168.36909940962352,
+          "path": "BACK",
+          "muzzle_error_px": 5.2278353635955944e-05,
+          "muzzle_ray_deg": 1.4569579822596853e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 2.7000623958883807e-13,
+          "limit_tape_error_mps": 7.140954494389007e-13,
+          "load_fraction_error": 0.0
+        }
+      },
+      "timing": {
+        "median_render_fps": 60.006000600060005,
+        "advanced_draw_cpu_median_us": 589,
+        "advanced_draw_cpu_p95_us": 694.7999999999998
+      }
+    },
+    "envelope": {
+      "frames": {
+        "idle-start": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 9.231224705852469e-05,
+          "muzzle_ray_deg": 5.098691710085804e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "idle-end": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 9.121135945656242e-05,
+          "muzzle_ray_deg": 1.0135778042318311e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "short-release": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.74999988079071,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 3.202142092297323e-07,
+          "path": "VISIBLE",
+          "path_error_px": 1.3923547416909317e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 1.3902179566858612e-05,
+          "muzzle_ray_deg": 4.24242686673614e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 7.549516567451064e-15,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 3.885780586188048e-16
+        },
+        "three-axis-reverse": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.71251356601715,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 141.28280393999106,
+          "path": "BACK",
+          "muzzle_error_px": 5.5932918889498494e-05,
+          "muzzle_ray_deg": 6.272854702170278e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 2.3447910280083306e-13,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 3.885780586188048e-16
+        },
+        "near-vertical": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 6.47888498406246e-09,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 1.6676435304543904e-05,
+          "muzzle_ray_deg": 2.4857824431020454e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 8.869533460140722e-14,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 4.440892098500626e-16
+        },
+        "past-vertical": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 5.58231327829617e-09,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 5.9130723120244834e-05,
+          "muzzle_ray_deg": 3.3845191591097083e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 7.885186756395625e-13,
+          "limit_tape_error_mps": 1.4210854715202004e-14,
+          "load_fraction_error": 3.885780586188048e-16
+        },
+        "zero-limit": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.57926189486846e-11,
+          "limit": 0.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.570403029547191e-05,
+          "muzzle_ray_deg": 6.391613670586188e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 2.684852460087589e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 2.0679515313825692e-25
+        },
+        "max-limit": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 2.64161591906342e-11,
+          "limit": 120.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.570403029547191e-05,
+          "muzzle_ray_deg": 6.391613670586188e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 5.426030195077969e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 4.1359030627651384e-25
+        }
+      },
+      "timing": {
+        "median_render_fps": 60.01320290463902,
+        "advanced_draw_cpu_median_us": 573.0,
+        "advanced_draw_cpu_p95_us": 693.45
+      }
+    },
+    "fine": {
+      "frames": {
+        "initial": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.369646255244789e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "sixteen-small-events": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.59147139910942e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.670734000418337e-05,
+          "muzzle_ray_deg": 4.927394586008331e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.9058028841835375e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 7.411538288475128e-22
+        },
+        "small-reversal": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.99813342954824e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.407626750790608e-05,
+          "muzzle_ray_deg": 2.620987450284194e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 6.881088730424457e-13,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 5.823351512373315e-22
+        },
+        "fast-sweep": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 7.53038076339863e-10,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 8.767426193392673e-05,
+          "muzzle_ray_deg": 1.1917489122422361e-06,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 8.822061854930243e-14,
+          "limit_tape_error_mps": 7.105427357601002e-15,
+          "load_fraction_error": 1.3877787807814457e-17
+        },
+        "free-vector": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.79750728607178,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 19.154320659520803,
+          "path": "VISIBLE",
+          "path_error_px": 0.0001867920661660973,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 3.682880247252759e-05,
+          "muzzle_ray_deg": 4.300536734111844e-06,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 4.014566457044566e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 3.308722450212111e-24
+        },
+        "masked-vector": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.79750728607178,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 19.154320659520803,
+          "path": "MASK"
+        },
+        "saved-simple": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.79750728607178,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 19.154320659520803,
+          "path": "HIDDEN",
+          "muzzle_error_px": 0.00010307096567595764,
+          "muzzle_ray_deg": 2.3428739622954597e-06,
+          "muzzle_strokes_of_3": 3
+        }
+      },
+      "timing": {
+        "median_render_fps": 90.25270758122744,
+        "advanced_draw_cpu_median_us": 553,
+        "advanced_draw_cpu_p95_us": 648.5
+      }
+    },
+    "regression": {
+      "frames": {
+        "rx93-ready": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 6.32800615872512e-05,
+          "muzzle_ray_deg": 1.3323450349055824e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "both-targets": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 2.255274385871614e-05,
+          "muzzle_ray_deg": 6.644256843859541e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "forward-start": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 1.9867748201212332e-05,
+          "muzzle_ray_deg": 6.279606462246709e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "forward": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 17.1499652862549,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 2.9037745366921745e-07,
+          "path": "VISIBLE",
+          "path_error_px": 1.075089984559397e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 2.6697952884392467e-05,
+          "muzzle_ray_deg": 1.0272048737420141e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 6.394884621840902e-14,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 4.440892098500626e-16
+        },
+        "free-look": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 2.63407247402814e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 5.594653255348789e-05,
+          "muzzle_ray_deg": 2.0058222567277303e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 5.324915556385275e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "mouse-changed-heading": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.5600472302868e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.9163244730640156e-05,
+          "muzzle_ray_deg": 6.252130800964258e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 7.633860019215557e-14,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 2.5849394142282115e-25
+        },
+        "gun-mode": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 2.62189263355861e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.6486387070333113e-06,
+          "muzzle_ray_deg": 9.688954090959802e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.4537016445969413e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 8.271806125530277e-25
+        },
+        "side-aim-while-advancing": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.00000762939453,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 0.08103949017035775,
+          "path": "VISIBLE",
+          "path_error_px": 9.153062759010628e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 5.801210655002723e-05,
+          "muzzle_ray_deg": 1.8530452107086782e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 4.0678571622265736e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 1.942890293094024e-16
+        },
+        "coast": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.50000762939453,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 0.08103796395092702,
+          "path": "VISIBLE",
+          "path_error_px": 5.718189891206966e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 7.019216740380047e-05,
+          "muzzle_ray_deg": 1.2619090898614086e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 7.425171588693047e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 1.0339757656912846e-25
+        },
+        "coast-same-velocity": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.50000762939453,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 0.08103796395092702,
+          "path": "VISIBLE",
+          "path_error_px": 5.718189891206966e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 6.928167812404413e-05,
+          "muzzle_ray_deg": 1.507525978400141e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 7.425171588693047e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 2.5849394142282115e-25
+        },
+        "strafe": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 9.828537940979,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 14.778562409677205,
+          "path": "VISIBLE",
+          "path_error_px": 2.5675361808435375e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 3.352181543422769e-05,
+          "muzzle_ray_deg": 4.212227659521608e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.730349362740526e-14,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 3.3087224502121107e-23
+        },
+        "external-stowed-funnels": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "path": "CABIN HUD HIDDEN"
+        },
+        "external-frontal": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "path": "CABIN HUD HIDDEN"
+        },
+        "external-burn": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "path": "CABIN HUD HIDDEN"
+        },
+        "external-brake": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "path": "CABIN HUD HIDDEN"
+        },
+        "cabin-faults": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 2.68467782726933e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 6.400451247296908e-05,
+          "muzzle_ray_deg": 7.690276039999506e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 5.5839791602908503e-14,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 3.101927297073854e-25
+        },
+        "damaged-advance": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 3.7624990940094,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 0.08102354574063937,
+          "path": "VISIBLE",
+          "path_error_px": 6.943839456213956e-05,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 1.771026043576651e-05,
+          "muzzle_ray_deg": 5.12920321608413e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 5.875300246316328e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 3.3306690738754696e-16
+        },
+        "restored": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 1.58810898459594e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.772243101681227e-05,
+          "muzzle_ray_deg": 2.891720743395366e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 3.5695614328355346e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 5.686866711302065e-25
+        }
+      },
+      "timing": {
+        "median_render_fps": 90.35056017347307,
+        "advanced_draw_cpu_median_us": 544,
+        "advanced_draw_cpu_p95_us": 723.4
+      }
+    },
+    "restart": {
+      "frames": {
+        "simple-on-launch": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "HIDDEN",
+          "muzzle_error_px": 4.568523830237119e-06,
+          "muzzle_ray_deg": 2.34761165581234e-07,
+          "muzzle_strokes_of_3": 3
+        },
+        "panel-wheel-ignored": {
+          "pixels": [
+            1920,
+            1080
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 5.8915978621698395e-05,
+          "muzzle_ray_deg": 1.0506966797332293e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "4-by-3": {
+          "pixels": [
+            1440,
+            810
+          ],
+          "speed": 0.0,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 6.277235042940692e-05,
+          "muzzle_ray_deg": 4.007308605200286e-07,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 0.0,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 0.0
+        },
+        "4-by-3-moving": {
+          "pixels": [
+            1440,
+            810
+          ],
+          "speed": 3.41250133514404,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": 2.5948920518622224e-07,
+          "path": "VISIBLE",
+          "path_error_px": 8.529958762981708e-06,
+          "path_wings_of_2": 2,
+          "muzzle_error_px": 1.771427729000683e-05,
+          "muzzle_ray_deg": 7.625047505804394e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 8.006928453596629e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 1.942890293094024e-16
+        },
+        "roll-beyond-90": {
+          "pixels": [
+            1440,
+            810
+          ],
+          "speed": 2.39020817027757e-11,
+          "limit": 60.0,
+          "hull_velocity_angle_deg": null,
+          "path": "STILL",
+          "muzzle_error_px": 3.20259260941518e-05,
+          "muzzle_ray_deg": 1.601087966878612e-08,
+          "muzzle_strokes_of_3": 3,
+          "actual_tape_error_mps": 1.1605108636517516e-13,
+          "limit_tape_error_mps": 0.0,
+          "load_fraction_error": 8.470329472543003e-22
+        }
+      },
+      "timing": {
+        "median_render_fps": 60.00060000600006,
+        "advanced_draw_cpu_median_us": 572.0,
+        "advanced_draw_cpu_p95_us": 810.5499999999998
+      }
+    }
+  },
+  "FT01": {
+    "flight_cases": 13,
+    "pointer_cases": 16,
+    "failures": 0,
+    "cockpit_contacts": 108,
+    "returns": 108
+  }
+}
