@@ -40,4 +40,6 @@ README 的重复项 CI-009、CI-011、CI-014、CI-016 在本索引中去重。
 
 ## 正式开发派单
 
-- [V2-DEV-001 · 独立工作区与自主制作能力验证](04_DISPATCH/V2-DEV-001-BOOTSTRAP.md)
+- [当前执行入口](04_DISPATCH/README.md)
+- [V2-FLIGHT-003 · 原作性能、高速机动、加力、专注瞄准与持枪](04_DISPATCH/V2-FLIGHT-003-HIGH-SPEED-BOOST-PRECISION-AIM.md)
+- [历史派单归档（11份）](04_DISPATCH/ARCHIVE/README.md)
