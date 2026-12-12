@@ -64,6 +64,20 @@ func turn_trial(degrees: int) -> void:
 	results["turn_%d"%degrees] = {"target_deg":rad_to_deg(target),"settle_s":enter,"peak_deg_s":rad_to_deg(rate),"overshoot_deg":rad_to_deg(maxf(0,peak-target))}
 	if enter<0: failures.append("turn %d"%degrees)
 
+func impact_trial() -> void:
+	await setup()
+	sim.coupled = false
+	sim.body.position = sim.arena.target.global_position + Vector3.BACK * 38.0
+	sim.body.linear_velocity = Vector3.FORWARD * sim.max_speed
+	var closest := INF
+	for i in 36:
+		await ticks(1)
+		closest = minf(closest, sim.body.position.z - sim.arena.target.global_position.z)
+	results["target_contact"] = {"ccd":sim.body.continuous_cd, "initial_mps":sim.max_speed,
+		"minimum_center_separation_z_m":closest, "final_forward_mps":-sim.body.linear_velocity.z}
+	if closest <= 0 or closest > 6.0 or -sim.body.linear_velocity.z > 5.0:
+		failures.append("target pass-through")
+
 func run() -> void:
 	await setup()
 	results["scale"] = sim.performance
@@ -109,6 +123,7 @@ func run() -> void:
 		await ticks(120)
 	results["outlets"] = {"cone_excess_deg":worst_cone_excess,"health_excess":worst_capacity_excess,"force_error_N":worst_force_residual,"torque_error_Nm":torque_residual,"min_linear_fraction":minimum_mix.x,"min_angular_fraction":minimum_mix.y,"max_power":max_jet}
 	if worst_cone_excess>.02 or worst_capacity_excess>.0001 or torque_residual>5.0: failures.append("balance")
+	await impact_trial()
 	results["failures"] = failures
 	FileAccess.open(output,FileAccess.WRITE).store_string(JSON.stringify(results,"  "))
 	quit(0 if failures.is_empty() else 1)

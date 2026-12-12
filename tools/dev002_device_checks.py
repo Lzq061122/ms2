@@ -47,7 +47,8 @@ def align_view(game, target_id):
         if max(abs(yaw), abs(pitch)) < .045 and s["avionics"]["sight_id"] == target_id:
             return
         err, minus, plus = (yaw, "J", "L") if abs(yaw) >= abs(pitch) else (pitch, "K", "I")
-        game.hold([plus if err > 0 else minus], min(.68, max(.018, abs(err)/.62-.05)))
+        rate = .62 * s.get("performance", 1.0)
+        game.hold([plus if err > 0 else minus], min(.68, max(.005, abs(err)/rate-.05)))
         time.sleep(.24)
     raise AssertionError(f"Could not place real optical axis on {target_id}")
 
