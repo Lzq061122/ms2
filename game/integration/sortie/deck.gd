@@ -431,7 +431,7 @@ func render(dt:float):
 			if int(t*8)!=int((t-dt)*8):
 				for panel in g.av.panels:panel.ink.queue_redraw()
 			board.position=Vector3(0,lerpf(.58,.046,smoothstep(0.,.76,t)) if not d.monitor else .77,-.63)
-			manifest.text=d.CARRIER.hull+"    /    A1       •       "+d.OPS[d.task]+"       /       "+d.CARRIER.frame\n"+load_text()+"\n浮游炮电量   %d / 12       •       推进剂未模拟\nR   补给           M   监视器           ENTER   确认出击"%d.person.ammo[2]
+			manifest.text=d.CARRIER.hull+"    /    A1       •       "+d.OPS[d.task]+"       /       "+d.CARRIER.frame+"\n"+load_text()+"\n浮游炮电量   %d / 12       •       推进剂未模拟\nR   补给           M   监视器           ENTER   确认出击"%d.person.ammo[2]
 		"voyage":
 			from=Vector3(-265.,146.,-159.)
 			to=Vector3(34,5,131)

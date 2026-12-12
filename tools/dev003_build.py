@@ -41,6 +41,8 @@ if a.art:
     run(['python','tools/dev003_audio.py',str(out)],'audio.log')
 args=[engine,'--headless','--path',project]
 run(args+['--import'],'import.log')
+for script in (project/'integration/sortie').glob('*.gd'):
+    run(args+['--script','res://integration/sortie/'+script.name,'--check-only'],script.stem+'-check.log')
 for f in (project/'integration/sortie').glob('*.gd.uid'):
     shutil.copy2(f,root/'game/integration/sortie'/f.name)
 if a.export:
