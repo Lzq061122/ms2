@@ -257,6 +257,12 @@ func acknowledge_alert() -> void:
 			return
 
 func alert_details(part: Dictionary) -> Array:
+	if sim.fleet and sim.fleet.active:
+		match str(part.id):
+			"thruster":return ["PORT DRIVE DAMAGED","LESS FWD THRUST","RETURN FOR SERVICE"]
+			"arm":return ["ARM DAMAGED","AIM ARC REDUCED","RETURN FOR SERVICE"]
+			"hull":return ["ARMOR BREACHED","CORE EXPOSED","BREAK CONTACT"]
+			"sensor":return ["NO PHYSICAL SHIELD","PORT SIDE EXPOSED","RETURN FOR SERVICE"]
 	match [str(part.id),str(part.state)]:
 		["thruster","LIMIT"]: return ["TRAINING LIMIT / F5", "LESS FWD THRUST", "F7 RESTORE"]
 		["arm","LIMIT"]: return ["TRAINING LIMIT / F6", "AIM ARC REDUCED", "F7 RESTORE"]

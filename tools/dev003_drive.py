@@ -44,7 +44,7 @@ def key(*keys):
     c.key(*keys)
 def start():
     global c
-    c=Client(Namespace(out=out,width=1920,project=root/'project',exe=root/'Windows/Regz-Sortie.exe' if args.exe else None,tour=args.film))
+    c=Client(Namespace(out=out,width=1920,project=root/'project',exe=(root/'Windows/Regz-Strike.exe' if (root/'Windows/Regz-Strike.exe').exists() else root/'Windows/Regz-Sortie.exe') if args.exe else None,tour=args.film))
     c.foreground()
 def depart():
     stage('bunks')

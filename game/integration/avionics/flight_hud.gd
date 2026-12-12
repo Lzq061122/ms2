@@ -115,6 +115,22 @@ func _draw() -> void:
 	if sol.get("visible",false):
 		reserved.append(Rect2(Vector2(sol.actual)-Vector2(16,16),Vector2(32,32)))
 	super._draw()
+	if deck.sim.fleet and deck.sim.fleet.active:
+		var battle=deck.sim.fleet
+		var inbound:bool=battle.d.returning
+		if inbound or battle.stage<2:
+			var waypoint:Vector3=battle.d.GATE if inbound else battle.SEARCH
+			var ray:Vector3=deck.outside.global_position.direction_to(waypoint)
+			var projection:=optics_for(ray)
+			var point:Vector2=projection.point
+			var color:=CYAN if inbound else AMBER
+			if not projection.sensor or not in_glass(point,windshield_limit()-14):
+				var bearing:Vector2=projection.bearing.normalized()
+				if bearing.length()<.01:bearing=Vector2.DOWN
+				point=mid+bearing*Vector2(157,79)
+				chevron(point,bearing,color)
+			else:outline(point,21,color,PI*.16,PI*.84)
+			text_at(point+Vector2(-25,39),"A1 DOCK" if inbound else "SEARCH",14,color)
 	if measure_draw: sampled_draw_us = Time.get_ticks_usec()-started
 
 func detailed() -> bool:
@@ -366,6 +382,7 @@ func alert_strip(s: Dictionary, p: Vector2, ref: String) -> void:
 	if not alerts.is_empty():
 		var a: Dictionary = alerts[0]
 		var names := {"arm":"R ARM  /  ARC 7°","thruster":"PORT JET  /  THRUST 18%","sensor":"RECEIVER  /  LINK LOST"}
+		if deck.sim.fleet and deck.sim.fleet.active:names.sensor="SHIELD  /  OPEN"
 		msg = str(names.get(a.id,a.name))+"    "+("ACK" if a.acknowledged else "B ACK")+"   ·   V"
 		if alerts.size()>1: msg += "   +%d"%(alerts.size()-1)
 		ink = FAULT if a.priority>=3 else AMBER

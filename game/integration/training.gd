@@ -65,7 +65,8 @@ func _ready() -> void:
 			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 调枪　按住右键调观察　反斜杠复位"])
 	if sim.ms_ifcs and FileAccess.file_exists("res://private_rx93/sortie.json"):
 		sortie = preload("res://integration/sortie/director.gd").new()
-		guide.lines.append(["出击与返航","5 / 6 切换手持　 7 浮游炮　 8 召回　 R 自动换页　 L 返航"])
+		guide.lines.append(["出击与返航","5 步枪　6 火箭筒　9 军刀　左键挥击　7 浮游炮　8 撤离　L 返航"])
+		guide.lines.append(["舰船歼灭","逗号换目标　句点跟踪　/ 切舰体部位　End 接近或返航引导　方向键接管"])
 		for row in guide.lines:
 			if row[0] == "训练射击": row[1] = "左键单发　 T 举枪 / 收束　 M 辅助模式　 Home 中止确认"
 	add_child(guide)
@@ -394,6 +395,7 @@ func axis(positive:int,negative:int)->float:
 
 func adjust_aim(change:Vector2) -> void:
 	if change.is_zero_approx():return
+	if sortie and sortie.fleet.active and not sim.independent_gun:sortie.fleet.follow=false
 	sim.apply_pointer(change)
 	wrist=(change*65.).limit_length(1.)
 	# On RX-93 the moving sight already shows the response to mouse motion.

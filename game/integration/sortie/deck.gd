@@ -43,7 +43,7 @@ func build(director):
 	s=g.sim
 	a=s.arena
 	camera=g.optics.sensor
-	var db={"servo":-9.,"latch":-10.,"rail":-5.,"transit":-5.,"fin":-12.,"thump":-4.,"steps":-17.}
+	var db={"servo":-9.,"latch":-10.,"rail":-5.,"transit":-5.,"fin":-12.,"thump":-4.,"steps":-17.,"incoming":-14.,"slash":-7.,"arc":-9.,"breach":-5.,"shards":-10.}
 	for cue in db:
 		g.sound._add_sound(cue,load("res://private_rx93/"+cue+".wav"),g.sound.HULL,db[cue],3)
 	var pack:PackedScene=ResourceLoader.load_threaded_get("res://private_rx93/deck.glb")
@@ -431,7 +431,7 @@ func render(dt:float):
 			if int(t*8)!=int((t-dt)*8):
 				for panel in g.av.panels:panel.ink.queue_redraw()
 			board.position=Vector3(0,lerpf(.58,.046,smoothstep(0.,.76,t)) if not d.monitor else .77,-.63)
-			manifest.text=d.CARRIER.hull+"    /    A1       •       "+d.OPS[d.task]+"       /       "+d.CARRIER.frame+"\n"+load_text()+"\n浮游炮电量   %d / 12       •       推进剂未模拟\nR   补给           M   监视器           ENTER   确认出击"%d.person.ammo[2]
+			manifest.text=d.CARRIER.hull+"    /    A1       •       "+d.OPS[d.task]+"       /       "+d.CARRIER.frame+"\n"+load_text()+"\n浮游炮   %d / 12       •       9   光束军刀\nR   补给           M   监视器           ENTER   确认出击"%d.person.ammo[2]
 		"voyage":
 			from=Vector3(-265.,146.,-159.)
 			to=Vector3(34,5,131)

@@ -117,6 +117,9 @@ func draw_airframe() -> void:
 		label(219,151,part_value(part),50,cue,364)
 		label(219,197,str(part.state),36,cue)
 		var source := {"hull":"BODY VELOCITY","thruster":"PORT MAIN CAPACITY","arm":"REACH FROM CENTER","weapon":"EMITTER DISCHARGES","sensor":"KITE-7 RELAY" }
+		if deck.sim.fleet and deck.sim.fleet.active:
+			source.hull="CORE INTEGRITY"
+			source.sensor="PHYSICAL SHIELD"
 		if part.state != "OK":
 			var explain: Array = deck.alert_details(part)
 			label(219,229,explain[0],23,AMBER)
@@ -137,6 +140,9 @@ func draw_airframe() -> void:
 			fill(207,y,4,COMPONENT_H-3,GREEN if deck.focus_slot==slot and not deck.borrowed else HAIR)
 		var names := {"hull":"CHASSIS","thruster":"PORT JET","arm":"RIGHT ARM",
 			"weapon":p.name.to_upper() if p.id=="weapon" else "","sensor":"RECEIVER"}
+		if deck.sim.fleet and deck.sim.fleet.active:
+			names.sensor="SHIELD"
+			names.hull="CORE"
 		label(220,y+31,names.get(p.id,str(p.name).to_upper()),27,TEXT,211)
 		var status: String = p.state
 		if p.state=="LIMIT":
@@ -173,7 +179,15 @@ func draw_plot() -> void:
 				var v: Vector3 = basis.inverse()*(c.velocity-s.velocity)
 				var v2 := Vector2(v.x,v.z).limit_length(24)
 				line(p,p+v2,ink,2)
-		var y := CONTACT_Y+i*CONTACT_H
+		var compact:=contacts.size()>2
+		var y := CONTACT_Y+i*(55 if compact else CONTACT_H)
+		if compact:
+			if i==deck.selected_index(slot):fill(248,y-7,336,51,BAR)
+			label(258,y+15,c.id,23,GREEN if c.id==s.reference_id else TEXT)
+			label(365,y+15,c.state,20,ink)
+			if c.distance!=null:label(440,y+15,"%d m" % c.distance,21,QUIET)
+			if c.height!=null:label(365,y+37,"ΔH %+.0f" % c.height,17,QUIET)
+			continue
 		if i == deck.selected_index(slot):
 			if deck.focus_slot==slot and not deck.borrowed:
 				fill(248,y-9,336,89,BAR)
@@ -195,7 +209,7 @@ func draw_beam() -> void:
 		label(17,92,"FIN   /   "+str(deck.sim.kit.ready_count())+" READY",24,GREEN)
 		for j in 6:
 			var phase:int=deck.sim.kit.units[j].state
-			label(17+(j%3)*80,120+int(j/3)*23,"%d "%(j+1)+["RDY","OUT","FLY","ATK","RTN","CHG"][phase],18,AMBER if phase else GREEN)
+			label(17+(j%3)*80,120+int(j/3)*23,"%d "%(j+1)+["RDY","OUT","FLY","ATK","RTN","CHG","OUT","DMG"][phase],18,AMBER if phase else GREEN)
 	elif rx93:
 		if rx93_rifle == null and ResourceLoader.exists("res://private_rx93/rifle.png"):
 			rx93_rifle = load("res://private_rx93/rifle.png")
@@ -280,7 +294,7 @@ func hit_command(uv: Vector2) -> Dictionary:
 					return {"kind":"row","index":i}
 		1:
 			if p.x >= 245 and p.y >= CONTACT_Y-9:
-				var i := int((p.y-CONTACT_Y+9)/CONTACT_H)
+				var i := int((p.y-CONTACT_Y+9)/(55 if deck.state.contacts.size()>2 else CONTACT_H))
 				if i < deck.option_count(slot):
 					return {"kind":"row","index":i,"id":deck.state.contacts[i].id}
 		2:

@@ -15,6 +15,7 @@ const AREA_ANGLE := 0.115
 const SCAN_INTERVAL := 0.10
 
 var kit
+var fleet
 var body := RigidBody3D.new()
 var frame: Airframe
 var airframe_name := "FT-01"
@@ -277,10 +278,12 @@ func set_reference(id: String) -> void:
 func _physics_process(delta: float) -> void:
 	sim_time += delta
 	arena.advance(sim_time, delta)
+	if fleet and fleet.active:fleet.tick(delta)
 	if sim_time >= next_scan:
 		observe()
 		next_scan = sim_time + SCAN_INTERVAL
 	refresh_contacts()
+	if fleet and fleet.active:fleet.guide(delta)
 	var axes := body.global_basis.orthonormalized()
 	var pilot_spin := turn * turn_rate
 	if not pilot_spin.is_zero_approx():
@@ -333,7 +336,7 @@ func _physics_process(delta: float) -> void:
 	if live_aim.angle_to(Vector3.FORWARD) > limit:
 		live_aim = Vector3.FORWARD.slerp(live_aim, limit/Vector3.FORWARD.angle_to(live_aim))
 	if ms_ifcs:
-		frame.advance_support(raise_weight,weapon_raised,delta)
+		frame.advance_support(raise_weight,weapon_raised and not (kit and kit.requested==3),delta)
 	if not ms_ifcs or frame.support_blend <= .001:
 		raise_weight = move_toward(raise_weight, 1.0 if weapon_raised else 0.0, delta * (2.8 if weapon_raised else 2.0))
 	frame.rotation_load = (axes.inverse() * body.angular_velocity / turn_rate).limit_length()
@@ -342,7 +345,7 @@ func _physics_process(delta: float) -> void:
 	frame.update_mounts()
 	if kit: kit.tick(delta)
 	var origin := frame.muzzle.global_position
-	muzzle_impact_point = origin - frame.muzzle.global_basis.z.normalized() * 800.0
+	muzzle_impact_point = origin - frame.muzzle.global_basis.z.normalized() * (fleet.BEAM if fleet and fleet.active else 800.0)
 	muzzle_impact = cast_line(origin,muzzle_impact_point)
 	if not muzzle_impact.is_empty():
 		muzzle_impact_point = muzzle_impact.position
@@ -357,7 +360,7 @@ func ready_to_fire() -> bool:
 	if kit and not kit.can_shoot(): return false
 	if not weapon_raised or raise_weight < (.94 if ms_ifcs else .88):
 		return false
-	if not ms_ifcs: return true
+	if not ms_ifcs or (kit and kit.active==3): return true
 	# A damaged arm may still be returning from outside its newly reduced arc.
 	return frame.braced() and Vector3.FORWARD.angle_to(-frame.weapon_transform.basis.z) <= aim_limit() + .0001
 
@@ -438,6 +441,9 @@ func cast_line(from: Vector3, to: Vector3) -> Dictionary:
 
 func observe() -> void:
 	var origin := get_sensor_pose().origin
+	if fleet and fleet.active:
+		fleet.observe(origin)
+		return
 	for id in returns:
 		if id == "KITE-7" and not feed_enabled:
 			continue
@@ -487,7 +493,11 @@ func update_guidance(axes: Basis, pointing: Vector3) -> void:
 	for row in tracks:
 		if row.state != "LIVE":
 			continue
-		var line := axes.inverse() * frame.muzzle.global_position.direction_to(row.position)
+		var point:Vector3=row.position
+		if fleet and fleet.active:
+			if row.distance>fleet.LOCK:continue
+			point=fleet.aim(row)
+		var line := axes.inverse() * frame.muzzle.global_position.direction_to(point)
 		var angle := pointing.angle_to(line)
 		if angle > AREA_ANGLE or Vector3.FORWARD.angle_to(line) > aim_limit():
 			continue
@@ -495,7 +505,7 @@ func update_guidance(axes: Basis, pointing: Vector3) -> void:
 		if rank < best:
 			best = rank
 			candidate_id = row.id
-			assist_point = row.position
+			assist_point = point
 	change_lock(candidate_id if weapon_mode == "AREA" else "")
 
 func change_lock(id: String) -> void:
@@ -510,6 +520,9 @@ func change_lock(id: String) -> void:
 
 func fire() -> void:
 	if not weapon_raised or raise_weight < 0.88:
+		return
+	if kit and kit.active==3:
+		kit.blade.begin()
 		return
 	next_shot = sim_time + (1.45 if kit and kit.active == 1 else 0.32)
 	shots += 1
@@ -531,7 +544,7 @@ func fire() -> void:
 		hits += 1
 		last_hit_id = last_shot_id
 		arena.flash(last_hit_id)
-		sim_event.emit("hit", {"id":last_hit_id,"position":endpoint,"index":hits})
+		sim_event.emit("hit", {"id":last_hit_id,"position":endpoint,"index":hits,"part":impact.collider.get_meta("part","")})
 	else:
 		sim_event.emit("miss", {"position":endpoint, "obstructed":not impact.is_empty()})
 
@@ -546,6 +559,15 @@ func telemetry() -> Dictionary:
 		{"id":"arm","name":"Right arm drive","state":"LIMIT" if arm_fault else "OK","value":rad_to_deg(aim_limit()),"unit":"deg"},
 		{"id":"weapon","name":kit.title() if kit else ("Beam rifle" if airframe_name == "RX-93" else "Hand beam"),"state":"OK","value":shots,"unit":"shots"},
 		{"id":"sensor","name":"Range receiver","state":"OK" if feed_enabled else "OFFLINE","value":1 if feed_enabled else 0,"unit":"link"}]
+	if fleet and fleet.active:
+		parts[0].value=roundi(fleet.pilot.capacity("core")*100)
+		parts[0].unit="%"
+		parts[0].name="RX-93 core"
+		parts[0].state="LIMIT" if parts[0].value<100 else "OK"
+		parts[4].name="Physical shield"
+		parts[4].value=roundi(fleet.pilot.capacity("shield")*100.) if fleet.pilot.parts.has("shield") else 0
+		parts[4].unit="%"
+		parts[4].state="LIMIT" if parts[4].value==0 else "OK"
 	return {"airframe":airframe_name,"sim_time":sim_time,"position":body.global_position,"velocity":body.linear_velocity,"acceleration":acceleration,
 		"boost_input":boost_button,"boost_active":boost_active,"boost_limited":boost_limited,"performance":performance,"max_speed":max_speed,
 		"ms_ifcs":ms_ifcs,"speed_limit":speed_limit if ms_ifcs else cruise_speed.z,"brake_capacity":brake_capacity,"stop_estimate":stop_estimate,"move_command":command,"flight_debug":vectors.visible,"reference_forward":-flight_reference.z,"reference_up":flight_reference.y,"reference_right":flight_reference.x,

@@ -5,14 +5,15 @@ const GATE = Vector3(0,0,19)
 const CARRIER = {"name":"拉·凯拉姆","hull":"RA CAILUM","frame":"RX-93"}
 const NAMES = ["林  /  LIN","岚  /  LAN"]
 const SUITS = ["云白","赤橙"]
-const OPS = ["自由训练","武器测试"]
-const ACTIONS = ["光束步枪","超级火箭筒","实体盾牌"]
+const OPS = ["自由训练","武器测试","舰船歼灭"]
+const ACTIONS = ["光束步枪","超级火箭筒","实体盾牌","光束军刀"]
 const CAPACITY = [36,6,12]
 const TIMES = {"cross":2.5,"walk":3.1,"board":5.0,"voyage":6.4,"launch":7.0,"recover":6.0}
 const SAVE = "user://sortie_03_%d.json"
 var g
 var sim
 var deck = preload("res://integration/sortie/deck.gd").new()
+var fleet=preload("res://integration/sortie/fleet.gd").new()
 var kit = preload("res://integration/sortie/loadout.gd").new()
 var menu = preload("res://integration/sortie/menu.gd").new()
 var phase := ""
@@ -50,6 +51,8 @@ func start(game):
 	person=fresh()
 	kit.setup(self)
 	sim.kit=kit
+	sim.fleet=fleet
+	fleet.setup(self)
 	sim.sim_event.connect(observe)
 	sim.body.contact_monitor=true
 	sim.body.max_contacts_reported=6
@@ -142,6 +145,7 @@ func change(next:String):
 			save()
 		"voyage":
 			monitor=false
+			if task==2:fleet.start()
 			deck.prepare_range()
 			save()
 		"launch":
@@ -149,6 +153,7 @@ func change(next:String):
 			arrival=false
 		"flight":
 			stats={"mission":OPS[task],"fired":[0,0,0],"hits":[0,0,0],"damaged":[],"sections":[],"outcome":"进行中"}
+			stats.merge({"kills":[],"disabled":[],"damage_dealt":0.,"swings":0,"cuts":0})
 			abort_until=0
 			failure=false
 			returning=false
@@ -173,6 +178,7 @@ func change(next:String):
 			g.switch_view(false)
 			g.av.set_cockpit_visible(false)
 		"results":
+			fleet.clear()
 			kit.reset()
 			sim.set_faults(false,false)
 			sim.set_feed(true)
@@ -219,15 +225,29 @@ func busy()->bool:
 
 func handle(k:int,down:bool)->bool:
 	if flying():
-		if not down or not k in [KEY_5,KEY_6,KEY_7,KEY_8,KEY_L,KEY_HOME]:return false
+		if task==2 and k in [KEY_F5,KEY_F6,KEY_F7,KEY_F9]:return true
+		if not down or not k in [KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_L,KEY_HOME,KEY_COMMA,KEY_PERIOD,KEY_SLASH,KEY_END]:return false
 		if g.look or g.av.pointer_active or not g.device_keys.is_empty() or g.optics.inspection!="":return true
 		match k:
 			KEY_5,KEY_6:kit.swap(k-KEY_5)
+			KEY_9:kit.swap(3)
+			KEY_COMMA:
+				if fleet.active:fleet.choose()
+			KEY_SLASH:
+				if fleet.active:fleet.select_part()
+			KEY_PERIOD:
+				if fleet.active and not returning:
+					fleet.follow=not fleet.follow
+					tip("航向跟踪" if fleet.follow else "手动航向")
+			KEY_END:
+				if fleet.active:fleet.guidemode()
 			KEY_7:kit.dispatch()
 			KEY_8:kit.recall()
 			KEY_L:
 				if not returning:
 					returning=true
+					fleet.follow=false
+					fleet.assist=false
 					kit.recall()
 					g.sound.event("confirm","nav")
 				elif eligible():
@@ -241,7 +261,7 @@ func handle(k:int,down:bool)->bool:
 					change("results")
 				else:
 					abort_until=Time.get_ticks_msec()+2400
-					tip("再按 Home 确认中止，记为训练失败")
+					tip("再按 Home 确认中止，保留消耗")
 		return true
 	if not down:return true
 	var ok:=k in [KEY_ENTER,KEY_KP_ENTER,KEY_SPACE]
@@ -272,7 +292,9 @@ func handle(k:int,down:bool)->bool:
 			elif back:change("bunks")
 			deck.dress()
 		"brief":
-			if flip:task=1-task
+			if flip:task=posmod(task+(-1 if k in [KEY_LEFT,KEY_UP,KEY_A] else 1),OPS.size())
+			elif task==2 and k==KEY_C:fleet.count=fleet.count%3+1
+			elif task==2 and k==KEY_F:fleet.difficulty=(fleet.difficulty+1)%3
 			elif ok:change("reveal")
 			elif back:change("locker")
 		"reveal":
@@ -302,7 +324,7 @@ func handle(k:int,down:bool)->bool:
 		"results":
 			if back:change("bunks")
 			elif ok:
-				task=1-task
+				if task<2:task=1-task
 				change("brief")
 			elif k==KEY_Q:change("panel")
 	return true
@@ -317,10 +339,14 @@ func eligible()->bool:
 	return n.distance<=14. and n.speed<=5. and n.angle<=25. and kit.parked()
 
 func objectives()->bool:
+	if task==2:return fleet.stage>=3
 	return task==0 or (stats.hits.min()>0 and not stats.sections.is_empty())
 
 func finish(result:String):
 	if stats.is_empty() or stats.outcome!="进行中":return
+	if fleet.active:
+		if result=="完成":fleet.progress("recover")
+		stats.merge({"seconds":snappedf(fleet.time,.01),"stage":fleet.stage,"difficulty":fleet.difficulty,"escorts":fleet.count,"own":fleet.pilot.snapshot().hp})
 	stats.outcome=result
 	stats.remaining=person.ammo.duplicate()
 	stats.equipment=person.load.duplicate()
@@ -336,8 +362,11 @@ func observe(kind:String,data:Dictionary):
 		person.ammo[i]-=1
 	elif kind=="hit":
 		var i:int=data.get("channel",0)
-		stats.hits[i]+=1
-		kit.impact(data.id,data.position,i)
+		if i==3:stats.cuts+=1
+		else:stats.hits[i]+=1
+		if fleet.active:
+			fleet.damage(fleet.actors[data.id],data.part,data.position,[23.,61.,11.,86.][i],["rifle","launcher","fin","saber"][i])
+		else:kit.impact(data.id,data.position,i)
 	elif kind=="fault" and not data.id in stats.damaged:stats.damaged.append(data.id)
 
 func bump(other:Node):
@@ -346,6 +375,10 @@ func bump(other:Node):
 	if speed<8:return
 	damage_timer=sim.sim_time+1
 	var local:Vector3=sim.body.to_local(other.global_position)
+	if fleet.active:
+		var part="shield" if kit.loaded[2] and not kit.broken and local.x<0 else "core"
+		fleet.damage(fleet.pilot,part,sim.body.position,minf(220.,speed*1.65),"collision")
+		return
 	if kit.loaded[2] and local.x<0 and not "shield" in stats.damaged:
 		stats.damaged.append("shield")
 		kit.broken=true
@@ -360,6 +393,9 @@ func bump(other:Node):
 
 func render(delta:float):
 	elapsed+=delta
+	if flying() and fleet.active and failure:
+		finish("失败")
+		change("results")
 	if phase in TIMES and elapsed>=TIMES[phase]:
 		match phase:
 			"cross":change("locker")
@@ -371,6 +407,7 @@ func render(delta:float):
 				finish("失败" if failure else ("完成" if objectives() else "提前返航"))
 				change("results")
 	if not flying():
+		if phase=="results":sim.body.transform=Transform3D(Basis.IDENTITY,BERTH)
 		if arm<0 and not arm_queue.is_empty():
 			arm=arm_queue.pop_front()
 			arm_clock=0.
@@ -400,6 +437,7 @@ func render(delta:float):
 
 func flight_text()->String:
 	var n:=nav()
+	if fleet.active:return fleet.hud(n)
 	var msg:="L 结束训练并返航" if task==0 else "命中 步枪 %d  火箭筒 %d  浮游炮 %d  破甲 %d  ·  L 返航"%[stats.hits[0],stats.hits[1],stats.hits[2],stats.sections.size()]
 	if returning:
 		var d:Vector3=sim.flight_reference.transposed()*Vector3(n.offset)
@@ -407,10 +445,10 @@ func flight_text()->String:
 		if not objectives():msg+="  · 提前返航"
 	var note:="  "+notice if Time.get_ticks_msec()<until else ""
 	if failure:note+="  ·  训练失败"
-	if person.ammo[kit.active]==0:note+="  ·  弹药用尽"
-	return "RX-93   /   %s    %s    H 帮助\n母舰  A1   %.1f m    %.1f m/s    %.0f°    %s%s\n5 / 6   %s     7 出动   8 召回    %s"%[OPS[task],msg,n.distance,n.speed,n.angle,"S 倒飞靠近 · 松键减速" if returning and n.offset.z>14 and n.angle<10 and sim.coupled else "",note,kit.readout(),kit.summary()]
+	if kit.active<2 and person.ammo[kit.active]==0:note+="  ·  弹药用尽"
+	return "RX-93   /   %s    %s    H 帮助\n母舰  A1   %.1f m    %.1f m/s    %.0f°    %s%s\n5 / 6 / 9   %s     7 出动   8 召回    %s"%[OPS[task],msg,n.distance,n.speed,n.angle,"S 倒飞靠近 · 松键减速" if returning and n.offset.z>14 and n.angle<10 and sim.coupled else "",note,kit.readout(),kit.summary()]
 
 func snapshot()->Dictionary:
 	return {"phase":phase,"seconds":elapsed,"bed":slot,"pilot":person.pilot,"suit":person.suit,"mission":task,"runs":person.history.size(),
 		"ammo":person.ammo,"loaded":kit.loaded,"active":kit.active,"progress":stats,"returning":returning,"gate":nav(),"eligible":eligible(),
-		"monitor":monitor,"arm":arm,"busy":busy(),"fin":kit.status(),"exchange":kit.exchange,"failure":failure,"quit":request_exit}
+		"battle":fleet.snapshot(),"monitor":monitor,"arm":arm,"busy":busy(),"fin":kit.status(),"exchange":kit.exchange,"failure":failure,"quit":request_exit}
