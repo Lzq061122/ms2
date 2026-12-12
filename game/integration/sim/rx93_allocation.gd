@@ -1,5 +1,6 @@
 extends "res://integration/sim/thruster_allocation.gd"
 ## Combine measured, balanced force mixtures. Each entry is the force of one real outlet.
+var trim: Array[Vector3] = []
 var healthy: Array = []
 var damaged: Array = []
 
@@ -37,10 +38,13 @@ func allocate(engines: Array, force: Vector3, moment: Vector3) -> Vector2:
 		if amount > capacity:
 			shared = minf(shared, capacity / amount)
 	var angular_fraction := expand_fraction(engines, linear, shared, angular, shared)
+	trim = angular.duplicate()
+	for i in count:
+		trim[i] *= angular_fraction
 	var linear_fraction := expand_fraction(engines, angular, angular_fraction, linear, shared)
 	for i in count:
 		var outlet: Dictionary = engines[i]
-		var vector := angular[i] * angular_fraction + linear[i] * linear_fraction
+		var vector := trim[i] + linear[i] * linear_fraction
 		var magnitude := vector.length()
 		outlet.force = vector/magnitude if magnitude > .0001 else outlet.rest_force
 		outlet.power = magnitude/float(outlet.rated)
@@ -86,3 +90,26 @@ func fits(engines: Array, fixed: Array[Vector3], fixed_scale: float,
 
 static func vector(row: Array) -> Vector3:
 	return Vector3(row[0], row[1], row[2])
+
+## Maximum balanced force along a unit hull direction, retaining this step's attitude jets.
+func remaining_force(engines: Array, direction: Vector3) -> float:
+	var table := healthy if engines[0].health > .99 else damaged
+	var unit := mixture(table, [direction.x,direction.y,direction.z,0,0,0],engines.size())
+	var limit := INF
+	for i in engines.size():
+		var a := unit[i].length_squared()
+		if a < 1e-16: continue
+		var b := trim[i].dot(unit[i])
+		var capacity: float = engines[i].rated * engines[i].health
+		var c := trim[i].length_squared() - capacity * capacity
+		limit = minf(limit,(-b + sqrt(maxf(0.0,b*b-a*c)))/a)
+	return maxf(limit,0.0)
+
+func braking_alpha(engines: Array, axis: Vector3, inertia: Vector3) -> float:
+	var table := healthy if engines[0].health > .99 else damaged
+	var unit_moment := -axis * inertia
+	var utilization := 0.0
+	for i in 3:
+		var row: Dictionary = table[3+i][0 if unit_moment[i]<0 else 1]
+		utilization += absf(unit_moment[i])/float(row.max)
+	return 1.0/maxf(utilization,.001)

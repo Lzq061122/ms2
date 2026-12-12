@@ -75,7 +75,7 @@ func configure(cabin_node: Node3D, simulation, camera: Camera3D) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 2
 	add_child(layer)
-	overlay = OVERLAY.new()
+	overlay = preload("res://integration/avionics/flight_hud.gd").new() if sim.ms_ifcs else OVERLAY.new()
 	overlay.deck = self
 	layer.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -416,4 +416,4 @@ func diagnostics() -> Dictionary:
 	# Use native-frame pixels or null in serialized diagnostics; never JSON-encode INF.
 	projection.erase("actual")
 	projection.erase("request")
-	return {"aim_projection":projection,"alerts":active_faults(),"alert_tones":alert_tones,"focus":focus_slot,"pages":pages.duplicate(),"rows":rows.duplicate(true),"detail":detail.duplicate(),"borrowed":borrowed,"loan_type":loan_type,"preview":preview,"id_held":id_held,"sight_id":sight_id(),"preview_age":preview_age,"pointer_active":pointer_active,"pending_touch":not pending_touch.is_empty(),"contact_count":contact_count,"last_touch_slot":last_touch_slot,"last_touch_uv":last_touch_uv,"assists_enabled":assists_enabled,"message":message if message_age>0 else ""}
+	return {"flight_hud":overlay.readings if sim.ms_ifcs else {},"aim_projection":projection,"alerts":active_faults(),"alert_tones":alert_tones,"focus":focus_slot,"pages":pages.duplicate(),"rows":rows.duplicate(true),"detail":detail.duplicate(),"borrowed":borrowed,"loan_type":loan_type,"preview":preview,"id_held":id_held,"sight_id":sight_id(),"preview_age":preview_age,"pointer_active":pointer_active,"pending_touch":not pending_touch.is_empty(),"contact_count":contact_count,"last_touch_slot":last_touch_slot,"last_touch_uv":last_touch_uv,"assists_enabled":assists_enabled,"message":message if message_age>0 else ""}

@@ -42,6 +42,7 @@ var pointer_settle_until := 0.0
 var last_accepted_motion := -10.0
 var pointer_sensitivity := Vector2.ONE
 var independent_sensitivity := 1.0
+const HUD_CONFIG := "user://rx93_flight_hud.cfg"
 var next_servo := 0.0
 
 func _ready() -> void:
@@ -53,6 +54,8 @@ func _ready() -> void:
 	av.set_world_camera(optics.sensor)
 	add_child(sound)
 	if sim.airframe_name == "RX-93":
+			if sim.ms_ifcs:
+				guide.lines.insert(4, ["飞行显示", "N 高级 / 简洁　Alt + 滚轮调限速　圆翼指实际飞行方向，LIM 为速度上限"])
 			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 模式下默认只调枪　 反斜杠恢复旧增益"])
 	add_child(guide)
 	add_child(proof)
@@ -67,6 +70,10 @@ func _ready() -> void:
 	if sim.airframe_name == "RX-93":
 		pointer_sensitivity = Vector2(1.20, 1.20)
 		load_pointer_settings()
+		if sim.ms_ifcs:
+			var config := ConfigFile.new()
+			if config.load(HUD_CONFIG) == OK:
+				av.overlay.advanced = bool(config.get_value("hud","advanced",true))
 	optics.step(sim,cabin,0.0)
 	reset_pointer()
 	ready_for_input=true
@@ -215,6 +222,12 @@ func _input(event:InputEvent) -> void:
 			proof.event("pointer_sensitivity",{"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity})
 			return
 		var inside:bool=not optics.chasing and optics.inspection=="" and optics.diagnostic==""
+		if sim.ms_ifcs and k == KEY_N and event.pressed:
+			av.overlay.advanced = not av.overlay.advanced
+			var config := ConfigFile.new()
+			config.set_value("hud","advanced",av.overlay.advanced)
+			config.save(HUD_CONFIG)
+			return
 		if k==KEY_G:
 			if event.pressed and optics.inspection=="" and device_keys.is_empty() and not (av.pointer_active or av.borrowed or av.id_held):
 				sim.toggle_pointer_mode()
@@ -248,6 +261,12 @@ func _input(event:InputEvent) -> void:
 	elif event is InputEventMouseButton:
 		proof.event("button",{"button":event.button_index,"down":event.pressed,"pixel":event.position})
 		if guide.paused_card:return
+		if sim.ms_ifcs and event.alt_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			if event.pressed and not (av.pointer_active or av.borrowed or av.id_held or look):
+				var step := 5.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -5.0
+				sim.speed_limit = clampf(sim.speed_limit + step * event.factor, 0, 120)
+				av.overlay.limit_until = sim.sim_time + 1.25
+			return
 		if event.button_index==MOUSE_BUTTON_RIGHT:
 			if event.pressed:sim.cancel_trigger()
 			look=event.pressed and not av.pointer_active and optics.inspection==""
@@ -271,7 +290,7 @@ func _input(event:InputEvent) -> void:
 			if now < pointer_settle_until:
 				return
 			var starts_gesture := movement.length_squared() >= POINTER_START_PX * POINTER_START_PX
-			if not starts_gesture and now - last_accepted_motion > POINTER_CONTINUATION:
+			if not sim.ms_ifcs and not starts_gesture and now - last_accepted_motion > POINTER_CONTINUATION:
 				return
 			# Small increments can refine a gesture, but cannot sustain it alone.
 			if starts_gesture:
@@ -330,12 +349,16 @@ func _process(delta:float)->void:
 		optics.looking=optics.looking.lerp(Vector2.ZERO,1.-exp(-delta*9.))
 	optics.step(sim,cabin,delta)
 	av.sensor_in_cabin=optics.sensor_in_cabin
+	if sim.ms_ifcs:
+		av.overlay.free_look = look
 	var task: String
 	if not hit_ids.has("SILT-2"):task="训练 1 / 2   命中固定靶 SILT-2"
 	elif not hit_ids.has("KITE-7"):task="训练 2 / 2   命中移动靶 KITE-7"
 	else:task="两靶已命中   /   自由机动"
 	var mode_label: String = "独立枪口" if sim.independent_gun else "常规随视"
 	guide.tag.text=mode_label+"   ·   G 切换    H 操作卡      "+task+pointer_label()
+	if sim.ms_ifcs:
+		guide.tag.text = "H 操作卡　 N 飞行显示　 ·　" + task
 	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
 	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
 	if not sim.weapon_raised:guide.tag.text+="   ·   枪已收束  T 举枪"

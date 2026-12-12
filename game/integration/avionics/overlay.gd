@@ -127,8 +127,7 @@ func _draw() -> void:
 				text_at(sight+Vector2(-75,40),"Y  /  CHECK ID",15,GREEN)
 			else:
 				text_at(sight+Vector2(16,19),"VIEW",13,DIM)
-	var local := Basis.from_euler(s.get("attitude",Vector3.ZERO))
-	var body_direction := -local.z
+	var body_direction: Vector3 = s.hull_forward
 	var nose := project(camera.global_position+body_direction*500)
 	if in_glass(nose,bottom):
 		stroke(nose+Vector2(-12,-4),nose+Vector2(-5,2),GREEN)
@@ -163,9 +162,14 @@ func _draw() -> void:
 		var label_x := p.x+14
 		if i+1<visible_tracks.size() and visible_tracks[i+1].screen.x-label_x<width+28:
 			label_x=p.x-width-15
-		text_at(Vector2(clampf(label_x,10,size.x-width-10),maxf(28,p.y-8)),tag,18,col)
+		var label := track_label(p, label_x, width)
+		if label.is_finite():
+			text_at(label,tag,18,col)
 	# The barrel marks stay visible when sensor, aim assist, lock and impact share one point.
 	draw_gun(s,camera,bottom)
+	draw_instruments(s, body_direction, bottom, mid, ref)
+
+func draw_instruments(s: Dictionary, body_direction: Vector3, bottom: float, mid: Vector2, ref: String) -> void:
 	var pad := Vector2(size.x*.044,maxf(30,size.y*.072))
 	var speed := float(s.get("speed",0))
 	text_at(pad,"%03d" % roundi(speed),28)
@@ -222,3 +226,6 @@ func _draw() -> void:
 	if not cue.is_empty():
 		var w := TYPE.get_string_size(cue,HORIZONTAL_ALIGNMENT_LEFT,-1,19).x
 		text_at(Vector2((size.x-w)*.5,minf(bottom-22,mid.y+84)),cue,19,AMBER if deck.borrowed or not deck.preview.is_empty() else PAPER)
+
+func track_label(p: Vector2, x: float, width: float) -> Vector2:
+	return Vector2(clampf(x,10,size.x-width-10),maxf(28,p.y-8))
