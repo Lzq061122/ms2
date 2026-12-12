@@ -91,11 +91,6 @@ func draw_gun(s: Dictionary, camera: Camera3D, bottom: float) -> void:
 		return
 	var point: Vector2 = sol.actual
 	var request: Vector2 = sol.request
-	if sol.visible:
-		for d in [Vector2.LEFT,Vector2.RIGHT,Vector2.DOWN]:
-			stroke(point+d*7,point+d*13,PAPER,2.0)
-		# The short leader separates the barrel marker from a coincident target bracket.
-		stroke(point+Vector2(8,7),point+Vector2(16,15),PAPER,1.2)
 	if sol.request_visible:
 		var color := AMBER if sol.limited else GREEN
 		var radius := 5.0
@@ -103,6 +98,11 @@ func draw_gun(s: Dictionary, camera: Camera3D, bottom: float) -> void:
 			var a := Vector2.RIGHT.rotated(n*PI/2)*radius
 			var b := Vector2.RIGHT.rotated((n+1)*PI/2)*radius
 			stroke(request+a,request+b,color,1.6)
+	if sol.visible:
+		for d in [Vector2.LEFT,Vector2.RIGHT,Vector2.DOWN]:
+			stroke(point+d*7,point+d*13,PAPER,2.0)
+		# The short leader separates the barrel marker from a coincident target bracket.
+		stroke(point+Vector2(8,7),point+Vector2(16,15),PAPER,1.2)
 	if s.weapon_mode == "AREA":
 		var barrel: Vector3 = s.muzzle_position
 		var center := project(barrel + Vector3(s.aim_direction)*float(sol.range_m))
@@ -172,8 +172,8 @@ func _draw() -> void:
 		if label.is_finite():
 			text_at(label,tag,18,col)
 	# The barrel marks stay visible when sensor, aim assist, lock and impact share one point.
-	draw_gun(s,camera,bottom)
 	draw_instruments(s, body_direction, bottom, mid, ref)
+	draw_gun(s,camera,bottom)
 
 func draw_instruments(s: Dictionary, body_direction: Vector3, bottom: float, mid: Vector2, ref: String) -> void:
 	var pad := Vector2(size.x*.044,maxf(30,size.y*.072))

@@ -322,6 +322,12 @@ func draw_instruments(s: Dictionary, _direction: Vector3, _bottom: float, _mid: 
 			var tip := mid + edge * Vector2(138,64)
 			chevron(tip,edge,AMBER)
 			text_at(tip+Vector2(10,6),"GUN",13,AMBER)
+		elif s.independent_aim and not sol.get("request_visible",false):
+			var ray: Vector3 = deck.outside.global_position.direction_to(sol.request_world)
+			var edge := Vector2(optics_for(ray).bearing).normalized()
+			var tip := mid + edge * Vector2(140,64)
+			chevron(tip,edge,AMBER)
+			text_at(tip+Vector2(10,6),"REQ",13,AMBER)
 	if not detailed(): status+="    "+drive_label(s)
 	if free_look: status+="   LOOK"
 	elif deck.pointer_active: status+="   SAFE"
