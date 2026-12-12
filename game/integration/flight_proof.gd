@@ -16,6 +16,8 @@ var pending_shot := false
 var done := false
 var host
 var views := {}
+var control_trace: FileAccess
+var input_overlay: Label
 
 func start(game) -> void:
 	host=game
@@ -25,7 +27,7 @@ func start(game) -> void:
 	if folder=="":return
 	DirAccess.make_dir_recursive_absolute(folder)
 	if "--multiview" in OS.get_cmdline_user_args():
-		for view_name in ["head","full","arm"]:
+		for view_name in ["head","full","arm","grip-front","grip-side"]:
 			var viewport := SubViewport.new()
 			viewport.size=Vector2i(960,540)
 			viewport.world_3d=host.sim.get_world_3d()
@@ -39,7 +41,19 @@ func start(game) -> void:
 	events=FileAccess.open(folder.path_join("events.jsonl"),FileAccess.WRITE)
 	states=FileAccess.open(folder.path_join("states.jsonl"),FileAccess.WRITE)
 	timing=FileAccess.open(folder.path_join("frames-us.csv"),FileAccess.WRITE)
+	if "--control-trace" in OS.get_cmdline_user_args():
+		control_trace = FileAccess.open(folder.path_join("control.jsonl"), FileAccess.WRITE)
+		process_physics_priority = 100
 	if film:
+		var layer := CanvasLayer.new()
+		layer.layer = 100
+		add_child(layer)
+		input_overlay = Label.new()
+		input_overlay.position = Vector2(16, 35)
+		input_overlay.add_theme_font_override("font", host.guide.font)
+		input_overlay.add_theme_font_size_override("font_size", 20)
+		input_overlay.add_theme_constant_override("outline_size", 8)
+		layer.add_child(input_overlay)
 		DirAccess.make_dir_recursive_absolute(folder.path_join("frames"))
 		mixer=AudioEffectRecord.new()
 		mixer.format=AudioStreamWAV.FORMAT_16_BITS
@@ -81,6 +95,19 @@ func _process(_delta:float)->void:
 		host.optics.place_monitor(views.head,host.sim)
 		host.optics.place_full_body(views.full,host.sim)
 		host.optics.place_weapon_arm(views.arm,host.sim)
+		host.optics.place_grip(views["grip-front"],host.sim,Vector3(2.7,-1.3,-2.8))
+		host.optics.place_grip(views["grip-side"],host.sim,Vector3(3.4,-0.75,0.2))
+	if input_overlay:
+		var keys := PackedStringArray()
+		for code in host.held:
+			keys.append(OS.get_keycode_string(code))
+		for code in host.device_keys:
+			keys.append(OS.get_keycode_string(code))
+		if host.look:
+			keys.append("右键")
+		input_overlay.text = "%s / %s   %s" % [
+			"耦合" if host.sim.coupled else "解耦", "独立枪口" if host.sim.independent_gun else "随视",
+			" + ".join(keys) if not keys.is_empty() else "松键"]
 	var now:=Time.get_ticks_usec()
 	timing.store_line(str(now-last_us))
 	last_us=now
@@ -88,6 +115,19 @@ func _process(_delta:float)->void:
 	next_state=seconds()+0.19
 	states.store_line(JSON.stringify(serial(host.snapshot())))
 	states.flush()
+
+func _physics_process(_delta: float) -> void:
+	if not control_trace or done:
+		return
+	var sim = host.sim
+	control_trace.store_line(JSON.stringify(serial({
+		"wall":seconds(), "time":sim.sim_time, "mode":sim.coupled, "gun":sim.independent_gun,
+		"move":sim.command, "turn":sim.turn, "brake":sim.brake_button, "target_speed":sim.requested_velocity_world,
+		"velocity":sim.body.linear_velocity, "position":sim.body.global_position, "spin":sim.body.angular_velocity,
+		"goal":-sim.attitude_goal.z, "request_force":sim.requested_force_world, "force":sim.actual_force_world,
+		"request_moment":sim.requested_moment_local, "moment":sim.actual_moment_local, "authority":sim.authority,
+		"hull":-sim.body.global_basis.z, "head":-sim.get_sensor_pose().basis.z,
+		"muzzle":-sim.frame.muzzle.global_basis.z, "pointer":sim.pointer_request_world})))
 
 func after_draw()->void:
 	if done or not states:return
@@ -127,7 +167,17 @@ func save_images(images:Dictionary)->void:
 func finish()->void:
 	if done or not states:return
 	event("end",{"frames":Engine.get_frames_drawn()})
+	# Every actual AudioStreamPlayer.play() has its own row: resource, node, bus,
+	# volume, repeat count, source event and both start and stop times.
+	if host.sound.has_method("play_events"):
+		var audio_log:=FileAccess.open(folder.path_join("audio-events.jsonl"),FileAccess.WRITE)
+		if audio_log:
+			for entry in host.sound.play_events():
+				audio_log.store_line(JSON.stringify(serial(entry)))
+			audio_log.close()
 	done=true
+	if control_trace:
+		control_trace.close()
 	if mixer:
 		mixer.set_recording_active(false)
 		var wav:=mixer.get_recording()

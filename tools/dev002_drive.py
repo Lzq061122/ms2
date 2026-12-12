@@ -23,7 +23,8 @@ class Client:
         self.index=0
         self.width=a.width
         self.marks=[]
-        launch=[str(a.exe.resolve())] if a.exe else [ENGINE,"--path",str(ROOT/"game")]
+        project=getattr(a,"project",None) or (ROOT/"game")
+        launch=[str(a.exe.resolve())] if a.exe else [ENGINE,"--path",str(project)]
         launch+=["--resolution",f"{a.width}x{a.width*9//16}","--position","60,90","--max-fps",str(getattr(a,"fps",90)),"--log-file",str(self.out/"game.log"),"--","--proof="+str(self.out)]
         if a.tour:launch.append("--film")
         launch.extend(getattr(a,"game_args",[]))
@@ -114,10 +115,13 @@ class Client:
         self.key("F12")
         p=self.out/f"{self.index:03}.json"
         for _ in range(90):
-            if p.exists() and p.stat().st_size:break
-            time.sleep(.035)
-        else:raise RuntimeError("No viewport checkpoint "+name)
-        s=json.loads(p.read_text())
+            try:
+                s = json.loads(p.read_text(encoding="utf-8"))
+                break
+            except (FileNotFoundError, json.JSONDecodeError):
+                time.sleep(.035)
+        else:
+            raise RuntimeError("No complete viewport checkpoint " + name)
         self.marks.append({"name":name,"image":p.with_suffix(".png").name,"wall":s["wall"]})
         (self.out/"shots.json").write_text(json.dumps(self.marks,indent=2))
         return s

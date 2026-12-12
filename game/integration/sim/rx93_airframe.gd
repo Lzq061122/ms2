@@ -3,6 +3,7 @@ extends "res://integration/sim/airframe.gd"
 const MODEL_PATH := "res://private_rx93/model.glb"
 const PROFILE_PATH := "res://private_rx93/profile.json"
 const Allocator = preload("res://integration/sim/rx93_allocation.gd")
+# The palm sits on the right side of the grip. Fingers curl inward, across it.
 const RIGHT_GRIP := Basis(Vector3.FORWARD, Vector3.RIGHT, Vector3.DOWN)
 
 var profile: Dictionary = {}
@@ -14,6 +15,8 @@ static func available() -> bool:
 	return ResourceLoader.exists(MODEL_PATH, "PackedScene") and FileAccess.file_exists(PROFILE_PATH)
 
 func _ready() -> void:
+	steer_response = 34.0
+	neck_response = 28.0
 	var model: PackedScene = load(MODEL_PATH)
 	var imported: Node3D = model.instantiate()
 	add_child(imported)
@@ -22,7 +25,9 @@ func _ready() -> void:
 	chassis_id = skeleton.find_bone("Chassis")
 	emitter_id = skeleton.find_bone("Emitter")
 	visor_id = skeleton.find_bone("Visor")
-	primary_grip_offset = Vector3(.05, .18, 1.17)
+	# In rifle space the grip descends below the receiver at Z ~= 0.60.
+	# The hand's knuckles are 1.27 m forward of its wrist in this model.
+	primary_grip_offset = Vector3(0.38, -0.64, 1.97)
 	two_handed = false
 	muzzle_local = Allocator.vector(profile.muzzle)
 	for side in ["L", "R"]:
@@ -41,7 +46,7 @@ func _ready() -> void:
 				var rest := skeleton.get_bone_global_rest(id).basis
 				var curl_axis := rest.y.normalized().cross(Vector3.DOWN).normalized()
 				digits.append({"id": id, "axis": rest.inverse() * curl_axis})
-			finger_chains.append({"side": side, "digits": digits})
+			finger_chains.append({"side": side, "digits": digits, "name": chain[0]})
 	left_hand_basis = Basis(Vector3.BACK, PI * .43) * skeleton.get_bone_global_rest(arms[0].hand).basis
 
 	lens.name = "RX93MainMonitor"
@@ -82,10 +87,22 @@ func blend_poses() -> void:
 	solve_arm(arms[0], left_wrist, left_hand_basis, 1.0, -1.0)
 	for chain in finger_chains:
 		var is_trigger_hand: bool = chain.side == "R"
+		var finger_name: String = chain.get("name","")
+		var is_thumb := finger_name.ends_with("親指１")
+		var is_index := finger_name.ends_with("人指１")
 		for i in chain.digits.size():
 			var digit: Dictionary = chain.digits[i]
 			var joint := int(digit.id)
-			var angle := (.58 if i == 0 else .85) if is_trigger_hand else .25
+			# Index stays near the trigger in standby; the other three wrap the
+			# grip and the thumb opposes them. The left hand stays relaxed.
+			var angle := 0.25
+			if is_trigger_hand:
+				if is_thumb:
+					angle = 0.34 if i == 0 else 0.48
+				elif is_index:
+					angle = 0.28 if i == 0 else 0.46 + recoil * 0.12
+				else:
+					angle = 0.50 if i == 0 else 0.76
 			if digit.axis.length_squared() > .001:
 				var local_rest := skeleton.get_bone_rest(joint).basis.get_rotation_quaternion()
 				skeleton.set_bone_pose_rotation(joint, local_rest * Quaternion(digit.axis, angle))

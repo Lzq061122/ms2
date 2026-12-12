@@ -95,6 +95,18 @@ func place_weapon_arm(camera: Camera3D,sim) -> void:
 	camera.far = 9000
 	camera.cull_mask = 1|2
 
+func place_grip(camera: Camera3D,sim,offset: Vector3) -> void:
+	# Frame the handle in rifle coordinates across raised and stowed poses.
+	var rig: Skeleton3D = sim.frame.skeleton
+	var gun: Transform3D = rig.global_transform * sim.frame.weapon_transform
+	var pivot := gun * Vector3(0, -0.55, 0.72)
+	camera.global_position = pivot + gun.basis * offset
+	camera.look_at(pivot,gun.basis.y)
+	camera.fov = 40.0
+	camera.near = 0.05
+	camera.far = 9000
+	camera.cull_mask = 1|2
+
 func step(sim,cabin,delta:float) -> void:
 	seat_transform = cabin.get_eye_pose()
 	sim.frame.view_request = looking

@@ -23,32 +23,66 @@ func read_mixtures(rows: Array) -> Array:
 func configure(_engines: Array, _center: Vector3) -> void:
 	pass
 
+## Preserve the old shared fraction as a floor for both demands. Spend the
+## remaining outlet capacity first on attitude trim, then on translation.
 func allocate(engines: Array, force: Vector3, moment: Vector3) -> Vector2:
 	var table := healthy if engines[0].health > .99 else damaged
-	var demands := [force.x, force.y, force.z, moment.x, moment.y, moment.z]
+	var count := engines.size()
+	var linear := mixture(table, [force.x, force.y, force.z, 0.0, 0.0, 0.0], count)
+	var angular := mixture(table, [0.0, 0.0, 0.0, moment.x, moment.y, moment.z], count)
+	var shared := 1.0
+	for i in count:
+		var amount := (linear[i] + angular[i]).length()
+		var capacity := float(engines[i].rated) * float(engines[i].health)
+		if amount > capacity:
+			shared = minf(shared, capacity / amount)
+	var angular_fraction := expand_fraction(engines, linear, shared, angular, shared)
+	var linear_fraction := expand_fraction(engines, angular, angular_fraction, linear, shared)
+	for i in count:
+		var outlet: Dictionary = engines[i]
+		var vector := angular[i] * angular_fraction + linear[i] * linear_fraction
+		var magnitude := vector.length()
+		outlet.force = vector/magnitude if magnitude > .0001 else outlet.rest_force
+		outlet.power = magnitude/float(outlet.rated)
+		outlet.unit_moment = (Vector3(outlet.mount)-center).cross(Vector3(outlet.force))
+	return Vector2(linear_fraction,angular_fraction)
+
+func mixture(table: Array, demands: Array, count: int) -> Array[Vector3]:
 	var mixed: Array[Vector3] = []
-	mixed.resize(engines.size())
+	mixed.resize(count)
 	mixed.fill(Vector3.ZERO)
 	for axis in demands.size():
 		var request: float = demands[axis]
-		var mixture: Dictionary = table[axis][0 if request < 0.0 else 1]
-		var ratio: float = absf(request) / mixture.max
-		for i in engines.size():
-			mixed[i] += Vector3(mixture.mix[i]) * ratio
-	var fraction := 1.0
+		if is_zero_approx(request):
+			continue
+		var row: Dictionary = table[axis][0 if request < 0.0 else 1]
+		var ratio: float = absf(request)/row.max
+		for i in count:
+			mixed[i] += Vector3(row.mix[i])*ratio
+	return mixed
+
+func expand_fraction(engines: Array, fixed: Array[Vector3], fixed_scale: float,
+		demand: Array[Vector3], floor_scale: float) -> float:
+	if fits(engines, fixed, fixed_scale, demand, 1.0):
+		return 1.0
+	# Each outlet's thrust magnitude is a convex constraint over this interval.
+	var low := floor_scale
+	var high := 1.0
+	for _step in 14:
+		var mid := (low + high) * 0.5
+		if fits(engines, fixed, fixed_scale, demand, mid):
+			low = mid
+		else:
+			high = mid
+	return low
+
+func fits(engines: Array, fixed: Array[Vector3], fixed_scale: float,
+		demand: Array[Vector3], scale: float) -> bool:
 	for i in engines.size():
-		var outlet: Dictionary = engines[i]
-		var amount := mixed[i].length()
-		var capacity: float = outlet.rated * outlet.health
-		if amount > capacity:
-			fraction = minf(fraction, capacity / amount)
-	for i in engines.size():
-		var outlet: Dictionary = engines[i]
-		var magnitude := mixed[i].length()
-		outlet.force = mixed[i] / magnitude if magnitude > .0001 else outlet.rest_force
-		outlet.power = magnitude * fraction / float(outlet.rated)
-		outlet.unit_moment = (Vector3(outlet.mount) - center).cross(Vector3(outlet.force))
-	return Vector2(fraction, fraction)
+		var capacity := float(engines[i].rated) * float(engines[i].health)
+		if (fixed[i] * fixed_scale + demand[i] * scale).length() > capacity:
+			return false
+	return true
 
 static func vector(row: Array) -> Vector3:
 	return Vector3(row[0], row[1], row[2])

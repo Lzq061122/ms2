@@ -7,6 +7,8 @@ var port_alarm := MeshInstance3D.new()
 var lens_rest := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(Ft01.CROWN_PITCH)), Ft01.CROWN_OFFSET)
 var view_request := Vector2.ZERO
 var steer_request := Vector2.ZERO
+var steer_response := 20.0
+var neck_response := 16.0
 var steer_angles := Vector2.ZERO
 var head_angles := Vector2.ZERO
 var mixed_pose := true
@@ -110,13 +112,13 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 	var amount := 1.0 - exp(-delta * 6.5)
 	vertical_load = lerpf(vertical_load, thrust.y, amount)
 	# The helmet can lead the hull before the thrusters have rotated the body.
-	steer_angles = steer_angles.lerp(steer_request, 1.0-exp(-delta*20.0))
+	steer_angles = steer_angles.lerp(steer_request, 1.0-exp(-delta * steer_response))
 	var gaze := requested_gaze(view_request)
 	var neck_goal := gaze.clamp(Vector2(-1.257,-0.593),Vector2(1.257,0.733))
 	# When the observer crosses straight aft, stay on the reached side of the neck stop.
 	if absf(gaze.x)>2.35 and absf(head_angles.x)>1.18:
 		neck_goal.x = signf(head_angles.x)*1.257
-	head_angles = head_angles.lerp(neck_goal, 1.0-exp(-delta*16.0))
+	head_angles = head_angles.lerp(neck_goal, 1.0-exp(-delta * neck_response))
 	super(delta, local_accel, turn, aim, aim_weight, thrust, shot_pulse)
 	if finger_id >= 0:
 		# The control phalanx parks alongside the housing. Only a pulse closes the final travel.

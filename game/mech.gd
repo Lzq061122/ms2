@@ -32,6 +32,7 @@ var clock := 0.0
 var primary_error := 0.0
 var support_error := 0.0
 var support_weight := 0.0
+var weapon_transform := Transform3D.IDENTITY
 var max_plume_power := 0.0
 var yaw_plume_power := 0.0
 var recoil := 0.0
@@ -114,6 +115,7 @@ func step(delta: float, local_accel: Vector3, turn: float, aim: Vector3, aim_wei
 	support_weight = smoothstep(0.70, 0.94, lift) if two_handed else 0.0
 	if support_reach > 0.05:
 		gun = limit_grip_reach(arms[0], gun, support_grip_offset, support_reach)
+	weapon_transform = gun
 	pose_weapon(gun)
 	primary_error = solve_arm(arms[1], gun * primary_grip_offset, primary_hand_basis(gun_basis), 1.0, 1.0)
 	support_error = solve_arm(arms[0], gun * support_grip_offset, gun_basis, support_reach, -1.0) if two_handed else 0.0

@@ -24,7 +24,6 @@ var ready_for_input := false
 var inspection_index := 0
 var hit_ids := {}
 var exited := false
-var next_servo := 0.0
 var flight_move := Vector3.ZERO
 var flight_turn := Vector3.ZERO
 var intent_brake := false
@@ -34,6 +33,16 @@ var last_mouse_delta := Vector2.ZERO
 const DIAGNOSTIC_VIEWS := ["","head","arm"]
 const INSPECTIONS := ["","side","hands","pedals","front","top"]
 const AIM_SCALE := 0.0017
+# Discard isolated low-amplitude events observed during the idle Windows trace.
+const POINTER_START_PX := 2.5
+const POINTER_CONTINUATION := 0.09
+const POINTER_SETTLE := 0.08
+const POINTER_CONFIG := "user://rx93_pointer.cfg"
+var pointer_settle_until := 0.0
+var last_accepted_motion := -10.0
+var pointer_sensitivity := Vector2.ONE
+var independent_sensitivity := 1.0
+var next_servo := 0.0
 
 func _ready() -> void:
 	add_child(optics)
@@ -43,24 +52,55 @@ func _ready() -> void:
 	av.configure(cabin,sim,optics.eye)
 	av.set_world_camera(optics.sensor)
 	add_child(sound)
+	if sim.airframe_name == "RX-93":
+			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 模式下默认只调枪　 反斜杠恢复旧增益"])
 	add_child(guide)
 	add_child(proof)
 	proof.start(self)
 	sim.sim_event.connect(sim_event)
 	av.device_event.connect(device_event)
+	sound.played.connect(func(_kind:String,details:Dictionary):proof.event("sound",details))
+	av.fault_cue.connect(func(id:String,state:String):sound.event("fault","avionics",id,state))
 	get_window().focus_exited.connect(focus_lost)
 	get_window().focus_entered.connect(reset_pointer)
 	get_tree().auto_accept_quit=false
+	if sim.airframe_name == "RX-93":
+		pointer_sensitivity = Vector2(1.20, 1.20)
+		load_pointer_settings()
 	optics.step(sim,cabin,0.0)
 	reset_pointer()
 	ready_for_input=true
+
+# The backslash key restores the old 1.0 gains; a missing file uses the new defaults.
+func load_pointer_settings() -> void:
+	if not FileAccess.file_exists(POINTER_CONFIG):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(POINTER_CONFIG))
+	if parsed is Dictionary:
+		pointer_sensitivity = Vector2(clampf(float(parsed.get("h",pointer_sensitivity.x)),0.2,4.0),clampf(float(parsed.get("v",pointer_sensitivity.y)),0.2,4.0))
+		independent_sensitivity = clampf(float(parsed.get("gun",1.0)),0.2,4.0)
+
+func save_pointer_settings() -> void:
+	var file := FileAccess.open(POINTER_CONFIG,FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify({"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity}))
+
+func pointer_label() -> String:
+	if sim.airframe_name != "RX-93":
+		return ""
+	return "   灵敏度 %.2f / %.2f / %.2f" % [pointer_sensitivity.x,pointer_sensitivity.y,independent_sensitivity]
+
+func suppress_pointer() -> void:
+	discard_motion = true
+	last_accepted_motion = -10.0
+	pointer_settle_until = Time.get_ticks_usec()*0.000001 + POINTER_SETTLE
 
 func reset_pointer() -> void:
 	var visible_cursor:bool = av.pointer_active or guide.paused_card
 	var mode := Input.MOUSE_MODE_VISIBLE if visible_cursor else Input.MOUSE_MODE_CAPTURED
 	if Input.mouse_mode != mode and DisplayServer.get_name()!="headless":
 		Input.mouse_mode=mode
-		discard_motion=true
+		suppress_pointer()
 
 func clear_inputs() -> void:
 	held.clear()
@@ -71,6 +111,8 @@ func clear_inputs() -> void:
 	flight_move=Vector3.ZERO
 	flight_turn=Vector3.ZERO
 	intent_brake=false
+	last_mouse_delta=Vector2.ZERO
+	suppress_pointer()
 	sim.set_controls(Vector3.ZERO,Vector3.ZERO,false)
 	av.cancel_modes()
 	cabin.cancel_touch()
@@ -78,25 +120,23 @@ func clear_inputs() -> void:
 func focus_lost() -> void:
 	if not ready_for_input:return
 	clear_inputs()
-	discard_motion=true
 	proof.event("focus_lost")
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 
 func sim_event(kind:String,data:Dictionary) -> void:
 	match kind:
-		"shot":sound.event("fire")
+		"shot":sound.event("fire","shot",str(data.get("index","")),"")
 		"hit":
-			sound.event("impact")
+			sound.event("impact","hit",str(data.id),"")
 			hit_ids[data.id]=true
-		"mode":sound.event("mode")
+		"mode":sound.event("mode","mode","",str(data))
 	proof.event(kind,data)
 
 func device_event(kind:String) -> void:
 	match kind:
-		"touch","return","cancel":sound.event("tap")
-		"accept","borrow":sound.event("confirm")
-		"reject":sound.event("reject")
-		"fault":sound.event("fault")
+		"touch","return","cancel":sound.event("tap","device",kind,"")
+		"accept","borrow":sound.event("confirm","device",kind,"")
+		"reject":sound.event("reject","device",kind,"")
 	proof.event("av_"+kind)
 
 func switch_view(external:bool,inspection:String="",diagnostic:String="") -> void:
@@ -111,7 +151,7 @@ func switch_view(external:bool,inspection:String="",diagnostic:String="") -> voi
 	proof.event("view",{"external":external,"inspection":inspection,"diagnostic":diagnostic})
 
 func _input(event:InputEvent) -> void:
-	if not ready_for_input or exited:return
+	if not ready_for_input or exited or not get_window().has_focus():return
 	if event is InputEventKey:
 		if event.echo:return
 		var k:int=event.keycode
@@ -157,6 +197,22 @@ func _input(event:InputEvent) -> void:
 		if k==KEY_F4 and event.pressed:
 			inspection_index=(inspection_index+1)%INSPECTIONS.size()
 			switch_view(false,INSPECTIONS[inspection_index])
+			return
+		if sim.airframe_name == "RX-93" and event.pressed and k in [KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH]:
+			if k==KEY_BACKSLASH:
+				pointer_sensitivity=Vector2.ONE
+				independent_sensitivity=1.0
+			else:
+				var factor := 0.9 if k==KEY_BRACKETLEFT else 1.1
+				if sim.independent_gun and not (event.ctrl_pressed or event.shift_pressed):
+					independent_sensitivity = clampf(independent_sensitivity * factor, 0.2, 4.0)
+				else:
+					if not event.ctrl_pressed:
+						pointer_sensitivity.x = clampf(pointer_sensitivity.x * factor, 0.2, 4.0)
+					if not event.shift_pressed:
+						pointer_sensitivity.y = clampf(pointer_sensitivity.y * factor, 0.2, 4.0)
+			save_pointer_settings()
+			proof.event("pointer_sensitivity",{"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity})
 			return
 		var inside:bool=not optics.chasing and optics.inspection=="" and optics.diagnostic==""
 		if k==KEY_G:
@@ -208,7 +264,19 @@ func _input(event:InputEvent) -> void:
 		var movement:Vector2=event.screen_relative
 		last_mouse_delta=movement
 		if proof.folder!="":proof.event("motion",{"relative":movement,"look":look,"captured":Input.mouse_mode==Input.MOUSE_MODE_CAPTURED})
-		if optics.inspection!="" or Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED:return
+		if optics.inspection != "" or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			return
+		if sim.airframe_name == "RX-93":
+			var now := Time.get_ticks_usec() * 0.000001
+			if now < pointer_settle_until:
+				return
+			var starts_gesture := movement.length_squared() >= POINTER_START_PX * POINTER_START_PX
+			if not starts_gesture and now - last_accepted_motion > POINTER_CONTINUATION:
+				return
+			# Small increments can refine a gesture, but cannot sustain it alone.
+			if starts_gesture:
+				last_accepted_motion = now
+		proof.event("motion_accepted", {"relative":movement,"look":look,"independent":sim.independent_gun})
 		if look:
 			var change := -movement*0.003
 			if optics.chasing:
@@ -218,7 +286,8 @@ func _input(event:InputEvent) -> void:
 				optics.looking.x=wrapf(optics.looking.x+change.x,-PI,PI)
 				optics.looking.y=clampf(optics.looking.y+change.y,-1.22,1.46)
 		elif device_keys.is_empty() and not av.id_held and not av.borrowed:
-			adjust_aim(-movement*AIM_SCALE)
+			var gain := independent_sensitivity if sim.independent_gun else 1.0
+			adjust_aim(Vector2(-movement.x*AIM_SCALE*pointer_sensitivity.x*gain,-movement.y*AIM_SCALE*pointer_sensitivity.y*gain))
 
 func axis(positive:int,negative:int)->float:
 	return float(held.has(positive))-float(held.has(negative))
@@ -227,9 +296,10 @@ func adjust_aim(change:Vector2) -> void:
 	if change.length_squared()<0.00000001:return
 	sim.apply_pointer(change)
 	wrist=(change*65.).limit_length(1.)
-	if sim.sim_time>=next_servo:
-		sound.event("aim")
-		next_servo=sim.sim_time+.68
+	# On RX-93 the moving sight already shows the response to mouse motion.
+	if sim.airframe_name != "RX-93" and sim.sim_time >= next_servo:
+		sound.event("aim", "pointer")
+		next_servo = sim.sim_time + 0.68
 
 func _physics_process(delta:float)->void:
 	if not ready_for_input:return
@@ -265,7 +335,7 @@ func _process(delta:float)->void:
 	elif not hit_ids.has("KITE-7"):task="训练 2 / 2   命中移动靶 KITE-7"
 	else:task="两靶已命中   /   自由机动"
 	var mode_label: String = "独立枪口" if sim.independent_gun else "常规随视"
-	guide.tag.text=mode_label+"   ·   G 切换    H 操作卡      "+task
+	guide.tag.text=mode_label+"   ·   G 切换    H 操作卡      "+task+pointer_label()
 	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
 	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
 	if not sim.weapon_raised:guide.tag.text+="   ·   枪已收束  T 举枪"
@@ -301,6 +371,11 @@ func snapshot()->Dictionary:
 	data.sight_basis=Transform3D(optics.sensor.global_basis*optics.sensor_in_cabin.inverse()*optics.eye.global_basis,optics.sensor.global_position)
 	data.fov=optics.eye.fov
 	data.sound=sound.diagnostics()
+	data.pointer_gain=[pointer_sensitivity.x,pointer_sensitivity.y,independent_sensitivity]
+	data.weapon_pose=sim.frame.weapon_transform
+	data.hand_pose=sim.frame.skeleton.get_bone_global_pose(sim.frame.arms[1].hand)
+	data.grip_offset=sim.frame.primary_grip_offset
+	data.grip_goal=sim.frame.weapon_transform*sim.frame.primary_grip_offset
 	data.task_hits=hit_ids.keys()
 	data.canvas_size=get_viewport().get_visible_rect().size
 	data.projection_size=optics.feed.size

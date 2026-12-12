@@ -1,6 +1,7 @@
 extends Node3D
 
 signal device_event(kind: String)
+signal fault_cue(id: String, state: String)
 
 const SURFACE = preload("res://integration/avionics/screen_surface.gd")
 const FACE = preload("res://integration/avionics/face.gd")
@@ -234,6 +235,7 @@ func update_alerts(sample: Dictionary, audible: bool) -> void:
 				entry.pending_tone = false
 				alert_quiet_until = now + 1.3
 				alert_tones += 1
+				fault_cue.emit(entry.id, entry.state)
 				device_event.emit("fault")
 				break
 
