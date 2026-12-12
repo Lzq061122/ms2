@@ -18,4 +18,6 @@
 
 | [V2-FLIGHT-003-HIGH-SPEED-BOOST-PRECISION-AIM](V2-FLIGHT-003-HIGH-SPEED-BOOST-PRECISION-AIM.md) | 已交付；原设飞控/加力/专注/单双手，体验待打磨，作为DEV-003基线 |
 
+| [V2-DEV-003-CARRIER-TO-SORTIE-VERTICAL-SLICE](V2-DEV-003-CARRIER-TO-SORTIE-VERTICAL-SLICE.md) | 已交付；完整舰内、出击、训练及返航闭环，作为DEV-004基线，体验待打磨 |
+
 保留已知问题：绳索具体位置待定位；完整全周天、姿态动画、武器特效仍为后续范围；M4座舱未批准集成；002A持枪动作已被否定，已由FLIGHT-003接续；新姿态审美和高速制动留后续打磨。历史报告、分支、提交及资产权限边界不因归档改变。
