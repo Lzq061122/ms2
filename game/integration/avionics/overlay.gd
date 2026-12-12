@@ -57,6 +57,12 @@ func trace(p: Vector2,ink: Color,assigned: bool,locked: bool) -> void:
 	if locked:
 		outline(p,13,AMBER)
 
+# Canvas-items stretch keeps the game aspect inside the native window.
+# Proof PNGs contain the centered content rectangle, without the window bars.
+func capture_scale() -> float:
+	var ratio := Vector2(get_window().size) / size
+	return minf(ratio.x,ratio.y)
+
 func aim_solution(s: Dictionary) -> Dictionary:
 	var actual: Variant = s.get("muzzle_impact_point")
 	if actual == null or not is_instance_valid(deck.outside):
@@ -67,7 +73,7 @@ func aim_solution(s: Dictionary) -> Dictionary:
 	var actual_pos := project(actual)
 	var request_pos := project(request)
 	var bottom := windshield_limit()
-	var output_scale := get_viewport().get_texture().get_size() / size
+	var output_scale := capture_scale()
 	var visible_actual := in_glass(actual_pos,bottom)
 	var visible_request: bool = s.independent_aim and in_glass(request_pos,bottom)
 	return {

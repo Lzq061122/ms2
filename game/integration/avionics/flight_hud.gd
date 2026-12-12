@@ -246,12 +246,14 @@ func flight_path(s: Dictionary) -> void:
 	var drift := rad_to_deg(ray.angle_to(s.hull_forward))
 	var p: Vector2 = projected.point
 	if projected.sensor and in_glass(p,windshield_limit()-10):
-		outline(p,6,CYAN)
-		tick(p+Vector2(-16,0),p+Vector2(-6,0),CYAN,2)
-		tick(p+Vector2(6,0),p+Vector2(16,0),CYAN,2)
-		tick(p+Vector2(0,-6),p+Vector2(0,-12),CYAN,2)
+		var barrel := project(s.muzzle_impact_point)
+		var radius := 18.0 if barrel.is_finite() and barrel.distance_to(p)<20 else 6.0
+		readings.path_radius = radius
+		outline(p,radius,CYAN)
+		for d in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP]:
+			tick(p+d*radius,p+d*(radius+(6 if d==Vector2.UP else 10)),CYAN,2)
 		readings.path_state = "VISIBLE"
-		readings.path_px = p * get_viewport().get_texture().get_size()/size
+		readings.path_px = p * capture_scale()
 	else:
 		var d := Vector2(projected.bearing).normalized()
 		if d.length_squared()<.01: d=Vector2.DOWN
