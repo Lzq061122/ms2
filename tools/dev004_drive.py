@@ -115,6 +115,38 @@ def run():
     snap("destroyed")
     print(data()['progress'])
     dock("完成")
+def systems():
+    key("End")
+    for tag in ["MS-01","MS-02"]:
+        lock(tag)
+        for _ in range(10):
+            if tag in data()['progress']['kills']:break
+            if c.state()['lock_id']==tag:shot()
+            else:time.sleep(.19)
+    wait(lambda a:a["battle"]["stage"]>=2,35)
+    key(",")
+    lock("CV-01",38)
+    wait(lambda a:next(r for r in c.state()["contacts"] if r["id"]=="CV-01")["distance"]<680.,32)
+    for part in ["drive","bridge"]:
+        for _ in range(8):
+            if data()["battle"]["part"]==part:break
+            key("/")
+            time.sleep(.17)
+        assert data()["battle"]["part"]==part
+        lock("CV-01")
+        time.sleep(.42)
+        snap(part+" lock")
+        for _ in range(7):
+            shot()
+            if "CV-01/"+part in data()["progress"]["disabled"]:break
+        time.sleep(.36)
+        snap(part+" offline")
+        assert "CV-01/"+part in data()["progress"]["disabled"]
+    print(data()["progress"])
+    time.sleep(14)
+    snap("disabled cruiser")
+    key("Home","Home")
+    stage("results")
 def melee():
     key("End")
     for tag in ["MS-01","MS-02"]:
@@ -208,17 +240,24 @@ try:
     else:launch()
     if mode=="campaign":run()
     elif mode=="melee":melee()
+    elif mode=="systems":systems()
     elif mode=="restart":dock("提前返航")
     elif mode in ("loss","idle"):
         if mode=="loss":key("End")
         time.sleep(13)
         snap("under attack")
-        wait(lambda a:a['phase']=="results",130)
-        time.sleep(1.4)
-        snap('loss')
-        assert data()['progress']['outcome']=='失败'
-        key("Q")
-        stage("panel",1)
-        snap("retry")
+        def exhausted(a):
+            return mode=="idle" and all(e["mode"]=="撤退" and sum(e["shots"])==54 for e in a["battle"]["actors"][1:])
+        end=wait(lambda a:a['phase']=="results" or exhausted(a),130)
+        if end["phase"]=="results":
+            time.sleep(1.4)
+            snap('loss')
+            assert data()['progress']['outcome']=='失败'
+            key("Q")
+            stage("panel",1)
+            snap("retry")
+        else:
+            snap("withdrawal")
+            print("Escorts exhausted their magazines. Pilot survived.", end["battle"]["own"]["hp"]["core"])
     elif mode!="training":raise ValueError(mode)
 finally:c.close()

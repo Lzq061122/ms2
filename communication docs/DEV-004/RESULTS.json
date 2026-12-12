@@ -1,0 +1,1824 @@
+{
+  "build": {
+    "source": "009cd333e05fa1b1649c031f7eed62eba565cc31",
+    "sha256": "ee97677aa74ccbaf7d73c8e8ad587b7a809283d4be39dac35d043732e79d1b25",
+    "model": "5ce71e7416b57fce10b0b57ab9da4e5c9789ff375a3f097227fc53a63a4b9941",
+    "profile": "79c1477d79f1bd398d6ca35f622304be443fb9829e31f42b7271dd44af7d0bf8",
+    "deck": "c2a358707b5db1c383ded0807a774ebc8720021397ca96b41545b845eeaad2a1",
+    "escort": "99690654ae4a4083e10d114a6a01fcfffbe80732fa81bf4a696e76636c8676fc",
+    "cruiser": "821265f35b4bfd5019cfb197dbca42dee0476f8160ebe2570f67b55d77e79ea6"
+  },
+  "launcher": {
+    "title": "Regz V2 - Carrier Sortie",
+    "responsive": true,
+    "binary": "ee97677aa74ccbaf7d73c8e8ad587b7a809283d4be39dac35d043732e79d1b25",
+    "zip": "cb9c0fe0bda7fc9006e67fd5399ee4c0a6e10a749fd652415db46bae32ce003d",
+    "exit": 0
+  },
+  "baseline": "8e08ab8745052890dedceddcdf1949bf2291bc8b",
+  "dispatch": "71e1cb661e415a00de3a168283672bcb4f3b420f",
+  "method": "Shipping EXE, keyboard and mouse messages on an isolated Windows desktop. In-game proof output observed read-only. Time intervals exclude initial presentation.",
+  "runs": {
+    "campaign": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 2.6e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1080,
+      "duration": 111.946207,
+      "frames": 10057,
+      "fps": 90.0,
+      "p95_ms": 12.12,
+      "worst_ms": 32.8,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "recover",
+        "results"
+      ],
+      "ai": [
+        "侧移",
+        "失能",
+        "射击",
+        "探测",
+        "接近",
+        "搜索",
+        "摧毁",
+        "瞄准",
+        "规避",
+        "跟踪"
+      ],
+      "salvos": {
+        "MS-01": 2,
+        "CV-01": 8
+      },
+      "enemy_hits": {
+        "MS-01": 1,
+        "CV-01": 7
+      },
+      "hits_by_part": {
+        "RX-93/drive": 4,
+        "MS-01/core": 5,
+        "MS-01/drive": 3,
+        "MS-01/arm": 2,
+        "MS-02/core": 3,
+        "RX-93/core": 4,
+        "CV-01/T1": 1,
+        "CV-01/core": 6
+      },
+      "fins": {
+        "1": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "2": 2,
+        "0": 2
+      },
+      "docking": [
+        {
+          "angle": 0.138576240646934,
+          "distance": 5.22554779052734,
+          "event": "dock",
+          "offset": [
+            -0.0561470240354538,
+            0.00619697570800781,
+            5.22524261474609
+          ],
+          "speed": 4.18326282501221,
+          "wall": 104.689952
+        }
+      ],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 34.657778
+        },
+        {
+          "event": "objective",
+          "order": "摧毁巡洋舰核心",
+          "stage": 2,
+          "t": 5.68333333333332,
+          "wall": 40.31308
+        },
+        {
+          "event": "objective",
+          "order": "L 返航 · End 引导",
+          "stage": 3,
+          "t": 29.0499999999996,
+          "wall": 63.680114
+        },
+        {
+          "event": "objective",
+          "order": "已回收",
+          "stage": 4,
+          "t": 70.0499999999973,
+          "wall": 110.679238
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 517.0,
+          "damaged": [
+            "drive",
+            "core"
+          ],
+          "difficulty": 1,
+          "disabled": [
+            "MS-01/drive",
+            "MS-01/arm",
+            "MS-01/core",
+            "MS-02/core",
+            "CV-01/T1",
+            "CV-01/core"
+          ],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            4,
+            6,
+            10
+          ],
+          "hits": [
+            4,
+            6,
+            10
+          ],
+          "kills": [
+            "MS-01",
+            "MS-02",
+            "CV-01"
+          ],
+          "mission": "舰船歼灭",
+          "outcome": "完成",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              11.0,
+              20.0
+            ],
+            "core": [
+              30.0,
+              142.0
+            ],
+            "drive": [
+              0.0,
+              11.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            32,
+            0,
+            2
+          ],
+          "seconds": 70.05,
+          "sections": [
+            "MS-01/core",
+            "MS-01/drive",
+            "MS-01/arm",
+            "MS-02/core",
+            "CV-01/T1",
+            "CV-01/core"
+          ],
+          "stage": 4,
+          "swings": 0,
+          "wall": 110.67938
+        }
+      ],
+      "screenshots": 21,
+      "events_sha256": "8a1e48ba326c8244799e18f957388ba5b39ccd160aff07ad6e31b824c6591ac1",
+      "capture": {
+        "rate_hz": 48000,
+        "seconds": 111.95733333333334,
+        "peak": 0.60589599609375,
+        "stereo": true,
+        "frame_samples": 3354,
+        "video": "Campaign.mp4",
+        "sha256": "006aacc917eb660b2a6582effe89f62b074abea06977c7df9a52420231a16b60"
+      }
+    },
+    "restart": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 2.9e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1030,
+      "duration": 46.231346,
+      "frames": 4146,
+      "fps": 89.97,
+      "p95_ms": 12.09,
+      "worst_ms": 33.66,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "recover",
+        "results"
+      ],
+      "ai": [
+        "侧移",
+        "射击",
+        "探测",
+        "接近",
+        "搜索",
+        "瞄准"
+      ],
+      "salvos": {
+        "MS-01": 2
+      },
+      "enemy_hits": {
+        "MS-01": 1
+      },
+      "hits_by_part": {
+        "RX-93/drive": 1
+      },
+      "fins": {},
+      "docking": [
+        {
+          "angle": 0.0,
+          "distance": 5.20980834960938,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            5.20980834960938
+          ],
+          "speed": 4.17066240310669,
+          "wall": 39.053234
+        }
+      ],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 28.820258
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 0.0,
+          "damaged": [
+            "drive"
+          ],
+          "difficulty": 1,
+          "disabled": [],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "kills": [],
+          "mission": "舰船歼灭",
+          "outcome": "提前返航",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              11.0,
+              20.0
+            ],
+            "core": [
+              58.0,
+              142.0
+            ],
+            "drive": [
+              10.0,
+              22.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "seconds": 10.25,
+          "sections": [],
+          "stage": 1,
+          "swings": 0,
+          "wall": 45.053099
+        }
+      ],
+      "screenshots": 10,
+      "events_sha256": "47e6ff82f581e2ec0188beff144e537fb88410645551e050dde887794980c2a2",
+      "capture": {
+        "rate_hz": 48000,
+        "seconds": 46.22933333333334,
+        "peak": 0.410980224609375,
+        "stereo": true,
+        "frame_samples": 1384,
+        "video": "Restart.mp4",
+        "sha256": "ee28691c3d1d83f47b0089bb5e917b4eae4e92a617f14bba80ee083c3996b909"
+      },
+      "restored": {
+        "runs": 1,
+        "ammo": [
+          32.0,
+          0.0,
+          2.0
+        ],
+        "pilot": 0.0,
+        "suit": 0.0,
+        "loaded": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "melee": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 3e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1318,
+      "duration": 63.277805,
+      "frames": 5668,
+      "fps": 89.98,
+      "p95_ms": 12.1,
+      "worst_ms": 33.22,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "results"
+      ],
+      "ai": [
+        "探测",
+        "接近",
+        "搜索",
+        "摧毁",
+        "规避",
+        "跟踪"
+      ],
+      "salvos": {
+        "CV-01": 14
+      },
+      "enemy_hits": {
+        "CV-01": 11
+      },
+      "hits_by_part": {
+        "MS-01/core": 3,
+        "MS-02/shield": 1,
+        "MS-02/core": 3,
+        "RX-93/core": 6,
+        "RX-93/drive": 4,
+        "RX-93/arm": 1,
+        "CV-01/core": 1
+      },
+      "fins": {},
+      "docking": [],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 28.789116
+        },
+        {
+          "event": "objective",
+          "order": "摧毁巡洋舰核心",
+          "stage": 2,
+          "t": 5.18333333333332,
+          "wall": 33.9331
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 1,
+          "damage_dealt": 219.0,
+          "damaged": [
+            "core",
+            "drive",
+            "arm"
+          ],
+          "difficulty": 1,
+          "disabled": [
+            "MS-01/core",
+            "MS-02/core"
+          ],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            7,
+            0,
+            0
+          ],
+          "hits": [
+            7,
+            0,
+            0
+          ],
+          "kills": [
+            "MS-01",
+            "MS-02"
+          ],
+          "mission": "舰船歼灭",
+          "outcome": "中止",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              4.0,
+              20.0
+            ],
+            "core": [
+              16.0,
+              142.0
+            ],
+            "drive": [
+              0.0,
+              8.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            29,
+            6,
+            12
+          ],
+          "seconds": 33.58,
+          "sections": [
+            "MS-01/core",
+            "MS-02/shield",
+            "MS-02/core"
+          ],
+          "stage": 2,
+          "swings": 2,
+          "wall": 62.343729
+        }
+      ],
+      "screenshots": 15,
+      "events_sha256": "89d76aced3cd38f24559e12a138541a8d038bf9fbc2e320289aaddc25bf23a42",
+      "capture": {
+        "rate_hz": 48000,
+        "seconds": 63.27466666666667,
+        "peak": 0.561248779296875,
+        "stereo": true,
+        "frame_samples": 1889,
+        "video": "Melee.mp4",
+        "sha256": "f0e6ba7dc7674bb6af9163204dc52f5f344d1ac044e167d65fdb284bcd310b16"
+      },
+      "blade": [
+        {
+          "event": "edge_contact",
+          "hilt": [
+            14.5297203063965,
+            6.22474765777588,
+            -1165.67687988281
+          ],
+          "id": "CV-01",
+          "point": [
+            18.5673027038574,
+            5.25135517120361,
+            -1177.72119140625
+          ],
+          "t": 0.366666666666667,
+          "tip": [
+            18.5862121582031,
+            5.24679613113403,
+            -1177.77758789063
+          ],
+          "wall": 61.177516
+        }
+      ]
+    },
+    "loss": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 2.6e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1433,
+      "duration": 60.461554,
+      "frames": 5410,
+      "fps": 90.01,
+      "p95_ms": 12.3,
+      "worst_ms": 33.05,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "results",
+        "panel"
+      ],
+      "ai": [
+        "侧移",
+        "失锁",
+        "射击",
+        "探测",
+        "接近",
+        "接防",
+        "搜索",
+        "瞄准",
+        "规避",
+        "跟踪"
+      ],
+      "salvos": {
+        "MS-01": 24,
+        "MS-02": 16,
+        "CV-01": 12,
+        "MS-03": 15
+      },
+      "enemy_hits": {
+        "MS-01": 19,
+        "MS-02": 13,
+        "CV-01": 12,
+        "MS-03": 15
+      },
+      "hits_by_part": {
+        "RX-93/drive": 3,
+        "RX-93/core": 44,
+        "RX-93/arm": 3,
+        "RX-93/shield": 9
+      },
+      "fins": {},
+      "docking": [],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 29.008386
+        },
+        {
+          "event": "objective",
+          "order": "摧毁巡洋舰核心",
+          "stage": 2,
+          "t": 5.88333333333332,
+          "wall": 34.872491
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 0.0,
+          "damaged": [
+            "drive",
+            "core",
+            "arm",
+            "shield"
+          ],
+          "difficulty": 2,
+          "disabled": [],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 3,
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "kills": [],
+          "mission": "舰船歼灭",
+          "outcome": "失败",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              0.0,
+              10.0
+            ],
+            "core": [
+              0.0,
+              0.0
+            ],
+            "drive": [
+              2.0,
+              22.0
+            ],
+            "shield": [
+              0.0,
+              20.0
+            ]
+          },
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "seconds": 28.65,
+          "sections": [],
+          "stage": 2,
+          "swings": 0,
+          "wall": 57.640365
+        }
+      ],
+      "screenshots": 9,
+      "events_sha256": "c70175d0597256a28cd5ce915f29198f868633ef0b86e689707c3e9295e64823"
+    },
+    "training": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 2.6e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1462,
+      "duration": 70.776485,
+      "frames": 6347,
+      "fps": 90.02,
+      "p95_ms": 11.88,
+      "worst_ms": 15.42,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "recover",
+        "results",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "recover",
+        "results"
+      ],
+      "ai": [],
+      "salvos": {},
+      "enemy_hits": {},
+      "hits_by_part": {},
+      "fins": {
+        "3": 1,
+        "1": 1,
+        "2": 1,
+        "0": 1,
+        "4": 1,
+        "5": 1
+      },
+      "docking": [
+        {
+          "angle": 0.0,
+          "distance": 7.49004459381104,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            7.49004459381104
+          ],
+          "speed": 7.21514167856263e-11,
+          "wall": 21.432095
+        },
+        {
+          "angle": 0.0,
+          "distance": 7.80324363708496,
+          "event": "dock",
+          "offset": [
+            0.0,
+            0.0,
+            7.80324363708496
+          ],
+          "speed": 7.29182339509471e-11,
+          "wall": 63.420462
+        }
+      ],
+      "objectives": [],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 0.0,
+          "damaged": [],
+          "disabled": [],
+          "equipment": [
+            true,
+            true,
+            false
+          ],
+          "event": "result",
+          "fired": [
+            1,
+            0,
+            0
+          ],
+          "hits": [
+            1,
+            0,
+            0
+          ],
+          "kills": [],
+          "mission": "自由训练",
+          "outcome": "完成",
+          "remaining": [
+            34.0,
+            5.0,
+            6.0
+          ],
+          "sections": [
+            2
+          ],
+          "swings": 0,
+          "wall": 27.431726
+        },
+        {
+          "cuts": 0,
+          "damage_dealt": 0.0,
+          "damaged": [],
+          "disabled": [],
+          "equipment": [
+            true,
+            true,
+            false
+          ],
+          "event": "result",
+          "fired": [
+            1,
+            1,
+            6
+          ],
+          "hits": [
+            1,
+            1,
+            6
+          ],
+          "kills": [],
+          "mission": "武器测试",
+          "outcome": "完成",
+          "remaining": [
+            35,
+            5,
+            6
+          ],
+          "sections": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "swings": 0,
+          "wall": 69.420363
+        }
+      ],
+      "screenshots": 10,
+      "events_sha256": "754546d48e275608a6e2edfe8154f6df28f83befdbe413ef330923f6d9718c46",
+      "restored_runs": 3
+    },
+    "idle": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 2.6e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1959,
+      "duration": 173.282666,
+      "frames": 15511,
+      "fps": 89.85,
+      "p95_ms": 12.18,
+      "worst_ms": 307.32,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight"
+      ],
+      "ai": [
+        "侧移",
+        "射击",
+        "探测",
+        "接近",
+        "搜索",
+        "撤退",
+        "瞄准"
+      ],
+      "salvos": {
+        "MS-01": 54,
+        "MS-02": 54
+      },
+      "enemy_hits": {
+        "MS-01": 35,
+        "MS-02": 30
+      },
+      "hits_by_part": {
+        "RX-93/drive": 9,
+        "RX-93/core": 49,
+        "RX-93/arm": 7
+      },
+      "fins": {},
+      "docking": [],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 29.205884
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 0.0,
+          "damaged": [
+            "drive",
+            "core",
+            "arm",
+            "thruster"
+          ],
+          "difficulty": 1,
+          "disabled": [],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "kills": [],
+          "mission": "舰船歼灭",
+          "outcome": "中止",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              0.0,
+              3.0
+            ],
+            "core": [
+              0.0,
+              4.0
+            ],
+            "drive": [
+              0.0,
+              0.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "seconds": 144.08,
+          "sections": [],
+          "stage": 1,
+          "swings": 0,
+          "wall": 173.281632
+        }
+      ],
+      "screenshots": 7,
+      "events_sha256": "4434a0dc513f59066e6d1806b923d5d13f5260f93281622b0c34e73565e20f2c",
+      "driver_timed_out": true,
+      "idle_observation": {
+        "core": [
+          0.0,
+          4.0
+        ],
+        "escorts": [
+          [
+            "撤退",
+            54
+          ],
+          [
+            "撤退",
+            54
+          ]
+        ],
+        "reason": "survived until trial closed"
+      }
+    },
+    "systems": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 3.3e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1394,
+      "duration": 51.617283,
+      "frames": 4611,
+      "fps": 90.01,
+      "p95_ms": 12.14,
+      "worst_ms": 32.6,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "results"
+      ],
+      "ai": [
+        "失能",
+        "探测",
+        "接近",
+        "搜索",
+        "摧毁",
+        "规避",
+        "跟踪"
+      ],
+      "salvos": {
+        "CV-01": 8
+      },
+      "enemy_hits": {
+        "CV-01": 5
+      },
+      "hits_by_part": {
+        "MS-01/core": 3,
+        "MS-02/shield": 1,
+        "MS-02/core": 3,
+        "RX-93/core": 2,
+        "CV-01/drive": 3,
+        "RX-93/drive": 3,
+        "CV-01/bridge": 3
+      },
+      "fins": {},
+      "docking": [],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 28.808327
+        },
+        {
+          "event": "objective",
+          "order": "摧毁巡洋舰核心",
+          "stage": 2,
+          "t": 4.98333333333332,
+          "wall": 33.761412
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 249.0,
+          "damaged": [
+            "core",
+            "drive"
+          ],
+          "difficulty": 1,
+          "disabled": [
+            "MS-01/core",
+            "MS-02/core",
+            "CV-01/drive",
+            "CV-01/bridge"
+          ],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            13,
+            0,
+            0
+          ],
+          "hits": [
+            13,
+            0,
+            0
+          ],
+          "kills": [
+            "MS-01",
+            "MS-02"
+          ],
+          "mission": "舰船歼灭",
+          "outcome": "中止",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              11.0,
+              20.0
+            ],
+            "core": [
+              44.0,
+              142.0
+            ],
+            "drive": [
+              0.0,
+              15.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            23,
+            6,
+            12
+          ],
+          "seconds": 22.45,
+          "sections": [
+            "MS-01/core",
+            "MS-02/shield",
+            "MS-02/core",
+            "CV-01/drive",
+            "CV-01/bridge"
+          ],
+          "stage": 2,
+          "swings": 0,
+          "wall": 51.238787
+        }
+      ],
+      "screenshots": 11,
+      "events_sha256": "fa7a9cab8a5396fc0833ec32853c317698404a8baf651c0dde434aa4b803685d",
+      "disabled_cruiser": {
+        "accel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dead": false,
+        "hp": {
+          "T1": [
+            12.0,
+            18.0
+          ],
+          "T2": [
+            12.0,
+            18.0
+          ],
+          "T3": [
+            12.0,
+            18.0
+          ],
+          "T4": [
+            12.0,
+            18.0
+          ],
+          "bridge": [
+            0.0,
+            0.0
+          ],
+          "core": [
+            88.0,
+            240.0
+          ],
+          "drive": [
+            0.0,
+            0.0
+          ]
+        },
+        "id": "CV-01",
+        "mode": "失能",
+        "pos": [
+          7.63735294342041,
+          0.0,
+          -1188.28796386719
+        ],
+        "shots": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "v": [
+          2.45568871498108,
+          0.0,
+          -0.290824472904205
+        ]
+      },
+      "observation_s": 3.1
+    },
+    "systems-long": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 1.9e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1064,
+      "duration": 63.63006,
+      "frames": 5708,
+      "fps": 89.99,
+      "p95_ms": 12.1,
+      "worst_ms": 35.18,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight",
+        "results"
+      ],
+      "ai": [
+        "失能",
+        "探测",
+        "接近",
+        "搜索",
+        "摧毁",
+        "规避",
+        "跟踪"
+      ],
+      "salvos": {
+        "CV-01": 8
+      },
+      "enemy_hits": {
+        "CV-01": 7
+      },
+      "hits_by_part": {
+        "MS-01/core": 3,
+        "MS-02/shield": 1,
+        "MS-02/core": 3,
+        "RX-93/core": 4,
+        "CV-01/drive": 3,
+        "RX-93/drive": 3,
+        "CV-01/bridge": 3
+      },
+      "fins": {},
+      "docking": [],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 28.624678
+        },
+        {
+          "event": "objective",
+          "order": "摧毁巡洋舰核心",
+          "stage": 2,
+          "t": 5.28333333333332,
+          "wall": 33.885524
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 249.0,
+          "damaged": [
+            "core",
+            "drive"
+          ],
+          "difficulty": 1,
+          "disabled": [
+            "MS-01/core",
+            "MS-02/core",
+            "CV-01/drive",
+            "CV-01/bridge"
+          ],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            13,
+            0,
+            0
+          ],
+          "hits": [
+            13,
+            0,
+            0
+          ],
+          "kills": [
+            "MS-01",
+            "MS-02"
+          ],
+          "mission": "舰船歼灭",
+          "outcome": "中止",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              11.0,
+              20.0
+            ],
+            "core": [
+              30.0,
+              142.0
+            ],
+            "drive": [
+              0.0,
+              15.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            23,
+            6,
+            12
+          ],
+          "seconds": 34.62,
+          "sections": [
+            "MS-01/core",
+            "MS-02/shield",
+            "MS-02/core",
+            "CV-01/drive",
+            "CV-01/bridge"
+          ],
+          "stage": 2,
+          "swings": 0,
+          "wall": 63.24054
+        }
+      ],
+      "screenshots": 11,
+      "events_sha256": "bd1a22d9fe3306f48e1245c67ff1b7847fcd47eb8b2d9f0c8a77bda43fb3eb06",
+      "disabled_cruiser": {
+        "accel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dead": false,
+        "hp": {
+          "T1": [
+            12.0,
+            18.0
+          ],
+          "T2": [
+            12.0,
+            18.0
+          ],
+          "T3": [
+            12.0,
+            18.0
+          ],
+          "T4": [
+            12.0,
+            18.0
+          ],
+          "bridge": [
+            0.0,
+            0.0
+          ],
+          "core": [
+            88.0,
+            240.0
+          ],
+          "drive": [
+            0.0,
+            0.0
+          ]
+        },
+        "id": "CV-01",
+        "mode": "失能",
+        "pos": [
+          37.0358810424805,
+          0.0,
+          -1191.76574707031
+        ],
+        "shots": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "v": [
+          2.43051981925964,
+          0.0,
+          -0.289137661457062
+        ]
+      },
+      "observation_s": 15.09
+    },
+    "idle-repeat": {
+      "engine": "4.8-stable (official)",
+      "event": "start",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "render": "mobile",
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "views": [],
+      "wall": 2.3e-05,
+      "window_pixels": [
+        1920,
+        1080
+      ],
+      "ready_ms": 1068,
+      "duration": 109.333753,
+      "frames": 9825,
+      "fps": 90.01,
+      "p95_ms": 12.17,
+      "worst_ms": 32.67,
+      "focus_losses": 0,
+      "phases": [
+        "bunks",
+        "cross",
+        "locker",
+        "walk",
+        "brief",
+        "reveal",
+        "fit",
+        "board",
+        "panel",
+        "voyage",
+        "launch",
+        "flight"
+      ],
+      "ai": [
+        "侧移",
+        "射击",
+        "探测",
+        "接近",
+        "搜索",
+        "撤退",
+        "瞄准"
+      ],
+      "salvos": {
+        "MS-01": 54,
+        "MS-02": 54
+      },
+      "enemy_hits": {
+        "MS-01": 35,
+        "MS-02": 30
+      },
+      "hits_by_part": {
+        "RX-93/drive": 9,
+        "RX-93/core": 49,
+        "RX-93/arm": 7
+      },
+      "fins": {},
+      "docking": [],
+      "objectives": [
+        {
+          "event": "objective",
+          "order": "突破或绕过护卫",
+          "stage": 1,
+          "t": 0.0166666666666667,
+          "wall": 28.614499
+        }
+      ],
+      "outcomes": [
+        {
+          "cuts": 0,
+          "damage_dealt": 0.0,
+          "damaged": [
+            "drive",
+            "core",
+            "arm",
+            "thruster"
+          ],
+          "difficulty": 1,
+          "disabled": [],
+          "equipment": [
+            true,
+            true,
+            true
+          ],
+          "escorts": 2,
+          "event": "result",
+          "fired": [
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "kills": [],
+          "mission": "舰船歼灭",
+          "outcome": "中止",
+          "own": {
+            "FF1": [
+              0.0,
+              5.0
+            ],
+            "FF2": [
+              0.0,
+              5.0
+            ],
+            "FF3": [
+              0.0,
+              5.0
+            ],
+            "FF4": [
+              0.0,
+              5.0
+            ],
+            "FF5": [
+              0.0,
+              5.0
+            ],
+            "FF6": [
+              0.0,
+              5.0
+            ],
+            "arm": [
+              0.0,
+              3.0
+            ],
+            "core": [
+              0.0,
+              4.0
+            ],
+            "drive": [
+              0.0,
+              0.0
+            ],
+            "shield": [
+              24.0,
+              32.0
+            ]
+          },
+          "remaining": [
+            36,
+            6,
+            12
+          ],
+          "seconds": 80.73,
+          "sections": [],
+          "stage": 1,
+          "swings": 0,
+          "wall": 109.332928
+        }
+      ],
+      "screenshots": 8,
+      "events_sha256": "b9170cb64ec1156bac13629520943753593a5518edeb8d2aa1b6cb2b1657510e",
+      "driver_timed_out": false,
+      "idle_observation": {
+        "core": [
+          0.0,
+          4.0
+        ],
+        "escorts": [
+          [
+            "撤退",
+            54
+          ],
+          [
+            "撤退",
+            54
+          ]
+        ],
+        "reason": "survived until trial closed"
+      }
+    }
+  },
+  "screenshots": 102,
+  "saved_outcomes": [
+    "完成",
+    "提前返航"
+  ],
+  "blend_sha256": {
+    "carrier.blend": "be6932ab91ebd575baac45a2081b30ef6409727f454aaac3aa6d17a890f74b19",
+    "fleet.blend": "b0f6b19babad9ae807706413012db266fab2b1f8b479e5954baffa59e8712279",
+    "sortie-rig.blend": "728469eb0e83f0a1f320ba9dca9d4ce924c2b53eaa007741f2b08cbb2dda2ccc"
+  }
+}
