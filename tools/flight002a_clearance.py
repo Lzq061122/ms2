@@ -60,6 +60,10 @@ def inspect(directory, model):
         ids, local = np.unique(subset, return_inverse=True)
         indices[name] = ids, local.reshape(-1, 3).tolist()
     joint_id = {name:i for i, name in enumerate(names)}
+    finger_indices = {
+        side: [np.flatnonzero(np.char.startswith(owner, label + digit + "指")) for digit in "親人中薬小"]
+        for side, label in (("L","左"), ("R","右"))
+    }
     results = {}
     for path in sorted(directory.glob("[0-9]*.json")):
         pose = json.loads(path.read_bytes())["skin"]
@@ -81,6 +85,12 @@ def inspect(directory, model):
             if count:
                 overlaps[first + "/" + second] = count
         record = {"intersections":overlaps}
+        # Joint alignment alone cannot show if any finger reaches the surface.
+        for side, digits in finger_indices.items():
+            record["finger_gap_m_" + side] = [
+                min((trees["rifle"].find_nearest(v)[3] for v in moved[ids]), default=None)
+                for ids in digits
+            ]
         for side, sign in (("L",-1), ("R",1)):
             ids = [joint_id[k+side] for k in ("UpperArm_", "ForeArm_", "Hand_")]
             shoulder, elbow, wrist = [rest[i,:3,3] @ rotations[i] + offsets[i] for i in ids]

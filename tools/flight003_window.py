@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 import time
-from dev002_drive import Client, USER, click_panel
+from dev002_drive import Client, USER
 from flight002_drive import wheel
 from flight002a_window import optics
 
@@ -18,10 +18,11 @@ def flight(game, boost):
     assert game.shot("limit")["speed_limit"] == 1200
     if boost:
         game.edge("Shift",True)
-        assert game.shot("idle")["speed"] < .01
+        idle = game.shot("idle")
+        assert idle["speed"] < .01 and idle["boost_input"]
     game.edge("W",True)
     for limit in [60,300,600,900,1199.99]:
-        wait_speed(game,limit,True)
+        wait_speed(game,limit,True,boost)
         game.shot(str(limit))
     if boost:
         game.edge("X",True)
@@ -40,15 +41,25 @@ def flight(game, boost):
         game.shot("overspeed")
 
 
-def wait_speed(game,goal,rising):
+def wait_speed(game,goal,rising,boost=False):
     for _ in range(760):
         if game.proc.poll() is not None:
             raise RuntimeError("Window closed before checkpoint")
         state = game.state()
-        if not state["focused"]:
-            raise RuntimeError("Interrupted flight, discard sample")
+        if not state["focused"] or USER.GetForegroundWindow()!=game.hwnd:
+            time.sleep(.3)
+            continue
         if (state["speed"] >= goal) == rising:
             return
+        # A focus loss cancels held keys. Only the external driver re-presses
+        # them, after the actual test window returns to the foreground.
+        if rising and not any(state["move_input"]):
+            game.edge("W",True)
+        if rising and boost and not state["boost_input"]:
+            game.edge("Shift",False)
+            game.edge("Shift",True)
+        if not rising and not state["brake_input"]:
+            game.edge("X",True)
         time.sleep(.2)
     raise TimeoutError(goal)
 
@@ -289,7 +300,7 @@ if __name__ == "__main__":
     p.add_argument("out",type=Path)
     p.add_argument("--exe",type=Path)
     p.add_argument("--project",type=Path)
-    p.add_argument("--case",default="preview")
+    p.add_argument("--case",default="preview",choices=("preview","normal","boost","systems","hands","precision","maneuvers","aspect","optics"))
     p.add_argument("--tour",action="store_true")
     p.add_argument("--multi",action="store_true")
     p.add_argument("--width",type=int,default=1920)

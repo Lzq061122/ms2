@@ -1,0 +1,1086 @@
+{
+  "build": {
+    "source": "fca3821d90774bc083962a48569053f4aeff4924",
+    "sha256": "8e1f714a2d4ba326fb77a05af84afeb1f88b8a201ee114a417588e3cbac268bc",
+    "engine": "4.8.stable.official.6b1d9928d",
+    "baseline": "4eb1fe6c14beef189082bbd29d5f4bec113bd3ea",
+    "zip_sha256": "c9c3d11f3df034905bff8ac8b10d8740da7ef6df0db236b9b7b640e973149cdc"
+  },
+  "physics_hz": 60,
+  "solver": {
+    "outlets": [
+      {
+        "id": "RX-01",
+        "main": true,
+        "rated_N": 179461.69499999998,
+        "mount_m": [
+          -1.34772,
+          4.1153,
+          3.40124
+        ],
+        "axis": [
+          0.0,
+          0.654339,
+          -0.756202
+        ],
+        "cone_deg": 48.00000000000001,
+        "rest_full_moment_Nm": [
+          -789297.16,
+          -161184.62,
+          -139472.49
+        ]
+      },
+      {
+        "id": "RX-02",
+        "main": true,
+        "rated_N": 179461.69499999998,
+        "mount_m": [
+          1.34772,
+          4.1153,
+          3.40124
+        ],
+        "axis": [
+          0.0,
+          0.654339,
+          -0.756202
+        ],
+        "cone_deg": 48.00000000000001,
+        "rest_full_moment_Nm": [
+          -789297.16,
+          204611.57,
+          177049.68
+        ]
+      },
+      {
+        "id": "RX-03",
+        "main": true,
+        "rated_N": 179461.69499999998,
+        "mount_m": [
+          -1.34772,
+          3.09992,
+          3.17381
+        ],
+        "axis": [
+          0.0,
+          0.550658,
+          -0.834731
+        ],
+        "cone_deg": 48.00000000000001,
+        "rest_full_moment_Nm": [
+          -600545.65,
+          -177923.13,
+          -117372.98
+        ]
+      },
+      {
+        "id": "RX-04",
+        "main": true,
+        "rated_N": 179461.69499999998,
+        "mount_m": [
+          1.34772,
+          3.09992,
+          3.17381
+        ],
+        "axis": [
+          0.0,
+          0.550658,
+          -0.834731
+        ],
+        "cone_deg": 48.00000000000001,
+        "rest_full_moment_Nm": [
+          -600545.65,
+          225859.83,
+          148996.04
+        ]
+      },
+      {
+        "id": "RX-05",
+        "main": false,
+        "rated_N": 36000,
+        "mount_m": [
+          -4.97827,
+          8.19116,
+          0.2052
+        ],
+        "axis": [
+          0.166982,
+          -0.333964,
+          0.927677
+        ],
+        "cone_deg": 38.0,
+        "rest_full_moment_Nm": [
+          239259.46,
+          160463.26,
+          14700.07
+        ]
+      },
+      {
+        "id": "RX-06",
+        "main": false,
+        "rated_N": 36000,
+        "mount_m": [
+          4.9775,
+          8.13722,
+          0.2052
+        ],
+        "axis": [
+          -0.166982,
+          -0.333964,
+          0.927677
+        ],
+        "cone_deg": 38.0,
+        "rest_full_moment_Nm": [
+          237457.94,
+          -171124.37,
+          -18862.35
+        ]
+      },
+      {
+        "id": "RX-07",
+        "main": false,
+        "rated_N": 36000,
+        "mount_m": [
+          -5.09769,
+          7.31056,
+          0.21324
+        ],
+        "axis": [
+          0.155793,
+          -0.476034,
+          0.865517
+        ],
+        "cone_deg": 38.0,
+        "rest_full_moment_Nm": [
+          195484.14,
+          153477.21,
+          49225.32
+        ]
+      },
+      {
+        "id": "RX-08",
+        "main": false,
+        "rated_N": 36000,
+        "mount_m": [
+          5.0967,
+          7.33506,
+          0.21324
+        ],
+        "axis": [
+          -0.155793,
+          -0.476034,
+          0.865517
+        ],
+        "cone_deg": 38.0,
+        "rest_full_moment_Nm": [
+          196247.58,
+          -163417.0,
+          -54554.79
+        ]
+      },
+      {
+        "id": "RX-09",
+        "main": true,
+        "rated_N": 120621.795,
+        "mount_m": [
+          -1.26141,
+          -7.0731,
+          1.54121
+        ],
+        "axis": [
+          0.078003,
+          0.870575,
+          -0.485814
+        ],
+        "cone_deg": 35.0,
+        "rest_full_moment_Nm": [
+          340641.85,
+          -52676.09,
+          -39701.44
+        ]
+      },
+      {
+        "id": "RX-10",
+        "main": true,
+        "rated_N": 120621.795,
+        "mount_m": [
+          1.26141,
+          -7.0731,
+          1.54121
+        ],
+        "axis": [
+          -0.078003,
+          0.870575,
+          -0.485814
+        ],
+        "cone_deg": 35.0,
+        "rest_full_moment_Nm": [
+          340641.85,
+          71428.01,
+          73304.74
+        ]
+      },
+      {
+        "id": "RX-11",
+        "main": false,
+        "rated_N": 24000,
+        "mount_m": [
+          -1.33993,
+          -11.79092,
+          -0.29017
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cone_deg": 35.0,
+        "rest_full_moment_Nm": [
+          13683.98,
+          0.0,
+          -28318.35
+        ]
+      },
+      {
+        "id": "RX-12",
+        "main": false,
+        "rated_N": 24000,
+        "mount_m": [
+          1.34007,
+          -11.79092,
+          -0.29017
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "cone_deg": 35.0,
+        "rest_full_moment_Nm": [
+          13683.98,
+          -0.0,
+          36001.66
+        ]
+      },
+      {
+        "id": "RX-13",
+        "main": false,
+        "rated_N": 60000,
+        "mount_m": [
+          -1.30844,
+          -5.34227,
+          -1.70177
+        ],
+        "axis": [
+          0.0,
+          0.304776,
+          0.952424
+        ],
+        "cone_deg": 35.0,
+        "rest_full_moment_Nm": [
+          -326192.03,
+          65628.08,
+          -21000.99
+        ]
+      },
+      {
+        "id": "RX-14",
+        "main": false,
+        "rated_N": 60000,
+        "mount_m": [
+          1.30858,
+          -5.34228,
+          -1.70177
+        ],
+        "axis": [
+          0.0,
+          0.304776,
+          0.952424
+        ],
+        "cone_deg": 35.0,
+        "rest_full_moment_Nm": [
+          -326192.77,
+          -83922.49,
+          26855.2
+        ]
+      }
+    ],
+    "main_N": 959090.3699999999,
+    "rcs_N": 312000,
+    "center_m": [
+      -0.16,
+      1.0,
+      0.28
+    ],
+    "mass_kg": 63000,
+    "inertia_kg_m2": [
+      2550000,
+      900000,
+      2490000
+    ],
+    "healthy": {
+      "negative_positive_Fxyz_N": [
+        [
+          304488.362959646,
+          304465.1462002082
+        ],
+        [
+          168303.339326352,
+          955485.1404503618
+        ],
+        [
+          885257.2169897702,
+          264260.50366459874
+        ]
+      ],
+      "negative_positive_Txyz_Nm": [
+        [
+          1717719.4395568366,
+          1797840.763679179
+        ],
+        [
+          895004.6090458878,
+          895029.7307319959
+        ],
+        [
+          1925273.2171241445,
+          1924922.8847383566
+        ]
+      ],
+      "forward_main_N": [
+        -26441.061270453185,
+        -25204.37060362479,
+        -903816.8620495248
+      ],
+      "forward_rcs_N": [
+        26441.061270453603,
+        25204.370603624786,
+        18559.64505975485
+      ]
+    },
+    "damaged": {
+      "negative_positive_Fxyz_N": [
+        [
+          304488.36295964586,
+          304465.146200213
+        ],
+        [
+          168303.339326352,
+          918763.6604958022
+        ],
+        [
+          675834.9501819976,
+          264260.50366459874
+        ]
+      ],
+      "negative_positive_Txyz_Nm": [
+        [
+          1667889.9741981083,
+          1797840.763679179
+        ],
+        [
+          895004.6090458878,
+          895029.7307319959
+        ],
+        [
+          1925273.2171241436,
+          1924922.8847383566
+        ]
+      ],
+      "forward_main_N": [
+        -44586.01407526218,
+        -1830.8807851241218,
+        -750772.1788749051
+      ],
+      "forward_rcs_N": [
+        44586.014075262254,
+        1830.8807851240545,
+        74937.22869290733
+      ]
+    }
+  },
+  "simulation": {
+    "X": {
+      "end_mps": 0.120922386646271,
+      "m": 31.689208984375,
+      "s": 3.86666666666667
+    },
+    "arm_fault_dual": {
+      "accepted": 1,
+      "after_deg": 7.00000645579949,
+      "before_deg": 8.99999768912688
+    },
+    "arm_fault_single": {
+      "accepted": 1,
+      "after_deg": 7.0000380454244,
+      "before_deg": 23.999995545219
+    },
+    "auto": {
+      "end_mps": 0.176750525832176,
+      "m": 39.6431579589844,
+      "s": 4.81666666666667
+    },
+    "boost": {
+      "drift_m": 0.0,
+      "m": 51269.66796875,
+      "mps": 1200.0,
+      "s": 85.4166666666667,
+      "step_error_m": 0.001953125
+    },
+    "boost_stop": {
+      "end_mps": 0.165023893117905,
+      "m": 171647.3125,
+      "s": 286.066666666667
+    },
+    "damaged boost (-1.0, 0.0, 0.0)": 4.83313392857143,
+    "damaged boost (0.0, -1.0, 0.0)": 2.67146924603175,
+    "damaged boost (0.0, 0.0, -1.0)": 10.7271458333333,
+    "damaged boost (0.0, 0.0, 1.0)": 4.19457589285714,
+    "damaged boost (0.0, 1.0, 0.0)": 14.5833035714286,
+    "damaged boost (0.57735, 0.57735, -0.57735)": 5.15638442460317,
+    "damaged boost (1.0, 0.0, 0.0)": 4.83276736111111,
+    "damaged normal (-1.0, 0.0, 0.0)": 3.86651884920635,
+    "damaged normal (0.0, -1.0, 0.0)": 2.13718501984127,
+    "damaged normal (0.0, 0.0, -1.0)": 8.58203174603175,
+    "damaged normal (0.0, 0.0, 1.0)": 3.35568898809524,
+    "damaged normal (0.0, 1.0, 0.0)": 11.6668392857143,
+    "damaged normal (0.57735, 0.57735, -0.57735)": 4.1251535218254,
+    "damaged normal (1.0, 0.0, 0.0)": 3.86622395833333,
+    "departure": {
+      "forward_m": 765.79736328125,
+      "speed": 145.755874633789,
+      "spin": 0.000142422126373276
+    },
+    "failures": [],
+    "healthy boost (-1.0, 0.0, 0.0)": 4.83313392857143,
+    "healthy boost (0.0, -1.0, 0.0)": 2.67146924603175,
+    "healthy boost (0.0, 0.0, -1.0)": 14.0513015873016,
+    "healthy boost (0.0, 0.0, 1.0)": 4.19457589285714,
+    "healthy boost (0.0, 1.0, 0.0)": 15.1662123015873,
+    "healthy boost (0.57735, 0.57735, -0.57735)": 6.19749404761905,
+    "healthy boost (1.0, 0.0, 0.0)": 4.83276736111111,
+    "healthy normal (-1.0, 0.0, 0.0)": 3.86651884920635,
+    "healthy normal (0.0, -1.0, 0.0)": 2.13718501984127,
+    "healthy normal (0.0, 0.0, -1.0)": 11.2413630952381,
+    "healthy normal (0.0, 0.0, 1.0)": 3.35568898809524,
+    "healthy normal (0.0, 1.0, 0.0)": 12.1331428571429,
+    "healthy normal (0.57735, 0.57735, -0.57735)": 4.95803819444444,
+    "healthy normal (1.0, 0.0, 0.0)": 3.86622395833333,
+    "normal": {
+      "drift_m": 0.0,
+      "m": 64062.76953125,
+      "mps": 1200.0,
+      "s": 106.75,
+      "step_error_m": 0.00348472595214844
+    },
+    "normal_stop": {
+      "end_mps": 0.165023893117905,
+      "m": 171647.3125,
+      "s": 286.066666666667
+    },
+    "outlets": {
+      "cone_excess_deg": 6.74927064636677e-06,
+      "force_error_N": 0.313382208347321,
+      "health_excess": 1.32340219005656e-07,
+      "max_power": 1.00000013234022,
+      "min_angular_fraction": 0.0725541338324547,
+      "min_linear_fraction": 0.0725541338324547,
+      "torque_error_Nm": 0.432328134775162
+    },
+    "target_contact": {
+      "ccd": true,
+      "final_forward_mps": -62.0539894104004,
+      "initial_mps": 1200.0,
+      "minimum_center_separation_z_m": 3.53000640869141
+    },
+    "turn_16": {
+      "overshoot_deg": 0.0662857017208343,
+      "peak_deg_s": 28.495892434299,
+      "settle_s": 0.883333333333333,
+      "target_deg": 16.0
+    },
+    "turn_180": {
+      "overshoot_deg": 0.0692442810305891,
+      "peak_deg_s": 49.0283648624426,
+      "settle_s": 4.45,
+      "target_deg": 179.851454883188
+    },
+    "turn_90": {
+      "overshoot_deg": 0.0666168165616899,
+      "peak_deg_s": 47.7934803208826,
+      "settle_s": 2.6,
+      "target_deg": 90.3363472016014
+    }
+  },
+  "grip_sweep": {
+    "samples": 600,
+    "intersecting": 0,
+    "joint_deg": {
+      "L": {
+        "elbow_min": 114.309,
+        "elbow_max": 167.542,
+        "wrist_max": 60.587
+      },
+      "R": {
+        "elbow_min": 113.452,
+        "elbow_max": 147.31,
+        "wrist_max": 64.142
+      }
+    }
+  },
+  "boost": {
+    "focus_losses": [
+      205.021489,
+      277.900877
+    ],
+    "ramp": {
+      "sim_s": 85.41667,
+      "wall_s": 85.41316,
+      "m": 51269.777,
+      "end_mps": 1200.0
+    },
+    "peak": 1200.0,
+    "brake": {
+      "sim_s": 293.73333,
+      "wall_s": 293.7249,
+      "m": 174257.91,
+      "end_mps": 0.151
+    },
+    "brake_frames": 17624,
+    "manual_frames": 15324,
+    "override": true,
+    "auto_frames": 2300,
+    "estimate_at_cap": {
+      "s": 286.0813429270427,
+      "m": 171648.80575622563
+    },
+    "X_input_to_force_ms": 0.526000000007798,
+    "max_step_error_m": 0.007813517252623501,
+    "max_lateral_m": 0.0004771398425544689,
+    "step_count": 22888
+  },
+  "normal": {
+    "focus_losses": [],
+    "ramp": {
+      "sim_s": 106.75,
+      "wall_s": 106.82356,
+      "m": 64062.781,
+      "end_mps": 1200.0
+    },
+    "peak": 1200.0,
+    "coasting": 1200.0,
+    "lowered_limit": 1000.0,
+    "coupled": false,
+    "max_step_error_m": 0.0019490559897228196,
+    "max_lateral_m": 6.001805939223134e-05,
+    "step_count": 6628
+  },
+  "grip_actual": {
+    "samples": 17,
+    "intersecting": 0,
+    "joint_deg": {
+      "L": {
+        "elbow_min": 114.309,
+        "elbow_max": 159.546,
+        "wrist_max": 50.073
+      },
+      "R": {
+        "elbow_min": 113.452,
+        "elbow_max": 136.296,
+        "wrist_max": 62.107
+      }
+    },
+    "right_anchor_max_m": 8.25906170121016e-07,
+    "braced_left_anchor_max_m": 4.91512480493839e-07,
+    "dual_center_digit_gaps_m": {
+      "L": [
+        0.15137873589992523,
+        0.0032724698539823294,
+        0.0014305744552984834,
+        0.00010233601642539725,
+        0.007618066389113665
+      ],
+      "R": [
+        0.011803634464740753,
+        0.0004895736346952617,
+        0.0006836950196884573,
+        0.004924692213535309,
+        0.004056040197610855
+      ]
+    }
+  },
+  "optics": {
+    "enter_ms": 167.04,
+    "exit_ms": 167.15,
+    "1": {
+      "zoom": 1.0,
+      "sensor_fov": 82.0,
+      "eye": 62.0,
+      "ring_diameter_px": 51.0,
+      "range_m": 101.49626159668
+    },
+    "2": {
+      "zoom": 1.23190136789066,
+      "sensor_fov": 70.4171371459961,
+      "eye": 62.0,
+      "ring_diameter_px": 63.0,
+      "range_m": 101.49626159668
+    },
+    "3": {
+      "zoom": 2.0,
+      "sensor_fov": 46.9837112426758,
+      "eye": 62.0,
+      "ring_diameter_px": 102.0,
+      "range_m": 101.49626159668
+    },
+    "observed_ratio": 2.0,
+    "hit_count": 3,
+    "targets": [
+      "SILT-2",
+      "KITE-7"
+    ],
+    "hands_hull_deg": 0.0,
+    "hand_angles_deg": [
+      8.999997954912507,
+      8.999998338785169,
+      8.999994904004728,
+      8.999998383727315,
+      23.999997460001293,
+      9.000000383523693,
+      7.000000224441639
+    ],
+    "max_pitch_eye_deg": 65.65183984890578,
+    "max_pitch_crown_deg": 68.65183207670007,
+    "angle_to_forward_deg": 3.7552390987507054,
+    "flight_reference_change_deg_20_single_pixel_events": 1.168834019296007,
+    "gun_reference_change_deg_20_single_pixel_events": 0.0,
+    "focus_delta_over_3_repeats_deg": 0.0
+  },
+  "projections": {
+    "boost": {
+      "samples": 14,
+      "max_muzzle_error_px": 5.489720900874889e-05,
+      "max_muzzle_ray_deg": 5.472417892281512e-06,
+      "max_path_error_px": 1.8684154735791223e-05,
+      "max_load_fraction_error": 5.551115123125783e-16,
+      "max_actual_tape_error_mps": 6.821210263296962e-12,
+      "max_limit_tape_error_mps": 0.0,
+      "muzzle_strokes_of_3": {
+        "visible": 14,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 11,
+        "incomplete": []
+      }
+    },
+    "normal": {
+      "samples": 7,
+      "max_muzzle_error_px": 4.023885789105267e-05,
+      "max_muzzle_ray_deg": 5.32245985805352e-06,
+      "max_path_error_px": 1.8913998217327343e-05,
+      "max_load_fraction_error": 3.3306690738754696e-16,
+      "max_actual_tape_error_mps": 2.7284841053187847e-12,
+      "max_limit_tape_error_mps": 1.7053025658242404e-12,
+      "muzzle_strokes_of_3": {
+        "visible": 7,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 6,
+        "incomplete": []
+      }
+    },
+    "hands": {
+      "samples": 17,
+      "max_muzzle_error_px": 0.00012692123006897236,
+      "max_muzzle_ray_deg": 8.362611555571144e-07,
+      "max_path_error_px": 3.292777826993078e-05,
+      "max_load_fraction_error": 4.718447854656915e-16,
+      "max_actual_tape_error_mps": 9.405809464624326e-13,
+      "max_limit_tape_error_mps": 5.684341886080802e-14,
+      "muzzle_strokes_of_3": {
+        "visible": 17,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 3,
+        "incomplete": []
+      }
+    },
+    "optics": {
+      "samples": 10,
+      "max_muzzle_error_px": 0.0001314437177591488,
+      "max_muzzle_ray_deg": 3.091495355422171e-07,
+      "max_load_fraction_error": 0.0,
+      "max_actual_tape_error_mps": 0.0,
+      "max_limit_tape_error_mps": 0.0,
+      "muzzle_strokes_of_3": {
+        "visible": 7,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 0,
+        "incomplete": []
+      }
+    },
+    "maneuvers": {
+      "samples": 9,
+      "max_muzzle_error_px": 3.693972077577318e-05,
+      "max_muzzle_ray_deg": 4.385019015221049e-07,
+      "max_path_error_px": 3.177101176621194e-05,
+      "max_load_fraction_error": 4.440892098500626e-16,
+      "max_actual_tape_error_mps": 1.0729195309977513e-12,
+      "max_limit_tape_error_mps": 1.3713474800169934e-12,
+      "muzzle_strokes_of_3": {
+        "visible": 9,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 9,
+        "incomplete": []
+      }
+    },
+    "precision": {
+      "samples": 9,
+      "max_muzzle_error_px": 0.0001892724645788051,
+      "max_muzzle_ray_deg": 6.439399402089624e-07,
+      "max_load_fraction_error": 0.0,
+      "max_actual_tape_error_mps": 0.0,
+      "max_limit_tape_error_mps": 0.0,
+      "muzzle_strokes_of_3": {
+        "visible": 9,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 0,
+        "incomplete": []
+      }
+    },
+    "systems": {
+      "samples": 10,
+      "max_muzzle_error_px": 0.00014522767857162887,
+      "max_muzzle_ray_deg": 3.091495355422171e-07,
+      "max_load_fraction_error": 9.305781891221561e-25,
+      "max_actual_tape_error_mps": 1.759340278825856e-12,
+      "max_limit_tape_error_mps": 0.0,
+      "muzzle_strokes_of_3": {
+        "visible": 10,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 0,
+        "incomplete": []
+      }
+    },
+    "aspect": {
+      "samples": 9,
+      "max_muzzle_error_px": 0.00011529419587865868,
+      "max_muzzle_ray_deg": 2.913631063829333e-07,
+      "max_load_fraction_error": 8.470329472543003e-21,
+      "max_actual_tape_error_mps": 1.4711346963422198e-12,
+      "max_limit_tape_error_mps": 2.2737367544323206e-13,
+      "muzzle_strokes_of_3": {
+        "visible": 8,
+        "incomplete": []
+      },
+      "path_wings_of_2": {
+        "visible": 0,
+        "incomplete": []
+      }
+    }
+  },
+  "devices": {
+    "evidence": "Godot training window, injected input events and window focus signals in the unmodified scene",
+    "cases": {
+      "inspect_two_faults_and_restore": {
+        "normal_press_count": 8,
+        "hold_press_count": 1,
+        "context": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            true,
+            false,
+            false
+          ],
+          1
+        ]
+      },
+      "loan_conflict_and_focus_loss": {
+        "simulated_window_signal": true
+      },
+      "early_F_release_cancels_before_contact": true,
+      "real_right_screen_touch_uv": [
+        0.89122474193573,
+        0.918421149253845
+      ],
+      "F_focus_loss": {
+        "simulated_window_signal": true
+      },
+      "short_Y_does_not_replace_reference": true,
+      "Y_accept_selects_without_shooting": "SILT-2",
+      "turning_away_cancels_identity": true,
+      "feed_loss_rejects_Y_and_stale_list_with_identity_preserved": "SILT-2",
+      "Y_focus_loss": {
+        "simulated_window_signal": true
+      },
+      "optional_shortcuts_off_and_no_unintended_shots": {
+        "shots_before": 0,
+        "shots_after": 0
+      }
+    }
+  },
+  "flight_checks": {
+    "airframe": "RX-93",
+    "targets": [
+      "SILT-2",
+      "KITE-7"
+    ],
+    "pure_forward_displacement_m": [
+      0.0,
+      0.0,
+      -65.2693405151367
+    ],
+    "pure_forward_after_release_speed_mps": 37.4908256530762,
+    "pure_forward_hull_change_deg": 0.0,
+    "active_brake_speed_mps": 0.592161059379578,
+    "follow_mouse_heading_deg": 20.309607558023128,
+    "independent_reference_change_deg": 0.0,
+    "independent_muzzle_change_deg": 19.058482215102313,
+    "coast_velocity_change_mps": 0.0,
+    "strafe_velocity_change_mps": 4.059150931815008,
+    "failed_thrust_capacity_percent": 18,
+    "arm_limit_deg": 6.9999999999999964,
+    "screen_touch_count": 1
+  },
+  "capture_sources": {
+    "exported_windows": [
+      "boost",
+      "binary"
+    ],
+    "project_window_input_replay": [
+      "normal",
+      "systems",
+      "precision",
+      "hands",
+      "maneuvers",
+      "optics",
+      "aspect",
+      "drive",
+      "avionics",
+      "ft01",
+      "old"
+    ],
+    "window_signal_replay": [
+      "systems",
+      "avionics"
+    ],
+    "physics_inputs": "isolated vacuum script"
+  },
+  "binary_checks": {
+    "focus": 2.0,
+    "normal": 1.0,
+    "dual": true,
+    "dual_focus": 2.0,
+    "targets": [
+      "SILT-2",
+      "KITE-7"
+    ],
+    "brake": true,
+    "acknowledged": [
+      true,
+      true
+    ],
+    "alerts_after_recovery": 0
+  },
+  "render": {
+    "normal": {
+      "median_render_fps": 60.00240009600384,
+      "advanced_draw_cpu_median_us": 689,
+      "advanced_draw_cpu_p95_us": 830.0
+    },
+    "boost": {
+      "median_render_fps": 60.00240009600384,
+      "advanced_draw_cpu_median_us": 614.0,
+      "advanced_draw_cpu_p95_us": 735.75,
+      "input_draw_ms_gun": {
+        "count": 163,
+        "p50_p95_max": [
+          3.08599999999615,
+          3.79119999997215,
+          4.10700000003317
+        ]
+      }
+    },
+    "hands": {
+      "median_render_fps": 40.2357816806486,
+      "advanced_draw_cpu_median_us": 581,
+      "advanced_draw_cpu_p95_us": 799.8,
+      "input_draw_ms_gun": {
+        "count": 71,
+        "p50_p95_max": [
+          5.7520000000002,
+          29.813499999999948,
+          41.5239999999999
+        ]
+      }
+    },
+    "precision": {
+      "median_render_fps": 59.98440405494571,
+      "advanced_draw_cpu_median_us": 815,
+      "advanced_draw_cpu_p95_us": 917.6
+    },
+    "aspect": {
+      "median_render_fps": 60.034820195713515,
+      "advanced_draw_cpu_median_us": 634,
+      "advanced_draw_cpu_p95_us": 875.5,
+      "input_draw_ms_gun": {
+        "count": 52,
+        "p50_p95_max": [
+          3.52599999999992,
+          4.120250000000111,
+          4.39500000000059
+        ]
+      },
+      "input_draw_ms_follow": {
+        "count": 40,
+        "p50_p95_max": [
+          3.56949999999978,
+          4.154249999999845,
+          4.36399999999981
+        ]
+      }
+    }
+  },
+  "input_comparison": {
+    "ft01": {
+      "model": "FT-01",
+      "key": "X",
+      "speed_mps": [
+        34.6197509765625,
+        27.1336822509766,
+        2.21725535392761
+      ],
+      "brake_input": true
+    },
+    "old": {
+      "model": "RX-93",
+      "key": "Shift",
+      "speed_mps": [
+        12.075008392334,
+        6.30166912078857,
+        1.85276377573373e-11
+      ],
+      "brake_input": true
+    }
+  },
+  "overflow_test": {
+    "initial_velocity_injected": true,
+    "speed_mps": 1250.0,
+    "display": "1250.0 OVR",
+    "limit": 300.0
+  },
+  "flight_transitions": [
+    {
+      "speed": 12.9275646209717,
+      "speed_limit": 300.0,
+      "boost_input": false,
+      "boost_active": false,
+      "boost_limited": false,
+      "brake_input": false,
+      "thruster_fault": false
+    },
+    {
+      "speed": 30.2111968994141,
+      "speed_limit": 300.0,
+      "boost_input": true,
+      "boost_active": true,
+      "boost_limited": false,
+      "brake_input": false,
+      "thruster_fault": false
+    },
+    {
+      "speed": 37.6952705383301,
+      "speed_limit": 300.0,
+      "boost_input": true,
+      "boost_active": true,
+      "boost_limited": true,
+      "brake_input": false,
+      "thruster_fault": true
+    },
+    {
+      "speed": 40.9694519042969,
+      "speed_limit": 300.0,
+      "boost_input": false,
+      "boost_active": false,
+      "boost_limited": false,
+      "brake_input": false,
+      "thruster_fault": false
+    },
+    {
+      "speed": 42.0935821533203,
+      "speed_limit": 300.0,
+      "boost_input": false,
+      "boost_active": false,
+      "boost_limited": false,
+      "brake_input": false,
+      "thruster_fault": false
+    },
+    {
+      "speed": 39.367015838623,
+      "speed_limit": 300.0,
+      "boost_input": false,
+      "boost_active": false,
+      "boost_limited": false,
+      "brake_input": true,
+      "thruster_fault": false
+    },
+    {
+      "speed": 38.9475440979004,
+      "speed_limit": 0.0,
+      "boost_input": false,
+      "boost_active": false,
+      "boost_limited": false,
+      "brake_input": false,
+      "thruster_fault": false
+    },
+    {
+      "speed": 38.9475440979004,
+      "speed_limit": 5.0,
+      "boost_input": false,
+      "boost_active": false,
+      "boost_limited": false,
+      "brake_input": false,
+      "thruster_fault": false
+    }
+  ],
+  "ft01": {
+    "control": 13,
+    "pointer": 16,
+    "contacts": 108,
+    "returns": 108
+  }
+}
