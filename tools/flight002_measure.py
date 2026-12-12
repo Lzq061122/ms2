@@ -23,7 +23,12 @@ def check_frame(path):
     pixels=np.array(Image.open(path.with_suffix(".png")).convert("RGB"))
     height,width=pixels.shape[:2]
     def project(ray):
-        x,y,z=np.array(s["sight_basis"]["basis"])@ray
+        if "display_basis" in s:
+            lens=np.array(s["world_camera"]["basis"])@ray
+            lens[:2]*=s["zoom"]
+            x,y,z=np.array(s["seat_camera"]["basis"])@np.array(s["display_basis"]["basis"]).T@lens
+        else:
+            x,y,z=np.array(s["sight_basis"]["basis"])@ray
         focal=height*.5/math.tan(math.radians(s["fov"])*.5)
         return np.array([width*.5-focal*x/z,height*.5+focal*y/z])
 
@@ -59,10 +64,15 @@ def check_frame(path):
     if "tape_y" in h:
         actual,limit,y0,top=h["tape_y"]
         maximum=s.get("max_speed",120)
-        row["actual_tape_error_mps"]=abs(maximum*(actual-y0)/(top-y0)-s["speed"])
-        row["limit_tape_error_mps"]=abs(maximum*(limit-y0)/(top-y0)-s["speed_limit"])
+        def tape(y):
+            fraction=(y-y0)/(top-y0)
+            if maximum==1200:
+                return np.interp(fraction,[0,.25,.5,1],[0,60,300,1200])
+            return maximum*fraction
+        row["actual_tape_error_mps"]=abs(tape(actual)-min(s["speed"],maximum))
+        row["limit_tape_error_mps"]=abs(tape(limit)-s["speed_limit"])
         gross=sum(j["actual_force"] for j in s["thrusters"])
-        total=sum(j["rated_force"]*j["health"] for j in s["thrusters"])
+        total=sum(j["rated_force"]*(1 if maximum==1200 else j["health"]) for j in s["thrusters"])
         row["load_fraction_error"]=abs(h["load_fraction"]-gross/total)
     return row
 

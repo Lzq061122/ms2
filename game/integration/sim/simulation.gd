@@ -32,6 +32,11 @@ var pulse := Pulse.new()
 var command := Vector3.ZERO
 var turn := Vector3.ZERO
 var brake_button := false
+var boost_button := false
+var boost_active := false
+var boost_limited := false
+var normal_fraction := .8
+var main_budget := 0.0
 var independent_gun := false
 var gun_local := Vector3.FORWARD
 var normal_gun_trim := Vector3.FORWARD
@@ -92,13 +97,9 @@ func _ready() -> void:
 	var use_rx93 := Rx93.available()
 	frame = Rx93.new() if use_rx93 else Airframe.new()
 	if use_rx93:
-		var args := OS.get_cmdline_user_args()
-		ms_ifcs = not "--flight-001a" in args
-		if ms_ifcs and not "--flight-1x" in args:
-			performance = 2.0
+		ms_ifcs = true
+		performance = 2.0 # head and pointer response from 002A only
 		frame.configure_response(performance)
-		speed_limit *= performance
-		max_speed *= performance
 		body.continuous_cd = true
 	body.name = "RX93" if use_rx93 else "FT01"
 	body.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
@@ -124,14 +125,19 @@ func _ready() -> void:
 	if use_rx93:
 		var data: Dictionary = frame.profile
 		var rx_allocation := RxAllocator.new()
-		rx_allocation.load_profile(data, performance)
+		rx_allocation.load_profile(data)
+		main_budget = data.main_budget_N
+		normal_fraction = data.flight.normal_fraction
+		speed_limit = data.flight.limit_default_mps
+		max_speed = data.flight.limit_max_mps
+		arena.make_speed_lane()
 		allocation = rx_allocation
 		body.mass = data.mass
 		body.inertia = RxAllocator.vector(data.inertia)
 		body.center_of_mass = RxAllocator.vector(data.center)
 		airframe_name = "RX-93"
 		camera_scale = 1.65
-		drive_accel = Vector3(2.4, 1.35, 5.0) * performance
+		drive_accel = Vector3.ONE * (main_budget / body.mass)
 		cruise_speed = Vector3(18, 12, 42)
 		turn_rate = Vector3(.32, .43, .42) * performance
 	flight_reference = body.global_basis.orthonormalized()
@@ -145,10 +151,11 @@ func _ready() -> void:
 		returns[id] = {"seen": false, "time": 0.0, "position": Vector3.ZERO, "velocity": Vector3.ZERO}
 	refresh_contacts()
 
-func set_controls(translation: Vector3, rotation_command: Vector3, brake: bool) -> void:
+func set_controls(translation: Vector3, rotation_command: Vector3, brake: bool, boost := false) -> void:
 	command = translation.limit_length()
 	turn = rotation_command.limit_length()
 	brake_button = brake
+	boost_button = ms_ifcs and boost
 
 func direction_angles(direction: Vector3) -> Vector2:
 	return Vector2(atan2(-direction.x,-direction.z), asin(clampf(direction.y,-1.0,1.0)))
@@ -324,7 +331,10 @@ func _physics_process(delta: float) -> void:
 		live_aim = axes.inverse() * frame.muzzle.global_position.direction_to(assist_point)
 	if live_aim.angle_to(Vector3.FORWARD) > limit:
 		live_aim = Vector3.FORWARD.slerp(live_aim, limit/Vector3.FORWARD.angle_to(live_aim))
-	raise_weight = move_toward(raise_weight, 1.0 if weapon_raised else 0.0, delta * (2.8 if weapon_raised else 2.0))
+	if ms_ifcs:
+		frame.advance_support(raise_weight,weapon_raised,delta)
+	if not ms_ifcs or frame.support_blend <= .001:
+		raise_weight = move_toward(raise_weight, 1.0 if weapon_raised else 0.0, delta * (2.8 if weapon_raised else 2.0))
 	frame.rotation_load = (axes.inverse() * body.angular_velocity / turn_rate).limit_length()
 	frame.steer_request = view_lead
 	frame.step(delta, axes.inverse()*acceleration, frame.rotation_load.y, live_aim, raise_weight, thrust, recoil_pulse)
@@ -338,18 +348,18 @@ func _physics_process(delta: float) -> void:
 	recoil_pulse = 0
 	if held_trigger:
 		held_trigger = false
-		if weapon_raised and raise_weight >= 0.88 and (not frame is Rx93 or frame.braced()):
+		if ready_to_fire():
 			fire()
+
+func ready_to_fire() -> bool:
+	return weapon_raised and raise_weight >= (.94 if ms_ifcs else .88) and (not ms_ifcs or frame.braced())
 
 func aim_limit() -> float:
 	if arm_fault: return deg_to_rad(7)
-	return deg_to_rad(14 if frame is Rx93 else 24)
+	return deg_to_rad(9 if ms_ifcs and (frame.two_handed or frame.support_blend>0.0) else 24)
 
-func acceleration_caps(reversing: bool, manual: bool) -> Vector3:
-	var longitudinal := 5.25
-	if reversing:
-		longitudinal = 8.9 if manual else 7.0
-	return Vector3(2.4, 1.35, longitudinal) * performance
+func balanced_accel(axes: Basis, direction: Vector3) -> float:
+	return allocation.balanced_limit(frame.engines, axes.transposed() * direction, main_budget) / body.mass
 
 func update_flight(axes: Basis, delta: float) -> void:
 	acceleration = (body.linear_velocity - last_velocity) / delta
@@ -362,19 +372,24 @@ func update_flight(axes: Basis, delta: float) -> void:
 	var wanted := command * drive_accel
 	if ms_ifcs:
 		requested_velocity_world = flight_reference * command * speed_limit if coupled and not brake_button else Vector3.ZERO
-		wanted = command * drive_accel
+		var input_world := flight_reference * command
+		var demand := requested_velocity_world - body.linear_velocity if speed_target_active else input_world
+		var direction := demand.normalized()
+		var available := balanced_accel(axes,direction)
+		var boost := boost_button and not brake_button and input_world.dot(direction) > .001
+		var cap := available * (1.0 if brake_button or boost else normal_fraction)
 		if speed_target_active:
-			var error_v := flight_reference.transposed() * (requested_velocity_world - body.linear_velocity)
-			var cap := acceleration_caps(error_v.z > 0.0 and velocity_in_reference.z < 0.0, brake_button)
-			# One reachable velocity increment this step, reduced proportionally on all axes.
-			wanted = (error_v / (cap * delta)).limit_length() * cap
-		elif not command.is_zero_approx():
-			var speed := velocity_in_reference.length()
-			var next := velocity_in_reference + wanted * delta
-			if next.length() > maxf(speed, speed_limit):
-				next = next.limit_length(maxf(speed, speed_limit))
-				wanted = (next - velocity_in_reference) / delta
-		requested_acceleration_world = flight_reference * wanted
+			requested_acceleration_world = (demand / delta).limit_length(cap)
+		else:
+			requested_acceleration_world = input_world * cap
+			if not command.is_zero_approx():
+				var ceiling := maxf(body.linear_velocity.length(), speed_limit)
+				var next := body.linear_velocity + requested_acceleration_world * delta
+				if next.length() > ceiling:
+					var tangent := (next.limit_length(ceiling) - body.linear_velocity) / delta
+					var tangent_cap := balanced_accel(axes,tangent.normalized())
+					requested_acceleration_world = tangent.limit_length(tangent_cap * (1.0 if boost else normal_fraction))
+		boost_active = boost and requested_acceleration_world.dot(input_world) > .001
 	else:
 		if coupled or brake_button:
 			wanted = flight_reference.transposed() * (requested_velocity_world - body.linear_velocity) * 1.9
@@ -393,9 +408,7 @@ func update_flight(axes: Basis, delta: float) -> void:
 		stop_estimate = false
 		if body.linear_velocity.length_squared() > .04:
 			var brake_dir := -body.linear_velocity.normalized()
-			var ref_dir := flight_reference.transposed() * brake_dir
-			var caps := acceleration_caps(ref_dir.z > 0, true)
-			brake_capacity = minf(1.0/(ref_dir/caps).length(),allocation.remaining_force(frame.engines,axes.transposed()*brake_dir)/body.mass)
+			brake_capacity = minf(main_budget, allocation.remaining_force(frame.engines,axes.transposed()*brake_dir))/body.mass
 			stop_estimate = brake_capacity > .1 and body.angular_velocity.length() < .035 and desired_spin_local.length() < .035
 	var net := Vector3.ZERO
 	actual_moment_local = Vector3.ZERO
@@ -408,6 +421,8 @@ func update_flight(axes: Basis, delta: float) -> void:
 		net += local_force
 		body.apply_force(axes * local_force, axes * Vector3(jet.mount))
 	actual_force_world = axes * net
+	boost_active = boost_active and authority.x > .001
+	boost_limited = boost_button and not brake_button and not command.is_zero_approx() and (thruster_fault or not boost_active or authority.x < .98)
 	thrust = ((net / body.mass) / drive_accel).clamp(-Vector3.ONE,Vector3.ONE)
 
 func cast_line(from: Vector3, to: Vector3) -> Dictionary:
@@ -519,7 +534,7 @@ func telemetry() -> Dictionary:
 		{"id":"weapon","name":"Beam rifle" if airframe_name == "RX-93" else "Hand beam","state":"OK","value":shots,"unit":"shots"},
 		{"id":"sensor","name":"Range receiver","state":"OK" if feed_enabled else "OFFLINE","value":1 if feed_enabled else 0,"unit":"link"}]
 	return {"airframe":airframe_name,"sim_time":sim_time,"position":body.global_position,"velocity":body.linear_velocity,"acceleration":acceleration,
-		"performance":performance,"max_speed":max_speed,
+		"boost_input":boost_button,"boost_active":boost_active,"boost_limited":boost_limited,"performance":performance,"max_speed":max_speed,
 		"ms_ifcs":ms_ifcs,"speed_limit":speed_limit if ms_ifcs else cruise_speed.z,"brake_capacity":brake_capacity,"stop_estimate":stop_estimate,"move_command":command,"flight_debug":vectors.visible,"reference_forward":-flight_reference.z,"reference_up":flight_reference.y,"reference_right":flight_reference.x,
 		"attitude_goal_forward":-attitude_goal.z,"attitude_goal_up":attitude_goal.y,"hull_forward":-axes.z,"hull_up":axes.y,
 		"speed_target_active":speed_target_active,"requested_velocity_world":requested_velocity_world,"requested_acceleration_world":requested_acceleration_world,
@@ -535,5 +550,6 @@ func telemetry() -> Dictionary:
 		"independent_aim":independent_gun,"aim_limited":aim_limited,"view_lead":view_lead,"pointer_request_world":pointer_request_world,"muzzle_impact_point":muzzle_impact_point,
 		"assist_point":assist_point,"aim_limit":aim_limit(),"area_angle":AREA_ANGLE,"follow_command":follow_command,
 		"shots":shots,"hits":hits,"last_hit_id":last_hit_id,"last_shot_id":last_shot_id,"remote_units":[],
+		"two_handed":frame.two_handed,"ready":ready_to_fire(),
 		"pose":frame.sample_pose,"primary_grip_error_m":frame.primary_error,"support_grip_error_m":frame.support_error,
 		"support_grip_weight":frame.support_weight}

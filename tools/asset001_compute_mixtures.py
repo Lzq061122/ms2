@@ -7,9 +7,38 @@ import numpy as np
 from scipy.optimize import linprog
 
 CENTER = [-.16, 1.0, .28]
-MASS = 63000.0
 INERTIA = [2550000, 900000, 2490000]
-GIMBAL_DEGREES = (35, 24, 28)
+SPEC = json.loads(Path(__file__).with_name("rx93_spec.json").read_text())
+GIMBAL_DEGREES = SPEC["engineering"]["cone_half_angles_deg"]
+
+
+def map_outlets(outlets):
+    # In the old profile the pack bone pointed toward the hull along Z.
+    # The actual exit ring is aft of its pivot. Forces point inward.
+    assert len(outlets) == 14
+    pack, legs = SPEC["secondary"]["main_thruster_groups"]
+    newton = SPEC["derived"]["newton_per_kgf"]
+    rcs = SPEC["engineering"]
+    groups = iter(rcs["cluster_counts"])
+    total = 0
+    for i, outlet in enumerate(outlets):
+        if i < 4 or i in (8, 9):
+            outlet["rated"] = (pack if i < 4 else legs)["kgf"] * newton
+            total += outlet["rated"]
+            if i < 4:
+                outlet["force"][2] = -abs(outlet["force"][2])
+        else:
+            # Equivalent shoulder, sole and shin clusters, not eight extra mains.
+            outlet["rated"] = next(groups) * rcs["cluster_unit_N"]
+            if i < 8:
+                axis = np.array([.18*(-1)**i, -.36 if i < 6 else -.55, 1])
+            elif i < 12:
+                axis = np.array([0, 1, 0])
+            else:
+                axis = np.array([0, .32, 1])
+            outlet["force"] = (axis / np.linalg.norm(axis)).tolist()
+    assert sum(rcs["cluster_counts"]) == SPEC["secondary"]["apogee_count"]
+    assert abs(total - SPEC["derived"]["main_thrust_N"]) < .01
 
 
 def optimize(outlets, health):
@@ -46,8 +75,8 @@ def optimize(outlets, health):
                               A_eq=other_axes, b_eq=np.zeros(5), method="highs")
             if not maximum.success or -maximum.fun < 1:
                 raise RuntimeError(f"Insufficient balanced authority along axis {axis}, sign {sign}")
-            # Keep margin for compound commands and favor mixtures with lower expenditure.
-            magnitude = -maximum.fun * .8
+            # Store the full balanced solution. Pilot reserve is applied at runtime.
+            magnitude = -maximum.fun
             economical = linprog(np.ones(len(columns)), A_ub=envelope, b_ub=capacity,
                                  A_eq=wrench, b_eq=np.eye(6)[axis]*magnitude*sign, method="highs")
             if not economical.success:
@@ -65,7 +94,9 @@ def main():
     parser.add_argument("profile", type=Path)
     args = parser.parse_args()
     data = json.loads(args.profile.read_text(encoding="utf-8"))
-    data.update(center=CENTER, mass=MASS, inertia=INERTIA,
+    map_outlets(data["outlets"])
+    data.update(flight=SPEC["game"], main_budget_N=SPEC["derived"]["main_thrust_N"],
+                center=CENTER, mass=SPEC["original"]["full_mass_kg"], inertia=INERTIA,
                 healthy=optimize(data["outlets"], 1.0), damaged=optimize(data["outlets"], .18))
     args.profile.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 

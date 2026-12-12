@@ -8,13 +8,13 @@ var tag: Label
 var font := SystemFont.new()
 var paused_card := false
 var lines := [
-	["平移与制动", "W / S 前后　 A / D 横移　 空格 / Ctrl 升降　 Shift 主动制动"],
+	["平移与制动", "W / S 前后　 A / D 横移　 空格 / Ctrl 升降　 Shift 加力　X 制动"],
 	["改变航向", "← / → 左右转　 PgUp / PgDn 抬头低头　 Q / E 滚转；松键保持新方向"],
 	["飞控模式", "Tab 切换　耦合松杆会反推，解耦松杆会继续漂移"],
 	["鼠标与航向", "常规模式随鼠标转向　按住右键独立环顾，松开回正"],
 	["独立枪口", "按 G 切换　鼠标 / IJKL 只动武器　菱形是期望，白色短线是实际枪轴"],
 	["训练射击", "左键单发　 T 举枪 / 收束　 M 切换辅助模式　 Home 重开训练"],
-	["仪表", "Z / X / C 选择左中右屏　 1–4 调页　 ↑ ↓ 选行　 Enter 确认　 退格返回"],
+	["仪表", "Z / 0 / C 选择左中右屏　 1–4 调页　 ↑ ↓ 选行　 Enter 确认　 退格返回"],
 	["实体操作", "R 自动伸手换页　 按住 F 点屏或面板，再松开回握"],
 	["短时查询", "按住 V 借左屏、松手归还　按住 Y 读回视线内身份，松开确认"],
 	["训练故障", "F5 推进故障　 F6 右臂故障　 F7 修复　 F9 切移动靶数据链"],
@@ -38,7 +38,7 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.add_child(rows)
 	rows.add_theme_constant_override("separation", 8)
-	title = line_label("FT–01    /    驾驶操作卡",28, Color("#f0d7a0"))
+	title = line_label("MS    /    驾驶操作卡",28, Color("#f0d7a0"))
 	rows.add_child(title)
 	for item in lines:
 		var row := HBoxContainer.new()

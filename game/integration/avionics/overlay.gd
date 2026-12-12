@@ -25,7 +25,7 @@ func project(point: Vector3) -> Vector2:
 	if not deck.inside_optic(point):
 		return Vector2.INF
 	var lens_ray := cam.global_basis.inverse() * cam.global_position.direction_to(point)
-	var glass_point: Vector3 = deck.eye.global_position + deck.sensor_in_cabin * lens_ray * 6.0
+	var glass_point: Vector3 = deck.eye.global_position + deck.display_ray(lens_ray) * 6.0
 	if deck.eye.is_position_behind(glass_point):
 		return Vector2.INF
 	return deck.eye.unproject_position(glass_point) * size / deck.eye.get_viewport().get_visible_rect().size

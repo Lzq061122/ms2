@@ -6,7 +6,7 @@ const INK := Color("#0c2129c4")
 var advanced := true
 var free_look := false
 var limit_until := -1.0
-var tape_max := 120.0
+var tape_max := 1200.0
 var readings := {}
 var path_live := false
 var glass := Rect2()
@@ -28,7 +28,7 @@ func _ready() -> void:
 # Transform a direction, without adding world-space range or muzzle parallax.
 func optics_for(ray: Vector3) -> Dictionary:
 	var lens: Vector3 = deck.outside.global_basis.transposed() * ray
-	var cabin_ray: Vector3 = deck.sensor_in_cabin * lens
+	var cabin_ray: Vector3 = deck.display_ray(lens)
 	var eye_ray: Vector3 = deck.eye.global_basis.transposed() * cabin_ray
 	var slope := tan(deg_to_rad(deck.outside.fov) * .5)
 	var sensor_size: Vector2 = deck.outside.get_viewport().get_visible_rect().size
@@ -41,7 +41,7 @@ func optics_for(ray: Vector3) -> Dictionary:
 func inside_feed(p: Vector2) -> bool:
 	var eye_pixel: Vector2 = p * deck.eye.get_viewport().get_visible_rect().size / size
 	var ray: Vector3 = deck.sensor_in_cabin.transposed() * deck.eye.project_ray_normal(eye_pixel)
-	var tan_y := tan(deg_to_rad(deck.outside.fov)*.5)
+	var tan_y: float = tan(deg_to_rad(deck.outside.fov)*.5) * deck.zoom
 	return ray.z < 0 and absf(ray.y) <= -ray.z*tan_y and absf(ray.x) <= -ray.z*tan_y*deck.outside.get_viewport().get_visible_rect().size.aspect()
 
 func windshield_limit() -> float:
@@ -105,11 +105,11 @@ func _draw() -> void:
 	layout()
 	reserved.clear()
 	var mid := glass.get_center()
-	var spread := minf(244.0,glass.size.x*.26)
+	var spread := minf(244.0+110.0*(float(deck.zoom)-1.0),glass.size.x*.36)
 	left = Vector2(mid.x-spread,mid.y-10)
 	right = Vector2(mid.x+spread,mid.y-10)
 	if detailed():
-		reserved.append(Rect2(left-Vector2(118,91),Vector2(192,196)))
+		reserved.append(Rect2(left-Vector2(132,91),Vector2(216,196)))
 		reserved.append(Rect2(right-Vector2(44,91),Vector2(134,196)))
 	var sol := aim_solution(deck.state)
 	if sol.get("visible",false):
@@ -140,7 +140,10 @@ func chevron(p: Vector2, d: Vector2, col: Color) -> void:
 	tick(p,p-d*8-side*4,col,2)
 
 func speed_y(value: float) -> float:
-	return left.y+61-clampf(value/tape_max,0,1)*116
+	# Expand the docking and training ranges, retaining one common scale.
+	var v := clampf(value,0,tape_max)
+	var position_y := v/60.0 if v<60 else (1.0+(v-60)/240.0 if v<300 else 2.0+(v-300)/450.0)
+	return left.y+61-position_y*29.0
 
 # Cut-corner readout, with a single registration mark on its leading edge.
 func plaque(p: Vector2, w: float, h: float, accent: Color) -> void:
@@ -158,17 +161,17 @@ func speed_tape(s: Dictionary) -> void:
 	var top := Vector2(x,speed_y(tape_max))
 	tick(base,top,DIM)
 	for i in 13:
-		var v := roundi(i*tape_max/12.0)
+		var v: int = [0,20,40,60,140,220,300,450,600,750,900,1050,1200][i]
 		var y := speed_y(v)
 		var major := i%3==0
 		tick(Vector2(x-(10 if major else 5),y),Vector2(x,y))
-		if major: text_at(Vector2(x-32,y+4),str(v),12,DIM)
+		if major: text_at(Vector2(x-36,y+4),str(v),12,DIM)
 	var actual := speed_y(s.speed)
 	readings.tape_y = [actual,speed_y(s.speed_limit),speed_y(0),speed_y(tape_max)]
 	tick(base,Vector2(x,actual),CYAN,3.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(x+1,actual),Vector2(x+8,actual-4),Vector2(x+8,actual+4)]),PAPER)
-	plaque(left+Vector2(-115,-21),77,38,CYAN)
-	text_at(left+Vector2(-107,9),"%04.1f"%s.speed,30,PAPER)
+	plaque(left+Vector2(-132,-21),91,38,CYAN)
+	text_at(left+Vector2(-125,9),"%04.1f"%s.speed,30,PAPER)
 	var lim := Vector2(x+10,speed_y(s.speed_limit))
 	var hot: bool = s.sim_time<limit_until or s.speed>s.speed_limit+.18
 	tick(lim,lim+Vector2(10,0),AMBER,2.0)
@@ -178,7 +181,7 @@ func speed_tape(s: Dictionary) -> void:
 		var target := Vector2(x-2,speed_y(Vector3(s.requested_velocity_world).length()))
 		chevron(target,Vector2.RIGHT,CYAN)
 		text_at(left+Vector2(-106,36),"CMD %02d"%roundi(Vector3(s.requested_velocity_world).length()),14,CYAN)
-	if s.speed>tape_max+.05: text_at(top+Vector2(0,-3),"OVR",15,AMBER)
+	if s.speed>tape_max+.01: text_at(top+Vector2(0,-3),"OVR",15,AMBER)
 	var o := left+Vector2(-8,87)
 	var move: Vector3 = s.move_command
 	for d in [Vector2.RIGHT,Vector2.DOWN]:
@@ -190,10 +193,12 @@ func speed_tape(s: Dictionary) -> void:
 func propulsion(s: Dictionary) -> void:
 	var delivered := 0.0
 	var capacity := 0.0
+	var rated := 0.0
 	for jet in s.thrusters:
 		delivered += float(jet.actual_force)
 		capacity += float(jet.rated_force)*float(jet.health)
-	var load_fraction := delivered/capacity if capacity>0 else 0.0
+		rated += float(jet.rated_force)
+	var load_fraction := delivered/rated if rated>0 else 0.0
 	readings.load_fraction = load_fraction if capacity>0 else null
 	var g := Vector3(s.acceleration).length()/9.80665
 	var o := right+Vector2(0,-21)
@@ -206,16 +211,29 @@ func propulsion(s: Dictionary) -> void:
 	var pointer := Vector2.from_angle(deg_to_rad(135+255*load_fraction))
 	tick(o+pointer*15,o+pointer*22,CYAN,2)
 	text_at(o+Vector2(-17,7),"%02d"%roundi(load_fraction*100) if capacity>0 else "—",22,PAPER)
-	text_at(o+Vector2(36,6),"LOAD %",13,GREEN)
+	text_at(o+Vector2(36,-5),"LOAD %",13,GREEN)
+	text_at(o+Vector2(36,12),"AVL %d%%"%roundi(100*capacity/rated),13,AMBER if s.thruster_fault else DIM)
+	text_at(right+Vector2(38,32),"%.0f kN"%(Vector3(s.actual_force_world).length()*.001),14,PAPER)
 	text_at(right+Vector2(-27,32),"%.2f"%g,24,PAPER)
 	text_at(right+Vector2(18,32),"G",14,DIM)
 	var authority: float = s.translation_authority
-	var caption := ("MAN BRK" if not s.auto_braking else "AUTO BRK") if s.braking else ("SAT" if authority<.98 else "")
+	var caption := drive_label(s)
+	if caption=="" and authority<.98: caption="SAT"
 	if caption!="":
 		tick(right+Vector2(-24,42),right+Vector2(20,42),AMBER,2)
 		text_at(right+Vector2(-23,60),caption,16,AMBER)
-	if s.stop_estimate and s.braking and not s.auto_braking:
-		text_at(right+Vector2(-23,78),"EST %.1fs · %.0fm"%[s.speed/s.brake_capacity,s.speed*s.speed/(2*s.brake_capacity)],14,PAPER)
+	if s.stop_estimate and (s.braking or s.speed > 60):
+		var distance: float = s.speed*s.speed/(2*s.brake_capacity)
+		var label := "%.1f km"%(distance/1000) if distance>=1000 else "%.0f m"%distance
+		text_at(right+Vector2(-23,78),"X   %.1f s   %s"%[s.speed/s.brake_capacity,label],14,PAPER)
+	elif s.speed>60:
+		text_at(right+Vector2(-23,78),"X   EST  —",14,AMBER)
+
+func drive_label(s: Dictionary) -> String:
+	if s.braking: return "AUTO BRK" if s.auto_braking else "X  BRAKE"
+	if s.boost_limited: return "BOOST  LIM" if s.boost_active else "REQ  LIM"
+	if s.boost_input: return "BOOST" if s.boost_active else "BOOST  REQ"
+	return ""
 
 func attitude(s: Dictionary, mid: Vector2) -> void:
 	var nose: Vector3 = s.hull_forward
@@ -275,6 +293,7 @@ func draw_instruments(s: Dictionary, _direction: Vector3, _bottom: float, _mid: 
 	if glass.size.x<250 or glass.size.y<65:
 		var status := "CPL" if s.coupled else "DCPL"
 		var path := "OPTIC MASK"
+		status+="   "+drive_label(s)
 		if advanced and s.speed>.35:
 			var v := optics_for(Vector3(s.velocity).normalized())
 			readings.path_state = "BACK" if v.back else "MASK"
@@ -287,6 +306,23 @@ func draw_instruments(s: Dictionary, _direction: Vector3, _bottom: float, _mid: 
 	var mode := "CPL" if s.coupled else "DCPL"
 	var grip := "GUN" if s.independent_aim else "FOLLOW"
 	var status := "%s   /   %s"%[mode,grip]
+	var handling := "2H" if s.two_handed else "1H"
+	if not s.weapon_raised: handling = "CARRY"
+	elif not s.ready: handling += "  SET"
+	var handle_at := top+Vector2(212,0) if detailed() else top+Vector2(-155,24)
+	text_at(handle_at,handling+"   %02d°"%roundi(rad_to_deg(s.aim_limit)),16,GREEN if s.ready else AMBER)
+	if deck.zoom > 1.001:
+		var zoom_at := top+Vector2(-350,0) if detailed() else handle_at+Vector2(100,0)
+		plaque(zoom_at-Vector2(5,16),101,22,CYAN)
+		text_at(zoom_at,"FOCUS  %.2f×"%deck.zoom,16,CYAN)
+		var sol := aim_solution(s)
+		if not sol.get("visible",false):
+			var ray: Vector3 = deck.outside.global_position.direction_to(s.muzzle_impact_point)
+			var edge := Vector2(optics_for(ray).bearing).normalized()
+			var tip := mid + edge * Vector2(138,64)
+			chevron(tip,edge,AMBER)
+			text_at(tip+Vector2(10,6),"GUN",13,AMBER)
+	if not detailed(): status+="    "+drive_label(s)
 	if free_look: status+="   LOOK"
 	elif deck.pointer_active: status+="   SAFE"
 	if detailed():

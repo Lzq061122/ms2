@@ -13,6 +13,9 @@ var inspection := ""
 var first_chase := true
 var diagnostic := ""
 var sensor_in_cabin := Basis.IDENTITY
+var focus := false
+var zoom := 1.0
+var focus_progress := 0.0
 
 func _ready() -> void:
 	feed.name = "ExteriorWorld"
@@ -63,7 +66,9 @@ func light(angles: Vector3, tone: Color, power: float) -> void:
 	add_child(lamp)
 
 func resize() -> void:
-	feed.size = get_window().size.max(Vector2i(64,64))
+	var pixels := get_window().size.max(Vector2i(64,64))
+	# A tall window is letterboxed around the same 16:9 glass.
+	feed.size = Vector2i(maxi(pixels.x,ceili(pixels.y*16.0/9.0)),pixels.y)
 
 func place_monitor(camera: Camera3D,sim) -> void:
 	camera.global_transform = sim.get_sensor_pose().orthonormalized()
@@ -108,6 +113,8 @@ func place_grip(camera: Camera3D,sim,offset: Vector3) -> void:
 	camera.cull_mask = 1|2
 
 func step(sim,cabin,delta:float) -> void:
+	focus_progress = move_toward(focus_progress,1.0 if focus else 0.0,delta/.16)
+	zoom = 1.0 + smoothstep(0.0,1.0,focus_progress)
 	seat_transform = cabin.get_eye_pose()
 	sim.frame.view_request = looking
 	var gaze: Vector2 = sim.frame.requested_gaze(looking)
@@ -146,6 +153,13 @@ func step(sim,cabin,delta:float) -> void:
 	sensor_in_cabin = sim.body.global_basis.orthonormalized().inverse() * sensor.global_basis.orthonormalized()
 	var display: ShaderMaterial = globe.material_override
 	display.set_shader_parameter("sensor_in_cabin",sensor_in_cabin)
-	display.set_shader_parameter("tan_half_fov",tan(deg_to_rad(sensor.fov)*0.5))
+	# Keep the display cone fixed. Zoom the live crown camera, not the eye.
+	# Re-centre about the forward flight line, 15 degrees above the lens axis.
+	var slope := tan(deg_to_rad(sensor.fov)*.5)
+	if cabin.visible and zoom > 1.0:
+		var depression := deg_to_rad(15.0)
+		sensor.rotate_object_local(Vector3.RIGHT,depression - atan(tan(depression)/zoom))
+		sensor.fov = rad_to_deg(2.0*atan(slope/zoom))
+	display.set_shader_parameter("tan_half_fov",slope)
 	display.set_shader_parameter("source_aspect",float(feed.size.x)/float(feed.size.y))
 	display.set_shader_parameter("panorama_active",cabin.visible)

@@ -59,3 +59,18 @@ func flash(id: String) -> void:
 		impact()
 	elif id == "KITE-7":
 		moving_flash = 0.35
+
+# Sparse, collidable pairs at 1 km intervals. Colour and height mark every tenth.
+func make_speed_lane() -> void:
+	for side in [-1,1]:
+		for km in range(1,481):
+			var size := Vector3(3, 58 if km % 10 == 0 else 24, 5)
+			var post := StaticBody3D.new()
+			post.position = Vector3(side * 72, -6, -km * 1000)
+			add_child(post)
+			box(post,"RangeMark",Vector3.ZERO,size,amber if km % 10 == 0 else lamp)
+			var shape := BoxShape3D.new()
+			shape.size = size
+			var collider := CollisionShape3D.new()
+			collider.shape = shape
+			post.add_child(collider)

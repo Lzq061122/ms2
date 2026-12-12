@@ -17,6 +17,15 @@ var sim
 var eye: Camera3D
 var outside: Camera3D
 var sensor_in_cabin := Basis.IDENTITY
+var zoom := 1.0
+
+func display_ray(lens: Vector3) -> Vector3:
+	return sensor_in_cabin * Vector3(lens.x*zoom,lens.y*zoom,lens.z)
+
+func world_ray_from_glass(direction: Vector3) -> Vector3:
+	var ray := sensor_in_cabin.transposed() * direction
+	return outside.global_basis * Vector3(ray.x,ray.y,ray.z*zoom).normalized()
+
 var alert_book := {}
 var alert_quiet_until := 0.0
 var alert_tones := 0
@@ -135,7 +144,7 @@ func sight_id() -> String:
 		return ""
 	var min_dot := cos(deg_to_rad(PREVIEW_DEGREES))
 	var result := ""
-	var sight_axis := outside.global_basis * sensor_in_cabin.inverse() * -eye.global_basis.z
+	var sight_axis := world_ray_from_glass(-eye.global_basis.z)
 	for c in state.get("contacts",[]):
 		if c.state != "LIVE" or c.position == null:
 			continue
@@ -157,7 +166,7 @@ func looking_at_signal() -> bool:
 	if not is_instance_valid(outside):
 		return false
 	var cabin_ray := -eye.global_basis.z
-	var world_ray := outside.global_basis * sensor_in_cabin.inverse() * cabin_ray
+	var world_ray := world_ray_from_glass(cabin_ray)
 	return inside_optic(outside.global_position + world_ray * 50.0)
 
 func sight_clear() -> bool:
@@ -335,7 +344,7 @@ func handle_key(keycode: int, pressed: bool) -> bool:
 				else:
 					notice("NO LIVE ID ON SIGHT" if sight_clear() else "LOOK ABOVE CONSOLE   /   RETRY Y","reject")
 		return true
-	var commands := [KEY_Z,KEY_X,KEY_C,KEY_1,KEY_2,KEY_3,KEY_4,KEY_UP,KEY_DOWN,KEY_ENTER,KEY_KP_ENTER,KEY_BACKSPACE,KEY_DELETE,KEY_R]
+	var commands := [KEY_Z,KEY_0,KEY_C,KEY_1,KEY_2,KEY_3,KEY_4,KEY_UP,KEY_DOWN,KEY_ENTER,KEY_KP_ENTER,KEY_BACKSPACE,KEY_DELETE,KEY_R]
 	if not keycode in commands:
 		return false
 	if not pressed or borrowed or id_held or pointer_active or not pending_touch.is_empty():
@@ -343,7 +352,7 @@ func handle_key(keycode: int, pressed: bool) -> bool:
 	state = sim.telemetry()
 	match keycode:
 		KEY_Z: focus_slot = 0
-		KEY_X: focus_slot = 1
+		KEY_0: focus_slot = 1
 		KEY_C: focus_slot = 2
 		KEY_1,KEY_2,KEY_3,KEY_4: select_page(focus_slot,keycode-KEY_1)
 		KEY_UP,KEY_DOWN:

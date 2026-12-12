@@ -19,6 +19,9 @@ var device_keys := {}
 var minimized := false
 var wrist := Vector2.ZERO
 var look := false
+var middle_down := false
+var toggle_focus := false
+var focus_gain := 1.0
 var discard_motion := false
 var ready_for_input := false
 var inspection_index := 0
@@ -56,7 +59,8 @@ func _ready() -> void:
 	add_child(sound)
 	if sim.airframe_name == "RX-93":
 			if sim.ms_ifcs:
-				guide.lines.insert(4, ["飞行显示", "N 高级 / 简洁　Alt + 滚轮调限速　圆翼指实际飞行方向，LIM 为速度上限"])
+				guide.lines.insert(4, ["握持与观察", "U 切单手 / 双手支撑　中键专注　O 切长按 / 点按　专注时 [ / ] 单独调灵敏度"])
+				guide.lines.insert(4, ["飞行显示", "N 高级 / 简洁　Alt + 滚轮分级调速　圆翼指实际方向　LIM 限速　X 优先制动"])
 			guide.lines.insert(4, ["鼠标灵敏度", "[ / ] 调整　 Ctrl 只调垂直　 Shift 只调水平　 G 调枪　按住右键调观察　反斜杠复位"])
 	add_child(guide)
 	add_child(proof)
@@ -75,6 +79,9 @@ func _ready() -> void:
 			var config := ConfigFile.new()
 			if config.load(HUD_CONFIG) == OK:
 				av.overlay.advanced = bool(config.get_value("hud","advanced",true))
+				sim.frame.two_handed = bool(config.get_value("controls","support",false))
+				toggle_focus = bool(config.get_value("controls","toggle_focus",false))
+				focus_gain = clampf(float(config.get_value("controls","focus_gain",1.0)),.25,2.0)
 	optics.step(sim,cabin,0.0)
 	reset_pointer()
 	ready_for_input=true
@@ -88,6 +95,14 @@ func load_pointer_settings() -> void:
 		pointer_sensitivity = Vector2(clampf(float(parsed.get("h",pointer_sensitivity.x)),0.2,4.0),clampf(float(parsed.get("v",pointer_sensitivity.y)),0.2,4.0))
 		independent_sensitivity = clampf(float(parsed.get("gun",1.0)),0.2,4.0)
 		look_sensitivity = clampf(float(parsed.get("look",1.0)),0.2,4.0)
+
+func save_preferences() -> void:
+	var config := ConfigFile.new()
+	config.set_value("hud","advanced",av.overlay.advanced)
+	config.set_value("controls","support",sim.frame.two_handed)
+	config.set_value("controls","toggle_focus",toggle_focus)
+	config.set_value("controls","focus_gain",focus_gain)
+	config.save(HUD_CONFIG)
 
 func save_pointer_settings() -> void:
 	var file := FileAccess.open(POINTER_CONFIG,FileAccess.WRITE)
@@ -113,7 +128,15 @@ func reset_pointer() -> void:
 		Input.mouse_mode=mode
 		suppress_pointer()
 
+func cancel_focus() -> void:
+	middle_down = false
+	optics.focus = false
+
+func can_focus() -> bool:
+	return sim.ms_ifcs and not optics.chasing and optics.inspection=="" and optics.diagnostic=="" and device_keys.is_empty() and not (av.pointer_active or av.borrowed or av.id_held or guide.paused_card)
+
 func clear_inputs() -> void:
+	cancel_focus()
 	held.clear()
 	device_keys.clear()
 	sim.cancel_trigger()
@@ -151,6 +174,8 @@ func device_event(kind:String) -> void:
 	proof.event("av_"+kind)
 
 func switch_view(external:bool,inspection:String="",diagnostic:String="") -> void:
+	cancel_focus()
+	sim.cancel_trigger()
 	av.cancel_modes()
 	optics.chasing=external
 	optics.inspection=inspection
@@ -214,10 +239,16 @@ func _input(event:InputEvent) -> void:
 				pointer_sensitivity=Vector2.ONE
 				independent_sensitivity=1.0
 				look_sensitivity=1.0
+				focus_gain=1.0
+				save_preferences()
 			else:
 				var factor := 0.9 if k==KEY_BRACKETLEFT else 1.1
 				if look:
 					look_sensitivity = clampf(look_sensitivity * factor, 0.2, 4.0)
+				elif optics.focus:
+					focus_gain = clampf(focus_gain*factor,.25,2.0)
+					save_preferences()
+					av.notice("FOCUS  GAIN   %.2f"%focus_gain)
 				elif sim.independent_gun and not (event.ctrl_pressed or event.shift_pressed):
 					independent_sensitivity = clampf(independent_sensitivity * factor, 0.2, 4.0)
 				else:
@@ -229,17 +260,31 @@ func _input(event:InputEvent) -> void:
 			proof.event("pointer_sensitivity",{"h":pointer_sensitivity.x,"v":pointer_sensitivity.y,"gun":independent_sensitivity,"look":look_sensitivity})
 			return
 		var inside:bool=not optics.chasing and optics.inspection=="" and optics.diagnostic==""
+		if sim.ms_ifcs and k == KEY_O and event.pressed:
+			cancel_focus()
+			toggle_focus = not toggle_focus
+			save_preferences()
+			av.notice("FOCUS   /   " + ("TOGGLE" if toggle_focus else "HOLD"))
+			return
+		if sim.ms_ifcs and k == KEY_U and event.pressed and not av.pointer_active:
+			sim.cancel_trigger()
+			sim.frame.two_handed = not sim.frame.two_handed
+			save_preferences()
+			return
 		if sim.ms_ifcs and k == KEY_N and event.pressed:
 			av.overlay.advanced = not av.overlay.advanced
-			var config := ConfigFile.new()
-			config.set_value("hud","advanced",av.overlay.advanced)
-			config.save(HUD_CONFIG)
+			save_preferences()
 			return
 		if k==KEY_G:
 			if event.pressed and optics.inspection=="" and device_keys.is_empty() and not (av.pointer_active or av.borrowed or av.id_held):
 				sim.toggle_pointer_mode()
 			return
+		if inside and k == KEY_F and event.pressed:
+			clear_inputs()
+		if av.pointer_active and k in [KEY_SHIFT,KEY_X,KEY_CTRL,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_PAGEUP,KEY_PAGEDOWN,KEY_LEFT,KEY_RIGHT,KEY_Q,KEY_E]:
+			return
 		if inside and event.pressed and (k==KEY_F or (av.assists_enabled and k in [KEY_Y,KEY_V])):
+			cancel_focus()
 			device_keys[k]=true
 			sim.cancel_trigger()
 		if inside and av.handle_key(k,event.pressed):
@@ -270,13 +315,25 @@ func _input(event:InputEvent) -> void:
 		if guide.paused_card:return
 		if sim.ms_ifcs and event.alt_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			if event.pressed and not (av.pointer_active or av.borrowed or av.id_held or look):
-				var step := 5.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -5.0
+				var up: bool = event.button_index == MOUSE_BUTTON_WHEEL_UP
+				var mark: float = sim.speed_limit if up else sim.speed_limit - .01
+				var step := 5.0 if mark < 60 else (20.0 if mark < 300 else 100.0)
+				if not up: step = -step
 				sim.speed_limit = clampf(sim.speed_limit + step * event.factor, 0, sim.max_speed)
 				av.overlay.limit_until = sim.sim_time + 1.25
+			return
+		if event.button_index == MOUSE_BUTTON_MIDDLE and sim.ms_ifcs:
+			if event.pressed and can_focus():
+				middle_down = true
+				optics.focus = not look and (not optics.focus if toggle_focus else true)
+			elif not event.pressed:
+				middle_down = false
+				if not toggle_focus: optics.focus = false
 			return
 		if event.button_index==MOUSE_BUTTON_RIGHT:
 			if event.pressed:sim.cancel_trigger()
 			look=event.pressed and not av.pointer_active and optics.inspection==""
+			optics.focus = not event.pressed and middle_down and can_focus()
 			reset_pointer()
 		if event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 			if av.pointer_active:
@@ -314,13 +371,14 @@ func _input(event:InputEvent) -> void:
 		elif device_keys.is_empty() and not av.id_held and not av.borrowed:
 			if sim.ms_ifcs and proof.control_trace: proof.arm_pointer_probe(sim.independent_gun)
 			var gain := independent_sensitivity if sim.independent_gun else 1.0
+			gain *= lerpf(1.0,focus_gain,optics.zoom-1.0)/optics.zoom
 			adjust_aim(Vector2(-movement.x*AIM_SCALE*pointer_sensitivity.x*gain,-movement.y*AIM_SCALE*pointer_sensitivity.y*gain))
 
 func axis(positive:int,negative:int)->float:
 	return float(held.has(positive))-float(held.has(negative))
 
 func adjust_aim(change:Vector2) -> void:
-	if change.length_squared()<0.00000001:return
+	if change.is_zero_approx():return
 	sim.apply_pointer(change)
 	wrist=(change*65.).limit_length(1.)
 	# On RX-93 the moving sight already shows the response to mouse motion.
@@ -332,7 +390,7 @@ func _physics_process(delta:float)->void:
 	if not ready_for_input:return
 	flight_move=Vector3(axis(KEY_D,KEY_A),axis(KEY_SPACE,KEY_CTRL),axis(KEY_S,KEY_W)).limit_length()
 	flight_turn=Vector3(axis(KEY_PAGEUP,KEY_PAGEDOWN),axis(KEY_LEFT,KEY_RIGHT),axis(KEY_Q,KEY_E)).limit_length()
-	intent_brake=held.has(KEY_SHIFT)
+	intent_brake=held.has(KEY_X)
 	if look and optics.chasing:
 		optics.chase_orbit.x=wrapf(optics.chase_orbit.x+axis(KEY_J,KEY_L)*delta*.85*sim.performance,-PI,PI)
 		optics.chase_orbit.y=clampf(optics.chase_orbit.y+axis(KEY_I,KEY_K)*delta*.62*sim.performance,-1.25,1.25)
@@ -341,7 +399,7 @@ func _physics_process(delta:float)->void:
 		optics.looking.y=clampf(optics.looking.y+axis(KEY_I,KEY_K)*delta*.62*sim.performance,-1.22,1.46)
 	if device_keys.is_empty() and not av.pointer_active and not look and not av.id_held and not guide.paused_card and not av.borrowed:
 		adjust_aim(Vector2(axis(KEY_J,KEY_L),axis(KEY_I,KEY_K))*delta*.46)
-	sim.set_controls(flight_move,flight_turn,intent_brake)
+	sim.set_controls(flight_move,flight_turn,intent_brake,held.has(KEY_SHIFT))
 	var state:Dictionary=sim.telemetry()
 	var stick_turn:=flight_turn+Vector3(wrist.y,wrist.x,0.)
 	cabin.drive_pose(flight_move,stick_turn.limit_length(),state.local_acceleration,intent_brake,delta)
@@ -360,6 +418,7 @@ func _process(delta:float)->void:
 		optics.looking=optics.looking.lerp(Vector2.ZERO,1.-exp(-delta*9.*sim.performance))
 	optics.step(sim,cabin,delta)
 	av.sensor_in_cabin=optics.sensor_in_cabin
+	av.zoom=optics.zoom
 	if sim.ms_ifcs:
 		av.overlay.free_look = look
 	var task: String
@@ -369,7 +428,7 @@ func _process(delta:float)->void:
 	var mode_label: String = "独立枪口" if sim.independent_gun else "常规随视"
 	guide.tag.text=mode_label+"   ·   G 切换    H 操作卡      "+task+pointer_label()
 	if sim.ms_ifcs:
-		guide.tag.text = "%d×　 H 操作卡　 N 飞行显示　 ·　" % int(sim.performance) + task
+		guide.tag.text = "RX-93　 H 操作卡　 N 飞行显示　 Shift 加力　 X 制动　 ·　" + task
 		if look: guide.tag.text += "　观察 %.2f" % (look_sensitivity * sim.performance)
 	if optics.diagnostic=="head":guide.tag.text+="   ·   顶部主镜原图"
 	elif optics.diagnostic=="arm":guide.tag.text+="   ·   右肩与持械手"
@@ -405,6 +464,13 @@ func snapshot()->Dictionary:
 	data.seat_camera=optics.eye.global_transform
 	data.sight_basis=Transform3D(optics.sensor.global_basis*optics.sensor_in_cabin.inverse()*optics.eye.global_basis,optics.sensor.global_position)
 	data.fov=optics.eye.fov
+	data.zoom=optics.zoom
+	data.camera_fov=optics.sensor.fov
+	data.display_basis=Transform3D(optics.sensor_in_cabin,Vector3.ZERO)
+	data.focus_input=middle_down
+	data.focus_mode=optics.focus
+	data.focus_toggle=toggle_focus
+	data.focus_gain=focus_gain
 	data.sound=sound.diagnostics()
 	data.look_gain=look_sensitivity*sim.performance
 	data.pointer_gain=[pointer_sensitivity.x,pointer_sensitivity.y,independent_sensitivity]

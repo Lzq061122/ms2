@@ -1,0 +1,56 @@
+{
+  "original": {
+    "head_height_m": 22,
+    "overall_height_m": 23,
+    "base_mass_kg": 27900,
+    "full_mass_kg": 63000,
+    "generator_kw": 2980,
+    "total_rated_main_thrust_kgf": 97800
+  },
+  "secondary": {
+    "main_thruster_groups": [
+      {
+        "location": "pack",
+        "count": 4,
+        "kgf": 18300
+      },
+      {
+        "location": "legs",
+        "count": 2,
+        "kgf": 12300
+      }
+    ],
+    "apogee_count": 26,
+    "sensor_nominal_radius_m": 21300
+  },
+  "derived": {
+    "newton_per_kgf": 9.80665,
+    "main_thrust_N": 959090.37,
+    "ideal_accel_mps2": 15.223656666666667
+  },
+  "engineering": {
+    "cluster_unit_N": 12000,
+    "cluster_counts": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      5,
+      5
+    ],
+    "cone_half_angles_deg": [
+      48,
+      38,
+      35
+    ]
+  },
+  "game": {
+    "normal_fraction": 0.8,
+    "limit_default_mps": 300,
+    "limit_max_mps": 1200,
+    "training_scan_m": 720,
+    "training_ray_m": 800
+  }
+}

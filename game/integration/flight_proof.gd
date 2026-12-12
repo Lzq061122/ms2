@@ -131,6 +131,8 @@ func _process(_delta:float)->void:
 			keys.append(OS.get_keycode_string(code))
 		for code in host.device_keys:
 			keys.append(OS.get_keycode_string(code))
+		if host.middle_down: keys.append("中键")
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): keys.append("左键")
 		if host.look:
 			keys.append("右键")
 		input_overlay.text = "%s / %s   %s" % [
@@ -150,7 +152,7 @@ func _physics_process(_delta: float) -> void:
 	var sim = host.sim
 	control_trace.store_line(JSON.stringify(serial({
 		"wall":seconds(), "time":sim.sim_time, "mode":sim.coupled, "gun":sim.independent_gun,
-		"move":sim.command, "turn":sim.turn, "brake":sim.brake_button, "target_speed":sim.requested_velocity_world,
+		"boost":sim.boost_button,"active":sim.boost_active,"zoom":host.optics.zoom,"focus":host.optics.focus,"dual":sim.frame.two_handed,"move":sim.command, "turn":sim.turn, "brake":sim.brake_button, "target_speed":sim.requested_velocity_world,
 		"velocity":sim.body.linear_velocity, "position":sim.body.global_position, "spin":sim.body.angular_velocity,
 		"goal":-sim.attitude_goal.z, "request_force":sim.requested_force_world, "force":sim.actual_force_world,
 		"request_moment":sim.requested_moment_local, "moment":sim.actual_moment_local, "authority":sim.authority,

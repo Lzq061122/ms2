@@ -4,20 +4,20 @@ var trim: Array[Vector3] = []
 var healthy: Array = []
 var damaged: Array = []
 
-func load_profile(data: Dictionary, scale := 1.0) -> void:
+func load_profile(data: Dictionary) -> void:
 	center = vector(data.center)
-	healthy = read_mixtures(data.healthy, scale)
-	damaged = read_mixtures(data.damaged, scale)
+	healthy = read_mixtures(data.healthy)
+	damaged = read_mixtures(data.damaged)
 
-func read_mixtures(rows: Array, scale: float) -> Array:
+func read_mixtures(rows: Array) -> Array:
 	var result := []
 	for row in rows:
 		var pair := []
 		for entry in row:
 			var vectors: Array[Vector3] = []
 			for value in entry.mix:
-				vectors.append(vector(value) * scale)
-			pair.append({"max": float(entry.max) * scale, "mix": vectors})
+				vectors.append(vector(value))
+			pair.append({"max": float(entry.max), "mix": vectors})
 		result.append(pair)
 	return result
 
@@ -90,6 +90,17 @@ func fits(engines: Array, fixed: Array[Vector3], fixed_scale: float,
 
 static func vector(row: Array) -> Vector3:
 	return Vector3(row[0], row[1], row[2])
+
+# The blend of single-axis solutions is conservative for mixed commands.
+func balanced_limit(engines: Array, direction: Vector3, budget: float) -> float:
+	var table := healthy if engines[0].health > .99 else damaged
+	var mix := mixture(table, [direction.x,direction.y,direction.z,0,0,0],engines.size())
+	var limit := budget
+	for i in engines.size():
+		var demand := mix[i].length()
+		if demand > 1e-10:
+			limit = minf(limit, engines[i].rated * engines[i].health / demand)
+	return limit
 
 ## Maximum balanced force along a unit hull direction, retaining this step's attitude jets.
 func remaining_force(engines: Array, direction: Vector3) -> float:
