@@ -97,8 +97,8 @@ class Client:
         self.mouse("left",False,point,canvas)
     def move_mouse(self,dx,dy,steps=12,interval=.025):
         """Send relative mouse motion to the captured game window with the Windows mouse driver."""
-        if USER.GetForegroundWindow()!=self.hwnd:
-            raise RuntimeError("Relative mouse movement requires the game window in foreground")
+        self.foreground()
+        time.sleep(.09)
         sent_x=sent_y=0
         for step in range(1,steps+1):
             x,y=round(dx*step/steps),round(dy*step/steps)
@@ -127,7 +127,7 @@ class Client:
         return s
     def close(self):
         try:
-            self.key("F11")
+            USER.PostMessageW(self.hwnd, 0x10, 0, 0)  # WM_CLOSE lets the player flush its evidence.
             self.proc.wait(timeout=12)
         except subprocess.TimeoutExpired:
             self.proc.terminate()
