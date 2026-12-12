@@ -13,6 +13,7 @@ def middle(game, down):
 
 
 def flight(game, boost):
+    game.key("G")  # Isolate the straight lane from incidental pointer input.
     wheel(game,9)
     assert game.shot("limit")["speed_limit"] == 1200
     if boost:
@@ -41,10 +42,58 @@ def flight(game, boost):
 
 def wait_speed(game,goal,rising):
     for _ in range(760):
-        if (game.state()["speed"] >= goal) == rising:
+        if game.proc.poll() is not None:
+            raise RuntimeError("Window closed before checkpoint")
+        state = game.state()
+        if not state["focused"]:
+            raise RuntimeError("Interrupted flight, discard sample")
+        if (state["speed"] >= goal) == rising:
             return
         time.sleep(.2)
     raise TimeoutError(goal)
+
+
+def aspect(game):
+    from ctypes import wintypes, byref
+    outer,inner=wintypes.RECT(),wintypes.RECT()
+    USER.GetWindowRect(game.hwnd,byref(outer))
+    USER.GetClientRect(game.hwnd,byref(inner))
+    USER.SetWindowPos(game.hwnd,0,60,90,1440+outer.right-outer.left-inner.right,
+                      1080+outer.bottom-outer.top-inner.bottom,0x0014)
+    time.sleep(.6)
+    game.key("M")
+    assert game.shot("wide-bars")["window_pixels"] == [1440,1080]
+    middle(game,True)
+    time.sleep(.4)
+    game.shot("zoom")
+    game.move_mouse(20,0,steps=20)
+    time.sleep(.55)
+    game.shot("follow")
+    game.move_mouse(-20,0,steps=20)
+    time.sleep(.75)
+    game.shot("follow-home")
+    game.key("G")
+    game.move_mouse(20,0,steps=20)
+    time.sleep(.45)
+    game.shot("gun")
+    game.move_mouse(-20,0,steps=20)
+    time.sleep(.4)
+    game.shot("gun-home")
+    game.move_mouse(510,0)
+    time.sleep(.4)
+    game.shot("edge")
+    game.key("F6")
+    game.click()
+    time.sleep(.4)
+    game.shot("arm-fault")
+    game.key("F7")
+    middle(game,False)
+    time.sleep(.25)
+    game.mouse("right",True)
+    game.move_mouse(0,-280)
+    time.sleep(.5)
+    game.shot("up")
+    game.mouse("right",False)
 
 
 def systems(game):

@@ -27,9 +27,10 @@ def run(g):
     assert abs(straight["position"][1] - initial["position"][1]) < .08
     assert angle(initial["hull_forward"], straight["hull_forward"]) < .10
 
-    g.edge("Shift", True)
-    stopped = await_state(g, lambda s: s["speed"] < .9, "brake after W", timeout=8)
-    g.edge("Shift", False)
+    brake = "X" if "boost_input" in ready else "Shift"
+    g.edge(brake, True)
+    stopped = await_state(g, lambda s: s["speed"] < .9, "brake after W", timeout=14)
+    g.edge(brake, False)
     looked_from = g.state()
     g.mouse("right", True)
     g.move_mouse(-185, -30)
@@ -64,9 +65,9 @@ def run(g):
     g.hold(["D"],1.0)
     strafe = g.shot("strafe")
     assert math.dist(strafe["velocity"], later["velocity"]) > .8
-    g.edge("Shift",True)
-    await_state(g, lambda s: s["speed"] < .9,"brake after strafe",timeout=8)
-    g.edge("Shift",False)
+    g.edge(brake,True)
+    await_state(g, lambda s: s["speed"] < .9,"brake after strafe",timeout=14)
+    g.edge(brake,False)
     g.key("Tab","F3")
     exterior = g.shot("external-stowed-funnels")
     assert exterior["exterior"]

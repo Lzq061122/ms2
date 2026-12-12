@@ -352,7 +352,11 @@ func _physics_process(delta: float) -> void:
 			fire()
 
 func ready_to_fire() -> bool:
-	return weapon_raised and raise_weight >= (.94 if ms_ifcs else .88) and (not ms_ifcs or frame.braced())
+	if not weapon_raised or raise_weight < (.94 if ms_ifcs else .88):
+		return false
+	if not ms_ifcs: return true
+	# A damaged arm may still be returning from outside its newly reduced arc.
+	return frame.braced() and Vector3.FORWARD.angle_to(-frame.weapon_transform.basis.z) <= aim_limit() + .0001
 
 func aim_limit() -> float:
 	if arm_fault: return deg_to_rad(7)

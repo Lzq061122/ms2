@@ -113,7 +113,8 @@ def run(a):
 
     try:
         base_shots = g.shot("normal")["shots"]
-        g.key("Z", "1", "Down", "Enter", "X", "F5", "F6")
+        center_key = "0" if "boost_input" in g.state() else "X"
+        g.key("Z", "1", "Down", "Enter", center_key, "F5", "F6")
         s = await_state(g, lambda s: s["arm_fault"] and s["thruster_fault"] and s["avionics"]["detail"][0], "fault setup")
         before = screen_task(s)
         start = len(event_rows(g))
@@ -139,7 +140,7 @@ def run(a):
         record("loan_conflict_and_focus_loss", lose_focus(g))
         g.edge("V", False)
         await_state(g, lambda s: not s["avionics"]["borrowed"] and screen_task(s)==before, "conflicting keys left task intact")
-        g.key("Z","2","X")
+        g.key("Z","2",center_key)
         g.key("R")
         s = avcheck(lambda a: a["contact_count"]>0 and a["pages"][1]==1, "basic reaches page")
         n = s["avionics"]["contact_count"]

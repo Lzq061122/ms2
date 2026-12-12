@@ -1,6 +1,23 @@
 extends "flight002a_trials.gd"
 
 func run() -> void:
+	for dual in [false,true]:
+		await setup()
+		sim.frame.two_handed = dual
+		sim.cycle_weapon()
+		sim.toggle_pointer_mode()
+		sim.apply_pointer(Vector2(.65,0))
+		await ticks(90)
+		var before: float = rad_to_deg(Vector3.FORWARD.angle_to(-sim.frame.weapon_transform.basis.z))
+		sim.set_faults(false,true)
+		sim.trigger()
+		await ticks(2)
+		if sim.shots!=0 or sim.ready_to_fire(): failures.append("fault retraction")
+		await ticks(19)
+		sim.trigger()
+		await ticks(2)
+		if sim.shots!=1: failures.append("recovered input")
+		results["arm_fault_" + ("dual" if dual else "single")] = {"before_deg":before, "after_deg":rad_to_deg(Vector3.FORWARD.angle_to(-sim.frame.weapon_transform.basis.z)), "accepted":sim.shots}
 	for damage in [false,true]:
 		for boost in [false,true]:
 			for direction in [Vector3.FORWARD,Vector3.BACK,Vector3.RIGHT,Vector3.LEFT,Vector3.UP,Vector3.DOWN,Vector3(1,1,-1).normalized()]:
