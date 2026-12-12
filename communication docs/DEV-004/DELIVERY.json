@@ -1,0 +1,13 @@
+{
+  "branch": "codex/dev-004-combat-strike",
+  "baseline": "8e08ab8745052890dedceddcdf1949bf2291bc8b",
+  "dispatch": "71e1cb661e415a00de3a168283672bcb4f3b420f",
+  "build": "009cd333e05fa1b1649c031f7eed62eba565cc31",
+  "delivery": "e656cae22eefa3be0d280c7303628350948429fa",
+  "windows_sha256": "ee97677aa74ccbaf7d73c8e8ad587b7a809283d4be39dac35d043732e79d1b25",
+  "zip_sha256": "cb9c0fe0bda7fc9006e67fd5399ee4c0a6e10a749fd652415db46bae32ce003d",
+  "report": "REPORT.md",
+  "results": "RESULTS.json",
+  "controls": "PLAY.md",
+  "rebuild": "REBUILD.md"
+}
