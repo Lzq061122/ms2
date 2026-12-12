@@ -1,0 +1,10 @@
+{
+  "branch": "codex/dev-003-vertical-slice",
+  "baseline": "a4fe7cc6d51f9ebac33f465bdf62189493ca6c32",
+  "build": "b72cbda6a8f0ee4366d3878ce3e8170ddd080509",
+  "delivery": "5dd7742fa18e64621e1b88a2ff0d9dbfbdb54cb6",
+  "windows_sha256": "dc95779bba3731428e0619389805cba3fb1217f8b800469bf4f3798d9ef0b8fd",
+  "zip_sha256": "7ed5d5e68b779c3b4c7c5f82644f1cfab2e832d3b54efd773df74281ff5b15b9",
+  "report": "REPORT.md",
+  "results": "RESULTS.json"
+}
