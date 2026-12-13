@@ -1,0 +1,334 @@
+{
+  "blender": "5.3.1",
+  "source_sha256": "2c79ed874b7378df6416bde6ac5887d5c92d5fcd709da1ffa166d03271dc42e5",
+  "file_sha256": "32fb1c71873a6340d63abe13f3dc8133ebbf7e450a28cb1e74fefed794d6f145",
+  "preservation": [
+    "vertices",
+    "loops",
+    "normals",
+    "faces",
+    "uv",
+    "shapes",
+    "images",
+    "materials"
+  ],
+  "vertices": 47041,
+  "triangles": 33004,
+  "edges": 71731,
+  "deforming_bones": 88,
+  "bones": 150,
+  "materials": 27,
+  "images": 17,
+  "shapes": 27,
+  "drivers": 38,
+  "poses": [
+    {
+      "frame": 1,
+      "name": "01  /  自然站立",
+      "edge_length_max_change": 3.503696887618979e-06,
+      "sole_min_z": {
+        "L": 0.00030016805976629257,
+        "R": 0.000300445593893528
+      },
+      "joint_degrees": {
+        "Elbow.L": 19.123083383478953,
+        "Knee.L": 17.42180108199196,
+        "Elbow.R": 19.1230731381952,
+        "Knee.R": 17.42178912916091
+      },
+      "triangles_intersecting": {
+        "right_hand_prop": 0,
+        "between_fins": 0,
+        "shield_shoulders_fins": 0,
+        "skirt_legs": 0,
+        "thumb_other_digits": 0
+      },
+      "nearest_hand_vertex_to_prop": {
+        "Thumb": 0.007566527463495731,
+        "Index": 0.004412345588207245,
+        "Middle": 0.0031569323036819696,
+        "Ring": 0.0039705815725028515,
+        "Little": 0.002164366887882352,
+        "Wrist": 0.010987818241119385
+      },
+      "end_to_target": {
+        "Wrist.L": 0.0,
+        "Ankle.L": 5.967910407334801e-07,
+        "Wrist.R": 0.0,
+        "Ankle.R": 6.258487701416016e-07
+      }
+    },
+    {
+      "frame": 2,
+      "name": "02  /  下蹲",
+      "edge_length_max_change": 3.7952398539431442e-06,
+      "sole_min_z": {
+        "L": 0.0002991659566760063,
+        "R": 0.0003004297614097595
+      },
+      "joint_degrees": {
+        "Elbow.L": 36.12273608608181,
+        "Knee.L": 78.21545365772663,
+        "Elbow.R": 36.12284536910853,
+        "Knee.R": 78.21546731810497
+      },
+      "triangles_intersecting": {
+        "right_hand_prop": 0,
+        "between_fins": 0,
+        "shield_shoulders_fins": 0,
+        "skirt_legs": 0,
+        "thumb_other_digits": 0
+      },
+      "nearest_hand_vertex_to_prop": {
+        "Thumb": 0.007564266677945852,
+        "Index": 0.004410520661622286,
+        "Middle": 0.0031580664217472076,
+        "Ring": 0.003971900325268507,
+        "Little": 0.002163811819627881,
+        "Wrist": 0.010988508351147175
+      },
+      "end_to_target": {
+        "Wrist.L": 1.1246181883879427e-06,
+        "Ankle.L": 1.5266237824995157e-06,
+        "Wrist.R": 0.0,
+        "Ankle.R": 1.7611130121581742e-06
+      }
+    },
+    {
+      "frame": 3,
+      "name": "03  /  举枪",
+      "edge_length_max_change": 4.256567812888079e-06,
+      "sole_min_z": {
+        "L": 0.00030029378831386566,
+        "R": 0.00030138343572616577
+      },
+      "joint_degrees": {
+        "Elbow.L": 33.12288626676094,
+        "Knee.L": 35.60097452028995,
+        "Elbow.R": 31.122914670227416,
+        "Knee.R": 34.23316766729237
+      },
+      "triangles_intersecting": {
+        "right_hand_prop": 0,
+        "between_fins": 0,
+        "shield_shoulders_fins": 0,
+        "skirt_legs": 0,
+        "thumb_other_digits": 0
+      },
+      "nearest_hand_vertex_to_prop": {
+        "Thumb": 0.007563556078821421,
+        "Index": 0.00440837861970067,
+        "Middle": 0.0031576924957334995,
+        "Ring": 0.003970790654420853,
+        "Little": 0.002165874931961298,
+        "Wrist": 0.010987488552927971
+      },
+      "end_to_target": {
+        "Wrist.L": 2.9802322387695312e-08,
+        "Ankle.L": 1.2839233415447482e-06,
+        "Wrist.R": 9.5367431640625e-07,
+        "Ankle.R": 1.9110702922202824e-06
+      }
+    },
+    {
+      "frame": 4,
+      "name": "04  /  单腿抬起",
+      "edge_length_max_change": 3.802643716355192e-06,
+      "sole_min_z": {
+        "L": 2.8444418907165527,
+        "R": 0.0003018612042069435
+      },
+      "joint_degrees": {
+        "Elbow.L": 24.12298163896151,
+        "Knee.L": 99.48977854483468,
+        "Elbow.R": 26.122949820400454,
+        "Knee.R": 34.91553430122791
+      },
+      "triangles_intersecting": {
+        "right_hand_prop": 0,
+        "between_fins": 0,
+        "shield_shoulders_fins": 0,
+        "skirt_legs": 0,
+        "thumb_other_digits": 0
+      },
+      "nearest_hand_vertex_to_prop": {
+        "Thumb": 0.007568724919110537,
+        "Index": 0.0044106366112828255,
+        "Middle": 0.0031558824703097343,
+        "Ring": 0.003975639585405588,
+        "Little": 0.002166797174140811,
+        "Wrist": 0.010988239198923111
+      },
+      "end_to_target": {
+        "Wrist.L": 0.0,
+        "Ankle.L": 1.430511474609375e-06,
+        "Wrist.R": 0.0,
+        "Ankle.R": 1.9094429587890324e-06
+      }
+    },
+    {
+      "frame": 5,
+      "name": "05  /  躯干转动",
+      "edge_length_max_change": 3.6176574056343003e-06,
+      "sole_min_z": {
+        "L": 0.0003005741164088249,
+        "R": 0.00030104443430900574
+      },
+      "joint_degrees": {
+        "Elbow.L": 22.12301687261715,
+        "Knee.L": 33.27449256067313,
+        "Elbow.R": 29.12292258312638,
+        "Knee.R": 32.437316274104674
+      },
+      "triangles_intersecting": {
+        "right_hand_prop": 0,
+        "between_fins": 0,
+        "shield_shoulders_fins": 0,
+        "skirt_legs": 0,
+        "thumb_other_digits": 0
+      },
+      "nearest_hand_vertex_to_prop": {
+        "Thumb": 0.00756650697439909,
+        "Index": 0.004416121635586023,
+        "Middle": 0.0031555448658764362,
+        "Ring": 0.003971665166318417,
+        "Little": 0.002164766425266862,
+        "Wrist": 0.010987598448991776
+      },
+      "end_to_target": {
+        "Wrist.L": 0.0,
+        "Ankle.L": 1.5645509658344612e-06,
+        "Wrist.R": 0.0,
+        "Ankle.R": 1.2629997790108377e-06
+      }
+    },
+    {
+      "frame": 6,
+      "name": "06  /  宇宙飞行",
+      "edge_length_max_change": 4.210224343381697e-06,
+      "sole_min_z": {
+        "L": 4.83499813079834,
+        "R": 4.076076507568359
+      },
+      "joint_degrees": {
+        "Elbow.L": 22.123027117900904,
+        "Knee.L": 72.35279493459203,
+        "Elbow.R": 44.12278981185059,
+        "Knee.R": 25.35311578395373
+      },
+      "triangles_intersecting": {
+        "right_hand_prop": 0,
+        "between_fins": 0,
+        "shield_shoulders_fins": 0,
+        "skirt_legs": 0,
+        "thumb_other_digits": 0
+      },
+      "nearest_hand_vertex_to_prop": {
+        "Thumb": 0.007567370310425758,
+        "Index": 0.004412824288010597,
+        "Middle": 0.0031552615109831095,
+        "Ring": 0.003971004858613014,
+        "Little": 0.0021652933210134506,
+        "Wrist": 0.010985968634486198
+      },
+      "end_to_target": {
+        "Wrist.L": 5.331201499700045e-07,
+        "Ankle.L": 4.76837158203125e-07,
+        "Wrist.R": 9.830249847454215e-07,
+        "Ankle.R": 0.0
+      }
+    }
+  ],
+  "motion": {
+    "Wrist.L": {
+      "target_error": 6.743495761743046e-07,
+      "pole_displacement": 0.32456720602375805,
+      "far_edge_error": 4.097768384170308e-06,
+      "stop_degrees": 118.1225482610078,
+      "fk_angle": 40.122815882932265
+    },
+    "Ankle.L": {
+      "target_error": 3.13647320674011e-06,
+      "pole_displacement": 0.3488315573763207,
+      "far_edge_error": 3.503696887618979e-06,
+      "stop_degrees": 104.35268881877616,
+      "fk_angle": 40.352948861732095
+    },
+    "Wrist.R": {
+      "target_error": 1.5993604499100135e-06,
+      "pole_displacement": 0.33167554510870334,
+      "far_edge_error": 3.936898229913582e-06,
+      "stop_degrees": 118.12256192138614,
+      "fk_angle": 40.122826128216026
+    },
+    "Ankle.R": {
+      "target_error": 3.2258174723946593e-06,
+      "pole_displacement": 0.3847859446550559,
+      "far_edge_error": 3.503696887618979e-06,
+      "stop_degrees": 104.35268881877616,
+      "fk_angle": 40.352948861732095
+    }
+  },
+  "procedural": {
+    "Shoulder.L": 26.485602129476863,
+    "M.Skirt.Front.L": 61.60979529475408,
+    "M.Skirt.Side.L": 29.928707320269464,
+    "M.Cover.L": 9.643898405204197,
+    "Shoulder.R": 26.485533827585165,
+    "M.Skirt.Front.R": 61.60980212494324,
+    "M.Skirt.Side.R": 29.92871415045863,
+    "M.Cover.R": 9.64390011275149,
+    "Fin.01": 1.0000001863610177,
+    "Fin.02": 1.0000005277437112,
+    "Fin.03": 1.0000004963184115,
+    "Fin.04": 1.0000019824090847,
+    "Fin.05": 1.000001667329772,
+    "Fin.06": 1.0000021341015746,
+    "Jet.High.L": 0.18700547698170664,
+    "Jet.High.R": 0.18700547698170664,
+    "Jet.Low.L": 0.17565165117026718,
+    "Jet.Low.R": 0.17565165117026718,
+    "Fin.01.A": 1.7099969366293428,
+    "Fin.01.B": 1.7100120261505087,
+    "Fin.02.A": 1.7099957612029943,
+    "Fin.02.B": 1.710012425722099,
+    "Fin.03.A": 1.7099971069739417,
+    "Fin.03.B": 1.7100160101127024,
+    "Fin.04.A": 1.7099966566772409,
+    "Fin.04.B": 1.7100134586403783,
+    "Fin.05.A": 1.709996052855507,
+    "Fin.05.B": 1.710012892673167,
+    "Fin.06.A": 1.709996289124676,
+    "Fin.06.B": 1.7100128329575106,
+    "Sole.L": 0.5586129003423236,
+    "Thumb1.L": 0.053798018964885785,
+    "Thumb2.L": 0.048646057983398154,
+    "Index1.L": 0.04002395835208323,
+    "Index2.L": 0.037417067473562604,
+    "Index3.L": 0.03766578609672037,
+    "Middle1.L": 0.053676479824270894,
+    "Middle2.L": 0.05078562402778961,
+    "Middle3.L": 0.05046760263239473,
+    "Ring1.L": 0.04056646199096747,
+    "Ring2.L": 0.03916099796425847,
+    "Ring3.L": 0.03793400140969674,
+    "Little1.L": 0.03249415589290714,
+    "Little2.L": 0.03025521067186312,
+    "Little3.L": 0.02878895978342862,
+    "Sole.R": 0.5586127043877703,
+    "Thumb1.R": 0.05530636681358875,
+    "Thumb2.R": 0.049200751578316146,
+    "Index1.R": 0.04013259302866179,
+    "Index2.R": 0.03741807432671007,
+    "Index3.R": 0.037662701503974515,
+    "Middle1.R": 0.05367768379531787,
+    "Middle2.R": 0.05078304116365637,
+    "Middle3.R": 0.05046266829671232,
+    "Ring1.R": 0.040565222464434614,
+    "Ring2.R": 0.039159384013860904,
+    "Ring3.R": 0.0379337125971677,
+    "Little1.R": 0.03249062756723672,
+    "Little2.R": 0.0302557550072534,
+    "Little3.R": 0.028786278447755224
+  }
+}
